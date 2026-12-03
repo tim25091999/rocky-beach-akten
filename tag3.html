@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Die drei ??? • Tag 3: Das weiße Blatt und das Archivterminal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Grundlegende Farb- und Typografie-Einstellungen im klassischen "Die drei ???" Design */
+        :root {
+            --bg-navy: #0B0F17;
+            --card-navy: #131A26;
+            --paper-warm: #F6F0E4;
+            --ink-dark: #1E1C19;
+            --ddd-white: #FFFFFF;
+            --ddd-red: #E74C3C;
+            --ddd-blue: #3498DB;
+            --gold-accent: #D4AF37;
+            --crt-green: #2ECC71;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-navy);
+            color: #EAEFF5;
+        }
+
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            background-color: var(--bg-navy);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-ui {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .font-mono-crt {
+            font-family: "Courier New", Courier, monospace;
+        }
+
+        /* Vollbild-Startoverlay (spoilerfrei) */
+        #start-overlay {
+            background: radial-gradient(circle at center, #162030 0%, #070A0F 100%);
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        #start-overlay.hidden-overlay {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Angenehm lesbare Buchseiten-Optik für lange Kapitel auf dem Smartphone */
+        .book-page {
+            background: linear-gradient(180deg, #F8F3E8 0%, #EFE6D5 100%);
+            color: var(--ink-dark);
+            border: 1px solid #D5C8B0;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+        }
+
+        .story-prose p {
+            font-size: 1.08rem;
+            line-height: 1.84;
+            margin-bottom: 1.3rem;
+            color: #1F1C18;
+            text-align: left;
+        }
+
+        .story-prose p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Retro-Archivterminal */
+        .crt-monitor {
+            background: radial-gradient(circle at top, #10241C 0%, #07100C 100%);
+            border: 2px solid #2ECC71;
+            box-shadow: 0 0 32px rgba(46, 204, 113, 0.2), inset 0 0 28px rgba(0, 0, 0, 0.85);
+        }
+
+        .crt-scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.25) 50%
+            );
+            background-size: 100% 4px;
+        }
+
+        .keypad-btn {
+            transition: transform 0.08s ease, background-color 0.15s ease;
+            user-select: none;
+        }
+        .keypad-btn:active {
+            transform: scale(0.94);
+        }
+
+        @keyframes shakeMonitor {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .shake {
+            animation: shakeMonitor 0.38s ease-in-out;
+        }
+
+        @keyframes fadeUpReveal {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .reveal-dossier {
+            animation: fadeUpReveal 0.65s ease forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- 1. SPOILERFREIER STARTBILDSCHIRM -->
+    <div id="start-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-5 text-center">
+        <div class="max-w-md w-full bg-[#111824]/95 border border-white/15 rounded-3xl p-7 sm:p-8 shadow-2xl">
+            <div class="flex justify-center gap-4 text-5xl font-black mb-5 font-ui tracking-wider">
+                <span class="text-white drop-shadow">?</span>
+                <span class="text-[#E74C3C] drop-shadow">?</span>
+                <span class="text-[#3498DB] drop-shadow">?</span>
+            </div>
+            <div class="inline-block px-3.5 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-ui font-bold tracking-widest uppercase mb-3">
+                DIE DREI ??? • ADVENTSKALENDER • TAG 3 | 3. DEZEMBER
+            </div>
+            <h1 class="font-ui text-xl sm:text-2xl font-extrabold text-white mb-3 leading-snug">
+                KAPITEL 3: DAS WEISSE BLATT UND DAS ARCHIVTERMINAL
+            </h1>
+            <p class="font-ui text-sm text-slate-300 mb-7 leading-relaxed">
+                Ein unscheinbares Fundstück aus dem Kästchen unter dem Tresen führt Justus, Peter und Bob tief in das historische Stadtarchiv von Rocky Beach.
+            </p>
+            <button id="btn-start-experience" type="button" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-[#E74C3C] via-[#B83227] to-[#2980B9] text-white font-ui font-extrabold text-sm sm:text-base tracking-wider uppercase shadow-lg shadow-black/60 active:scale-95 transition-transform cursor-pointer">
+                FALLAKTE &amp; ATMOSPHÄRE ÖFFNEN
+            </button>
+            <button id="btn-start-silent" type="button" class="mt-4 text-xs font-ui text-slate-400 underline hover:text-white cursor-pointer">
+                Ohne Hintergrundmusik öffnen
+            </button>
+        </div>
+    </div>
+
+    <!-- 2. FIXIERTE AUDIO- UND SZENENLEISTE -->
+    <header class="sticky top-0 z-40 bg-[#0B0F17]/95 backdrop-blur-md border-b border-white/10 px-3 py-2.5 shadow-lg">
+        <div class="max-w-2xl mx-auto flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="flex items-center gap-0.5 font-ui font-black text-lg shrink-0 bg-white/5 px-2.5 py-1 rounded-lg border border-white/10">
+                    <span class="text-white">?</span>
+                    <span class="text-[#E74C3C]">?</span>
+                    <span class="text-[#3498DB]">?</span>
+                </div>
+                <div class="min-w-0">
+                    <div class="font-ui text-[10px] uppercase tracking-wider text-slate-400 font-bold">
+                        Tag 3 • Ermittlungs-Kulisse
+                    </div>
+                    <div id="scene-indicator" class="font-ui text-xs sm:text-sm font-bold text-amber-300 truncate">
+                        Szene 1: Zentrale auf dem Schrottplatz
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="btn-toggle-audio" type="button" class="font-ui text-xs font-bold px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 flex items-center gap-1.5 cursor-pointer">
+                    <span id="audio-icon">▶</span>
+                    <span id="audio-label">Ton an</span>
+                </button>
+                <label for="volume-slider" class="sr-only">Lautstärke</label>
+                <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.7" class="w-16 sm:w-20 accent-[#3498DB] cursor-pointer" title="Lautstärke">
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. HAUPTBEREICH: GESCHICHTE & INTERAKTIVES TERMINAL -->
+    <main class="max-w-2xl mx-auto px-4 pt-6 pb-20 space-y-8">
+
+        <!-- KAPITEL-KOPF -->
+        <section class="text-center space-y-2.5 pt-1">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/5 border border-white/10 font-ui text-xs font-bold tracking-widest text-slate-300 uppercase">
+                <span>DIE DREI ???</span>
+                <span class="text-amber-400">•</span>
+                <span>ADVENTSKALENDER</span>
+                <span class="text-amber-400">•</span>
+                <span>TAG 3 | 3. DEZEMBER</span>
+            </div>
+            <h1 class="font-ui text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-snug">
+                Kapitel 3: Besondere Tinte und das Archivterminal
+            </h1>
+            <p class="font-ui text-xs sm:text-sm text-[#3498DB] font-semibold">
+                Ort: Zentrale der drei ??? und Stadtbibliothek Rocky Beach
+            </p>
+        </section>
+
+        <!-- SZENE 1: ZENTRALE AUF DEM SCHROTTPLATZ -->
+        <article id="scene-1-card" class="book-page rounded-3xl p-6 sm:p-9 relative overflow-hidden">
+            <div class="flex items-center justify-between border-b border-[#C9B99F] pb-3 mb-5 font-ui">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-[#9B2C22]">Abschnitt I • Der Wohnwagen</span>
+                <span class="text-xs font-semibold text-[#685E4F]">Morgens in Rocky Beach</span>
+            </div>
+
+            <div class="story-prose">
+                <p>Als am Morgen des dritten Dezembers die Sonne über den weißen Hügeln der Santa Monica Berge aufging, verwandelte sich Rocky Beach in ein glitzerndes Wintermärchen. Der Schneesturm der vergangenen zwei Tage hatte nachgelassen, doch die Temperaturen lagen noch immer knapp unter dem Gefrierpunkt, und auf den Dächern der kleinen Küstenhäuser glänzten lange Eiszapfen im morgendlichen Licht.</p>
+
+                <p>Im Inneren des Wohnwagens auf dem Schrottplatz von Titus Jonas herrschte bereits hochkonzentrierte Detektivstimmung. Auf dem kleinen Klapptisch in der Mitte des Raumes lagen sämtliche Beweisstücke der letzten beiden Tage ausgebreitet: die vierseitige Sonderausgabe der <em>Rocky Beach Today</em>, Hausmeister Grumbles zerknitterter Faltbrief, der erste abgerissene Kürschnipsel aus Lauras Spind sowie das kleine, flache Metallkästchen, das Peter am Nachmittag zuvor unter dem alten Kassentresen im Foyer der <em>Starlight Roller Rink</em> ertastet hatte.</p>
+
+                <p>Justus Jonas saß in seinem tiefen Drehstuhl, hatte die Stirn in tiefe Falten gelegt und drehte das kleine Metallkästchen immer wieder prüfend zwischen seinen Fingern. Das Schloss des Kästchens war nicht einmal verschlossen gewesen, doch sein Inhalt hatte die drei Detektive vor ein neues Rätsel gestellt.</p>
+
+                <p>„Ich verstehe das nicht, Erster“, brummte Peter Shaw und lehnte sich mit verschränkten Armen gegen den alten Aktenschrank. „Da finden wir durch Grumbles geheime Botschaft tatsächlich ein verstecktes Kästchen unter dem Tresen der Rollschuhbahn, und was liegt darin? Ein einziges, völlig weißes Blatt Papier! Nicht einmal eine Unterschrift oder eine Zeichnung ist darauf zu sehen!“</p>
+
+                <p>„Ein scheinbar weißes Blatt Papier, Zweiter“, korrigierte Justus sanft und zupfte sich nachdenklich an der Unterlippe. „In der Kriminalistik sollte man dem ersten Augenschein niemals voreilig vertrauen. Betrachtet einmal die Oberfläche des Papiers unter meiner Schreibtischlampe.“</p>
+
+                <p>Bob Andrews, der gerade seine Brille putzte, trat näher heran und beugte sich über den Tisch. „Tatsächlich! Die Papierfasern sind an einigen Stellen leicht aufgeraut, fast so, als wäre jemand mit einer feinen Feder oder einem dünnen Holzstäbchen darübergefahren.“</p>
+
+                <p>Justus hob das Blatt vorsichtig an, führte es dicht an seine Nase und zog tief die Luft ein. Ein wissendes, zufriedenes Lächeln breitete sich auf dem runden Gesicht des Ersten Detektivs aus. „Aha! Ein wahrer Klassiker unter den Geheimtinten, Kollegen. Zitronensaft! Wenn man mit frischem Zitronensaft auf saugfähiges Papier schreibt, trocknet die Flüssigkeit völlig unsichtbar ein. Sobald man das Blatt jedoch vorsichtig erwärmt, karamellisiert die Säure und die Schrift tritt deutlich dunkelbraun hervor.“</p>
+
+                <p>„Na dann los!“, rief Peter begeistert und griff nach dem kleinen Elektroheizlüfter, der unter dem Tisch surrte. „Halten wir das Blatt davor!“</p>
+
+                <p>„Aber mit äußerster Vorsicht, Peter!“, ermahnte Justus ihn sofort. „Wenn das Papier zu heiß wird, fängt es Feuer, und unser einziger Anhaltspunkt löst sich in Rauch auf.“</p>
+
+                <p>Behutsam hielt Justus das weiße Blatt in sicherem Abstand vor das warme Luftgitter des Heizlüfters. Sekundenlang geschah nichts. Doch dann verfärbten sich in der Mitte des Papiers tatsächlich zarte Linien, erst blassgelb, dann immer kräftiger werdend, bis schließlich eine verschlüsselte vierstellige Zahlenfolge klar und deutlich zu lesen war.</p>
+
+                <p>„Da steht etwas!“, rief Bob aufgeregt aus und notierte die Ziffern sofort in sein schwarzes Notizbuch. „Aber warum sollte der alte Hausmeister Grumble eine verschlüsselte Zahl mit unsichtbarer Tinte unter dem Kassentresen verstecken?“</p>
+
+                <p>„Weil es sich bei dieser Zahl um einen persönlichen Zugangscode handeln dürfte“, vermutete Justus und lehnte sich zufrieden zurück. „Denkt an den Zeitungsartikel über die Erbauung der Halle durch den Schweizer Uhrmachermeister Elias Vance. Unsere nächsten Schritte führen uns daher direkt in die Stadtbibliothek von Rocky Beach. Bob, dein Fachgebiet ist gefragt!“</p>
+            </div>
+
+            <div class="mt-7 pt-5 border-t border-[#C9B99F] text-center">
+                <button id="btn-to-library" type="button" class="font-ui inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#1D2B3F] hover:bg-[#283B56] text-white text-sm font-bold shadow transition-colors cursor-pointer">
+                    <span>Weiter in die Stadtbibliothek Rocky Beach</span>
+                    <span>↓</span>
+                </button>
+            </div>
+        </article>
+
+        <!-- SZENE 2: STADTBIBLIOTHEK ROCKY BEACH -->
+        <article id="scene-2-card" class="book-page rounded-3xl p-6 sm:p-9 relative overflow-hidden">
+            <div class="flex items-center justify-between border-b border-[#C9B99F] pb-3 mb-5 font-ui">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-[#1B5E91]">Abschnitt II • Das Stadtarchiv</span>
+                <span class="text-xs font-semibold text-[#685E4F]">Lesesaal • Terminal 4</span>
+            </div>
+
+            <div class="story-prose">
+                <p>Zwanzig Minuten später standen die drei Detektive vor dem imposanten Backsteingebäude der Stadtbibliothek von Rocky Beach. Da die Straßen in der Innenstadt inzwischen weitgehend geräumt waren, hatte Peter seinem geliebten roten MG eine Pause gegönnt, und die drei Jungs waren in Bobs zuverlässigem gelbem VW Käfer herübergefahren.</p>
+
+                <p>Im Inneren der Bibliothek empfing sie wohltuende Stille, der vertraute Geruch nach altem Papier und Ledereinbänden sowie die freundliche, aber äußerst wachsame Bibliothekarin Miss Stebbins, die hinter ihrem großen Eichenpult gerade eine Liste mit Mahnungen sortierte.</p>
+
+                <p>„Guten Morgen, Miss Stebbins“, begrüßte Bob sie höflich, da er durch seine regelmäßigen Recherchen hier fast schon zum Inventar gehörte. „Wir würden gerne im historischen Stadtarchiv nach alten Bauakten aus dem Jahr 1974 suchen.“</p>
+
+                <p>Miss Stebbins schob ihre Halbbrille auf der Nasenspitze zurecht und musterte die drei Jungs wohlwollend. „Immer an der Arbeit, ihr drei, selbst bei diesem Schnee! Die alten Baupläne wurden erst im vergangenen Monat digitalisiert. Ihr findet sie drüben im Lesesaal an Terminal vier. Aber seid leise, es sind noch andere Besucher da!“</p>
+
+                <p>Im hinteren Teil des Lesesaals setzten sich die drei Detektive vor den leuchtenden Bildschirm des Archivterminals. Bob tippte flink den Suchbegriff <em>Starlight Roller Rink</em> ein. Sofort erschien auf dem Bildschirm ein digitaler Aktendeckel mit dem geschwärzten Vermerk: Historisches Bauarchiv Rocky Beach. Objekt: Starlight Roller Rink. Architekt und Erbauer: Elias Vance. Geheimes Patentkennzeichen: #### UV.</p>
+
+                <p>Als Bob jedoch auf die Schaltfläche zum Öffnen der Bauakte klickte, verdunkelte sich der Bildschirm und ein rotes Eingabefeld erschien: GESCHÜTZTER BEREICH. Bitte geben Sie zur Freigabe der historischen Patentakte die vierstellige Patentnummer von Elias Vance ein.</p>
+
+                <p>„Na bitte!“, flüsterte Peter triumphierend und deutete auf das Blatt mit der bräunlichen Zitronensaftschrift, das Justus vor sich auf den Tisch gelegt hatte. „Genau dafür war die Geheimschrift unter dem Tresen gedacht! Gib die Zahl ein, Bob!“</p>
+
+                <p>Doch bevor Bob die Tasten berühren konnte, tippte Justus ihm leicht auf die Schulter. „Einen Augenblick noch, Kollegen. Seht euch die Ziffern auf dem Papier noch einmal genau an. Hausmeister Grumble ist ein vorsichtiger Mann. Wenn jemand das Kästchen zufällig gefunden hätte, sollte er nicht sofort auf den ersten Blick das richtige Passwort ablesen können.“</p>
+
+                <p>Bob stutzte, blickte auf das Blatt und nickte dann langsam. „Du hast recht, Erster. Die Ziffern stehen rückwärts und sind jeweils um eins erhöht!“</p>
+
+                <p>Justus lächelte verschmitzt. „Ganz genau. Kombinieren wir also die sichtbar gewordene Geheimschrift mit deiner Entschlüsselung, schalten wir die Bauakte frei und erfahren endlich, was Elias Vance im Jahr 1974 unter dem Parkett der Rollschuhbahn verborgen hat!“</p>
+            </div>
+
+            <!-- ERMITTLUNGSAUFTRAG FÜR DEN SPIELER -->
+            <div class="mt-7 bg-[#E7DEC9] border-l-4 border-[#9B2C22] rounded-r-2xl p-5 font-ui">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-[#9B2C22] mb-2">
+                    Euer Auftrag für Tag 3
+                </div>
+                <ol class="list-decimal list-inside space-y-2 text-sm text-[#24201B] leading-relaxed">
+                    <li>Macht die geheime Zahl auf eurem weißen Blatt durch vorsichtige Wärme sichtbar und entschlüsselt sie (zieht von jeder Ziffer 1 ab – aus einer 0 wird dabei eine 9 – und lest die Zahl anschließend rückwärts).</li>
+                    <li>Gebt die korrekte vierstellige Patentnummer von Elias Vance unten in das <strong>Archivterminal 4</strong> ein, um die historische Bauakte freizuschalten!</li>
+                </ol>
+            </div>
+        </article>
+
+        <!-- 4. INTERAKTIVES ARCHIVTERMINAL 4 -->
+        <section id="terminal-section" class="crt-monitor rounded-3xl p-5 sm:p-7 relative overflow-hidden font-mono-crt">
+            <div class="crt-scanlines absolute inset-0 pointer-events-none opacity-45"></div>
+
+            <div class="relative z-10">
+                <!-- Monitor-Kopfzeile -->
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#2ECC71]/40 pb-3 mb-4">
+                    <div class="flex items-center gap-2">
+                        <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#2ECC71] animate-pulse"></span>
+                        <span class="text-xs sm:text-sm font-bold text-[#2ECC71] tracking-wider uppercase">
+                            STADTARCHIV ROCKY BEACH • TERMINAL 4
+                        </span>
+                    </div>
+                    <span class="text-[11px] text-[#2ECC71]/80 border border-[#2ECC71]/40 px-2 py-0.5 rounded">
+                        ONLINE • 1974-UV
+                    </span>
+                </div>
+
+                <!-- Geschwärzte Akten-Metadaten -->
+                <div class="bg-black/50 border border-[#2ECC71]/30 rounded-xl p-4 mb-5 text-xs sm:text-sm space-y-1.5 text-[#A7F3D0]">
+                    <div><span class="text-[#2ECC71] font-bold">OBJEKT:</span> STARLIGHT ROLLER RINK (1974)</div>
+                    <div><span class="text-[#2ECC71] font-bold">ARCHITEKT:</span> ELIAS VANCE, MEISTERUHRMACHER</div>
+                    <div><span class="text-[#2ECC71] font-bold">PATENTKENNZEICHEN:</span> <span id="patent-code-display" class="text-amber-300 font-bold">#### UV</span></div>
+                    <div><span class="text-[#2ECC71] font-bold">STATUS:</span> <span id="terminal-status-badge" class="text-[#E74C3C] font-bold">GESCHÜTZTER BEREICH (PIN ERFORDERLICH)</span></div>
+                </div>
+
+                <!-- EINGABEBEREICH -->
+                <div id="terminal-lock-area">
+                    <p class="text-xs sm:text-sm text-[#D1FAE5] mb-4 leading-relaxed">
+                        Bitte geben Sie zur Freigabe der historischen Patentakte die vierstellige Patentnummer von Elias Vance ein:
+                    </p>
+
+                    <!-- 4-Stellige PIN-Anzeige -->
+                    <div class="flex justify-center gap-3 mb-5" aria-label="Eingegebene Patentnummer">
+                        <div id="digit-0" class="w-12 h-14 sm:w-14 sm:h-16 rounded-xl bg-black/75 border-2 border-[#2ECC71]/60 flex items-center justify-center text-2xl sm:text-3xl font-bold text-[#2ECC71] shadow-inner">_</div>
+                        <div id="digit-1" class="w-12 h-14 sm:w-14 sm:h-16 rounded-xl bg-black/75 border-2 border-[#2ECC71]/60 flex items-center justify-center text-2xl sm:text-3xl font-bold text-[#2ECC71] shadow-inner">_</div>
+                        <div id="digit-2" class="w-12 h-14 sm:w-14 sm:h-16 rounded-xl bg-black/75 border-2 border-[#2ECC71]/60 flex items-center justify-center text-2xl sm:text-3xl font-bold text-[#2ECC71] shadow-inner">_</div>
+                        <div id="digit-3" class="w-12 h-14 sm:w-14 sm:h-16 rounded-xl bg-black/75 border-2 border-[#2ECC71]/60 flex items-center justify-center text-2xl sm:text-3xl font-bold text-[#2ECC71] shadow-inner">_</div>
+                    </div>
+
+                    <!-- Ziffernblock -->
+                    <div class="grid grid-cols-3 gap-2.5 max-w-xs mx-auto mb-4">
+                        <button type="button" data-key="1" class="keypad-btn py-3.5 rounded-xl bg-[#163026] hover:bg-[#1E4234] border border-[#2ECC71]/40 text-xl font-bold text-[#ECFDF5] cursor-pointer">1</button>
+                        <button type="button" data-key="2" class="keypad-btn py-3.5 rounded-xl bg-[#163026] hover:bg-[#1E4234] border border-[#2ECC71]/40 text-xl font-bold text-[#ECFDF5] cursor-pointer">2</button>
+                        <button type="button" data-key="3" class="keypad-btn py-3.5 rounded-xl bg-[#163026] hover:bg-[#1E4234] border border-[#2ECC71]/40 text-xl font-bold text-[#ECFDF5] cursor-pointer">3</button>
+                        <button type="button" data-key="4" class="keypad-btn py-3.5 rounded-xl bg-[#163026] hover:bg-[#1E4234] border border-[#2ECC71]/40 text-xl font-bold text-[#ECFDF5] cursor-pointer">4</button>
+                        <button type="button" data-key="5" class="keypad-btn py-3.5 rounded-xl bg-[#163026] hover:bg-[#1E4234] border border-[#2ECC71]/40 text-xl font-bold text-[#ECFDF5] cursor-pointer">5</button>
+                        <button type="button" data-key="6" class="keypad-btn py-3.5 rounded-xl bg-[#163026] hover:bg-[#1E4234] border border-[#2ECC71]/40 text-xl font-bold text-[#ECFDF5] cursor-pointer">6</button>
+                        <button type="button" data-key="7" class="keypad-btn py-3.5 rounded-xl bg-[#163026] hover:bg-[#1E4234] border border-[#2ECC71]/40 text-xl font-bold text-[#ECFDF5] cursor-pointer">7</button>
+                        <button type="button" data-key="8" class="keypad-btn py-3.5 rounded-xl bg-[#163026] hover:bg-[#1E4234] border border-[#2ECC71]/40 text-xl font-bold text-[#ECFDF5] cursor-pointer">8</button>
+                        <button type="button" data-key="9" class="keypad-btn py-3.5 rounded-xl bg-[#163026] hover:bg-[#1E4234] border border-[#2ECC71]/40 text-xl font-bold text-[#ECFDF5] cursor-pointer">9</button>
+                        <button type="button" id="btn-clear-pin" class="keypad-btn py-3.5 rounded-xl bg-[#2D1818] hover:bg-[#3F2020] border border-[#E74C3C]/40 text-xs font-bold text-[#FCA5A5] uppercase cursor-pointer">Löschen</button>
+                        <button type="button" data-key="0" class="keypad-btn py-3.5 rounded-xl bg-[#163026] hover:bg-[#1E4234] border border-[#2ECC71]/40 text-xl font-bold text-[#ECFDF5] cursor-pointer">0</button>
+                        <button type="button" id="btn-submit-pin" class="keypad-btn py-3.5 rounded-xl bg-[#2ECC71] hover:bg-[#27AE60] text-[11px] font-extrabold text-[#06140E] uppercase cursor-pointer">Freischalten</button>
+                    </div>
+
+                    <!-- Intelligente Fehlermeldung -->
+                    <div id="terminal-error" class="hidden mt-4 p-3.5 rounded-xl bg-[#3B1414]/95 border border-[#E74C3C] text-xs sm:text-sm text-[#FECACA] font-ui leading-relaxed"></div>
+                </div>
+
+                <!-- FREIGESCHALTETE PATENTAKTE #4719-UV -->
+                <div id="terminal-unlocked-area" class="hidden space-y-4">
+                    <div class="p-3.5 rounded-xl bg-[#2ECC71]/20 border border-[#2ECC71] text-center text-xs sm:text-sm font-bold text-[#6EE7B7] tracking-wider">
+                        ✓ PATENTAKTE #4719-UV FREIGESCHALTET!
+                    </div>
+
+                    <div class="bg-black/65 border border-[#2ECC71]/50 rounded-2xl p-5 space-y-3 text-sm leading-relaxed text-[#ECFDF5]">
+                        <div class="text-xs font-bold uppercase tracking-wider text-amber-300 border-b border-white/10 pb-2">
+                            Auszug aus dem Bauplan von Meisteruhrmacher Elias Vance (1974)
+                        </div>
+                        <p class="font-serif italic text-base text-white leading-relaxed">
+                            „Unter dem Eichenparkett der Starlight Roller Rink habe ich ein mechanisches Uhrwerk mit zwölf hochsensiblen Druckplatten verbaut, angeordnet wie die Ziffern einer großen Turmuhr. Nur eine perfekte Rollkunstlaufkür, welche die zwölf Punkte in der exakten Kantenbelastung und Reihenfolge berührt, entriegelt die zentrale Tresorkammer im Boden. WARNUNG: Jede gewaltsame Öffnung von außen löst den Sicherheitsmechanismus aus!“
+                        </p>
+                    </div>
+
+                    <div class="bg-[#111A24] border-l-4 border-[#3498DB] rounded-r-2xl p-4 font-ui text-sm text-slate-200 leading-relaxed">
+                        <strong class="text-white">Justus zupft sich triumphierend an der Unterlippe:</strong> „Ein mechanisches Zifferblatt unter der Bahn! Kollegen, wir müssen heute Abend unbedingt in der Halle Wache halten – unser Phantom hat es auf dieses Uhrwerk abgesehen!“
+                    </div>
+
+                    <div class="pt-2 flex items-center justify-between text-xs text-[#2ECC71]/80">
+                        <span>TAG 3 ABGESCHLOSSEN</span>
+                        <span>WEITER AM 4. DEZEMBER</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        (function () {
+            /* =========================================================================
+               1. ATMOSPHÄRISCHER FILM-NOIR / DETEKTIV-SOUNDTRACK (WEB AUDIO API)
+               Dunkle Cello-/Bass-Drones, gedämpfte Rhodes-Pads & ruhiges Uhrenticken
+               ========================================================================= */
+            let audioCtx = null;
+            let masterGain = null;
+            let padFilter = null;
+            let padGain = null;
+            let noiseFilter = null;
+            let noiseGain = null;
+
+            let isPlaying = false;
+            let currentScene = 1; // 1 = Zentrale auf dem Schrottplatz, 2 = Stadtbibliothek
+            let chordTimer = null;
+            let tickTimer = null;
+            let chordIndex = 0;
+
+            const startOverlay = document.getElementById("start-overlay");
+            const btnStartExp = document.getElementById("btn-start-experience");
+            const btnStartSilent = document.getElementById("btn-start-silent");
+            const btnToggleAudio = document.getElementById("btn-toggle-audio");
+            const audioIcon = document.getElementById("audio-icon");
+            const audioLabel = document.getElementById("audio-label");
+            const volumeSlider = document.getElementById("volume-slider");
+            const sceneIndicator = document.getElementById("scene-indicator");
+
+            // Film-Noir-Akkordfolge in D-Moll (warm, tief & geheimnisvoll, keine hellen Glockentöne)
+            const NOIR_CHORDS = [
+                { bass: 73.42,  notes: [146.83, 174.61, 220.00, 261.63] }, // Dm7 (D2 + D3 F3 A3 C4)
+                { bass: 58.27,  notes: [116.54, 174.61, 220.00, 261.63] }, // Bbmaj7/F (Bb1 + Bb2 F3 A3 C4)
+                { bass: 49.00,  notes: [146.83, 196.00, 233.08, 293.66] }, // Gm7 (G1 + D3 G3 Bb3 D4)
+                { bass: 55.00,  notes: [130.81, 164.81, 220.00, 277.18] }  // A7sus4 -> A7 (A1 + C3 E3 A3 C#4)
+            ];
+
+            function initAudioEngine() {
+                if (audioCtx) return;
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+
+                masterGain = audioCtx.createGain();
+                masterGain.gain.value = parseFloat(volumeSlider.value);
+                masterGain.connect(audioCtx.destination);
+
+                // Warmer Tiefpass-Bus für die Streicher-/Rhodes-Flächen
+                padFilter = audioCtx.createBiquadFilter();
+                padFilter.type = "lowpass";
+                padFilter.frequency.value = 340; // Dunkler, samtiger Klang ohne grelle Höhen
+                padFilter.Q.value = 1.2;
+
+                padGain = audioCtx.createGain();
+                padGain.gain.value = 0.22;
+
+                padFilter.connect(padGain);
+                padGain.connect(masterGain);
+
+                // Sanftes Vinyl-/Raumrauschen (Wohnwagen-Wärme vs. leise Bibliothek)
+                const bufferSize = audioCtx.sampleRate * 3;
+                const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const channelData = noiseBuffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    channelData[i] = (Math.random() * 2 - 1) * 0.5;
+                }
+
+                const noiseSource = audioCtx.createBufferSource();
+                noiseSource.buffer = noiseBuffer;
+                noiseSource.loop = true;
+
+                noiseFilter = audioCtx.createBiquadFilter();
+                noiseFilter.type = "lowpass";
+                noiseFilter.frequency.value = 210;
+
+                noiseGain = audioCtx.createGain();
+                noiseGain.gain.value = 0.025;
+
+                noiseSource.connect(noiseFilter);
+                noiseFilter.connect(noiseGain);
+                noiseGain.connect(masterGain);
+                noiseSource.start();
+            }
+
+            // Spielt einen tiefen, langsamen Film-Noir-Akkord mit warmem Cello-Subbass
+            function playNoirChord(chord) {
+                if (!audioCtx || !isPlaying) return;
+                const now = audioCtx.currentTime;
+                const duration = 5.4;
+
+                // 1. Tiefer Subbass / Cello-Fundament (Dreieck + leicht gefilterter Sägezahn)
+                const subOsc = audioCtx.createOscillator();
+                const subFilter = audioCtx.createBiquadFilter();
+                const subGain = audioCtx.createGain();
+
+                subOsc.type = "sawtooth";
+                subOsc.frequency.setValueAtTime(chord.bass, now);
+
+                subFilter.type = "lowpass";
+                subFilter.frequency.setValueAtTime(165, now);
+
+                subGain.gain.setValueAtTime(0.0001, now);
+                subGain.gain.linearRampToValueAtTime(0.18, now + 1.4);
+                subGain.gain.setValueAtTime(0.16, now + 3.6);
+                subGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                subOsc.connect(subFilter);
+                subFilter.connect(subGain);
+                subGain.connect(masterGain);
+
+                subOsc.start(now);
+                subOsc.stop(now + duration + 0.1);
+
+                // 2. Gedämpfte E-Piano / Streicher-Fläche (leicht gegeneinander verstimmt für analoge Wärme)
+                chord.notes.forEach((freq, idx) => {
+                    const osc1 = audioCtx.createOscillator();
+                    const osc2 = audioCtx.createOscillator();
+                    const voiceGain = audioCtx.createGain();
+
+                    osc1.type = "triangle";
+                    osc2.type = "sine";
+                    osc1.frequency.setValueAtTime(freq, now);
+                    osc2.frequency.setValueAtTime(freq * 1.003, now); // Sanftes analoges Schweben
+
+                    const peakVol = idx === 0 ? 0.09 : 0.065;
+                    voiceGain.gain.setValueAtTime(0.0001, now);
+                    voiceGain.gain.linearRampToValueAtTime(peakVol, now + 1.5);
+                    voiceGain.gain.setValueAtTime(peakVol * 0.9, now + 3.5);
+                    voiceGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                    osc1.connect(voiceGain);
+                    osc2.connect(voiceGain);
+                    voiceGain.connect(padFilter);
+
+                    osc1.start(now);
+                    osc2.start(now);
+                    osc1.stop(now + duration + 0.1);
+                    osc2.stop(now + duration + 0.1);
+                });
+            }
+
+            // Sanftes, dumpfes Ticken der alten Standuhr in der Stadtbibliothek (Szene 2)
+            function playSoftClockTick(isAccent) {
+                if (!audioCtx || !isPlaying || currentScene !== 2) return;
+                const now = audioCtx.currentTime;
+
+                const osc = audioCtx.createOscillator();
+                const filter = audioCtx.createBiquadFilter();
+                const gain = audioCtx.createGain();
+
+                osc.type = "triangle";
+                osc.frequency.setValueAtTime(isAccent ? 320 : 270, now);
+                osc.frequency.exponentialRampToValueAtTime(95, now + 0.035);
+
+                filter.type = "lowpass";
+                filter.frequency.value = 450;
+
+                gain.gain.setValueAtTime(isAccent ? 0.045 : 0.03, now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
+
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(masterGain);
+
+                osc.start(now);
+                osc.stop(now + 0.045);
+            }
+
+            function startSoundtrackLoops() {
+                if (chordTimer) clearInterval(chordTimer);
+                if (tickTimer) clearInterval(tickTimer);
+
+                // Sofort ersten Akkord sanft einfaden
+                playNoirChord(NOIR_CHORDS[chordIndex % NOIR_CHORDS.length]);
+                chordIndex++;
+
+                chordTimer = setInterval(() => {
+                    if (!isPlaying || !audioCtx) return;
+                    playNoirChord(NOIR_CHORDS[chordIndex % NOIR_CHORDS.length]);
+                    chordIndex++;
+                }, 4800);
+
+                let tickStep = 0;
+                tickTimer = setInterval(() => {
+                    if (!isPlaying || !audioCtx) return;
+                    if (currentScene === 2) {
+                        playSoftClockTick(tickStep % 2 === 0);
+                        tickStep++;
+                    }
+                }, 1000);
+            }
+
+            function setAudioState(active) {
+                initAudioEngine();
+                if (audioCtx.state === "suspended") {
+                    audioCtx.resume();
+                }
+                isPlaying = active;
+                if (isPlaying) {
+                    masterGain.gain.setTargetAtTime(parseFloat(volumeSlider.value), audioCtx.currentTime, 0.25);
+                    audioIcon.textContent = "⏸";
+                    audioLabel.textContent = "Pause";
+                    startSoundtrackLoops();
+                } else {
+                    masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.2);
+                    audioIcon.textContent = "▶";
+                    audioLabel.textContent = "Ton an";
+                }
+            }
+
+            function switchScene(sceneNumber) {
+                if (currentScene === sceneNumber) return;
+                currentScene = sceneNumber;
+
+                if (sceneNumber === 1) {
+                    sceneIndicator.textContent = "Szene 1: Zentrale auf dem Schrottplatz";
+                    sceneIndicator.className = "font-ui text-xs sm:text-sm font-bold text-amber-300 truncate";
+                    if (audioCtx && padFilter && noiseGain) {
+                        padFilter.frequency.setTargetAtTime(340, audioCtx.currentTime, 0.6);
+                        noiseGain.gain.setTargetAtTime(0.025, audioCtx.currentTime, 0.6);
+                    }
+                } else {
+                    sceneIndicator.textContent = "Szene 2: Stadtbibliothek Rocky Beach";
+                    sceneIndicator.className = "font-ui text-xs sm:text-sm font-bold text-[#7CC4FA] truncate";
+                    if (audioCtx && padFilter && noiseGain) {
+                        padFilter.frequency.setTargetAtTime(250, audioCtx.currentTime, 0.6);
+                        noiseGain.gain.setTargetAtTime(0.01, audioCtx.currentTime, 0.6);
+                    }
+                }
+            }
+
+            // Dezente mechanische Tastenklicks für das Archivterminal
+            function playTerminalClick(freq = 420) {
+                if (!audioCtx) return;
+                if (audioCtx.state === "suspended") audioCtx.resume();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const g = audioCtx.createGain();
+                osc.type = "triangle";
+                osc.frequency.setValueAtTime(freq, now);
+                osc.frequency.exponentialRampToValueAtTime(120, now + 0.04);
+                g.gain.setValueAtTime(0.07, now);
+                g.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+                osc.connect(g);
+                g.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.05);
+            }
+
+            function playErrorBuzz() {
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const g = audioCtx.createGain();
+                osc.type = "sawtooth";
+                osc.frequency.setValueAtTime(110, now);
+                osc.frequency.linearRampToValueAtTime(85, now + 0.3);
+                g.gain.setValueAtTime(0.11, now);
+                g.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+                osc.connect(g);
+                g.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.34);
+            }
+
+            function playUnlockChord() {
+                if (!audioCtx) return;
+                const chord = [293.66, 369.99, 440.00, 587.33]; // D-Dur Auflösung
+                chord.forEach((freq, i) => {
+                    const now = audioCtx.currentTime + i * 0.12;
+                    const osc = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    osc.type = "triangle";
+                    osc.frequency.setValueAtTime(freq, now);
+                    g.gain.setValueAtTime(0.001, now);
+                    g.gain.exponentialRampToValueAtTime(0.12, now + 0.06);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + 1.1);
+                    osc.connect(g);
+                    g.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 1.15);
+                });
+            }
+
+            /* =========================================================================
+               2. EVENT-LISTENER FÜR OVERLAY, AUDIO & SZENENWECHSEL
+               ========================================================================= */
+            btnStartExp.addEventListener("click", () => {
+                startOverlay.classList.add("hidden-overlay");
+                setAudioState(true);
+            });
+
+            btnStartSilent.addEventListener("click", () => {
+                startOverlay.classList.add("hidden-overlay");
+                initAudioEngine();
+            });
+
+            btnToggleAudio.addEventListener("click", () => {
+                setAudioState(!isPlaying);
+            });
+
+            volumeSlider.addEventListener("input", () => {
+                if (masterGain && audioCtx && isPlaying) {
+                    masterGain.gain.setTargetAtTime(parseFloat(volumeSlider.value), audioCtx.currentTime, 0.08);
+                }
+            });
+
+            document.getElementById("btn-to-library").addEventListener("click", () => {
+                switchScene(2);
+                document.getElementById("scene-2-card").scrollIntoView({ behavior: "smooth" });
+            });
+
+            const scene1El = document.getElementById("scene-1-card");
+            const scene2El = document.getElementById("scene-2-card");
+
+            const sceneObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        if (entry.target === scene2El) {
+                            switchScene(2);
+                        } else if (entry.target === scene1El) {
+                            switchScene(1);
+                        }
+                    }
+                });
+            }, { threshold: 0.35 });
+
+            sceneObserver.observe(scene1El);
+            sceneObserver.observe(scene2El);
+
+            /* =========================================================================
+               3. INTERAKTIVES ARCHIVTERMINAL 4 (CODE: 4719 AUS 0285)
+               ========================================================================= */
+            const CORRECT_PIN = "4719";
+            let enteredPin = "";
+
+            const digitBoxes = [
+                document.getElementById("digit-0"),
+                document.getElementById("digit-1"),
+                document.getElementById("digit-2"),
+                document.getElementById("digit-3")
+            ];
+            const terminalSection = document.getElementById("terminal-section");
+            const terminalLockArea = document.getElementById("terminal-lock-area");
+            const terminalUnlockedArea = document.getElementById("terminal-unlocked-area");
+            const terminalError = document.getElementById("terminal-error");
+            const terminalStatusBadge = document.getElementById("terminal-status-badge");
+            const patentCodeDisplay = document.getElementById("patent-code-display");
+
+            function renderPinDisplay() {
+                for (let i = 0; i < 4; i++) {
+                    if (i < enteredPin.length) {
+                        digitBoxes[i].textContent = enteredPin[i];
+                        digitBoxes[i].classList.add("border-[#2ECC71]", "bg-[#112A1F]");
+                    } else {
+                        digitBoxes[i].textContent = "_";
+                        digitBoxes[i].classList.remove("bg-[#112A1F]");
+                    }
+                }
+            }
+
+            function showTerminalHint(message) {
+                terminalError.innerHTML = message;
+                terminalError.classList.remove("hidden");
+                terminalSection.classList.remove("shake");
+                void terminalSection.offsetWidth;
+                terminalSection.classList.add("shake");
+            }
+
+            function checkPin() {
+                if (enteredPin === CORRECT_PIN) {
+                    playUnlockChord();
+                    terminalError.classList.add("hidden");
+                    terminalLockArea.classList.add("hidden");
+                    terminalUnlockedArea.classList.remove("hidden");
+                    terminalUnlockedArea.classList.add("reveal-dossier");
+                    patentCodeDisplay.textContent = "#4719-UV";
+                    patentCodeDisplay.className = "text-[#2ECC71] font-bold";
+                    terminalStatusBadge.textContent = "PATENTAKTE #4719-UV FREIGESCHALTET";
+                    terminalStatusBadge.className = "text-[#2ECC71] font-bold";
+                } else {
+                    playErrorBuzz();
+                    if (enteredPin === "0285") {
+                        showTerminalHint(`<strong>ZUGRIFF VERWEIGERT!</strong> Bob schüttelt den Kopf: <em>„Das ist noch die unentschlüsselte Zahl vom Blatt! Denk daran: Ziehe zuerst von jeder Ziffer 1 ab (aus 0 wird 9) und lies das Ergebnis rückwärts!“</em>`);
+                    } else if (enteredPin === "9174") {
+                        showTerminalHint(`<strong>FAST RICHTIG!</strong> Justus lächelt: <em>„Du hast schon richtig von jeder Ziffer 1 abgezogen – jetzt musst du die vier Ziffern nur noch rückwärts eingeben!“</em>`);
+                    } else if (enteredPin === "5820") {
+                        showTerminalHint(`<strong>ZUGRIFF VERWEIGERT!</strong> Bob blickt auf seine Notizen: <em>„Du hast die Zahl schon rückwärts gelesen, aber noch nicht von jeder Ziffer 1 abgezogen!“</em>`);
+                    } else {
+                        showTerminalHint(`<strong>ZUGRIFF VERWEIGERT!</strong> Bob blickt auf seine Notizen: <em>„Moment mal – hast du daran gedacht, von jeder Ziffer auf dem Blatt 1 abzuziehen (aus 0 wird 9) und die Zahl danach rückwärts zu lesen?“</em>`);
+                    }
+                    enteredPin = "";
+                    renderPinDisplay();
+                }
+            }
+
+            document.querySelectorAll("[data-key]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    if (enteredPin.length >= 4) return;
+                    playTerminalClick(380 + enteredPin.length * 45);
+                    terminalError.classList.add("hidden");
+                    enteredPin += btn.getAttribute("data-key");
+                    renderPinDisplay();
+                    if (enteredPin.length === 4) {
+                        setTimeout(checkPin, 220);
+                    }
+                });
+            });
+
+            document.getElementById("btn-clear-pin").addEventListener("click", () => {
+                playTerminalClick(260);
+                enteredPin = "";
+                terminalError.classList.add("hidden");
+                renderPinDisplay();
+            });
+
+            document.getElementById("btn-submit-pin").addEventListener("click", () => {
+                if (enteredPin.length === 4) {
+                    checkPin();
+                } else {
+                    playErrorBuzz();
+                }
+            });
+
+            window.addEventListener("keydown", (e) => {
+                if (!terminalUnlockedArea.classList.contains("hidden")) return;
+                if (e.key >= "0" && e.key <= "9" && enteredPin.length < 4) {
+                    playTerminalClick(380 + enteredPin.length * 45);
+                    terminalError.classList.add("hidden");
+                    enteredPin += e.key;
+                    renderPinDisplay();
+                    if (enteredPin.length === 4) {
+                        setTimeout(checkPin, 220);
+                    }
+                } else if (e.key === "Backspace") {
+                    playTerminalClick(260);
+                    enteredPin = enteredPin.slice(0, -1);
+                    renderPinDisplay();
+                } else if (e.key === "Enter" && enteredPin.length === 4) {
+                    checkPin();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
