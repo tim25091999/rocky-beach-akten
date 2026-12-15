@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Die drei ??? • Tag 4: Schatten in der Nacht</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Grundlegende Farb- und Design-Variablen im klassischen "Die drei ???" Design */
+        :root {
+            --bg-navy: #0F172A;
+            --card-navy: #162033;
+            --wheel-inner: #1D2B3F;
+            --paper-warm: #F6F0E4;
+            --paper-shade: #EAE0CC;
+            --ink-dark: #1E1C19;
+            --ddd-white: #FFFFFF;
+            --ddd-red: #E74C3C;
+            --ddd-blue: #3498DB;
+            --gold-accent: #D4AF37;
+            --gold-bright: #E8C652;
+            --crt-green: #2ECC71;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-navy);
+            color: #F1F5F9;
+        }
+
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            background-color: var(--bg-navy);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-ui {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .font-mono-tech {
+            font-family: "Courier New", Courier, monospace;
+        }
+
+        /* Start-Overlay */
+        #start-overlay {
+            background: radial-gradient(circle at center, #18253E 0%, #070B14 100%);
+            transition: opacity 0.55s ease, visibility 0.55s ease;
+        }
+        #start-overlay.hidden-overlay {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Buchseiten-Optik für das Kapitel */
+        .book-page {
+            background: linear-gradient(180deg, #F8F3E8 0%, #EFE6D5 100%);
+            color: var(--ink-dark);
+            border: 1px solid #D5C8B0;
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+        }
+
+        .story-prose p {
+            font-size: 1.08rem;
+            line-height: 1.84;
+            margin-bottom: 1.32rem;
+            color: #1F1C18;
+            text-align: left;
+        }
+
+        .story-prose p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Cäsar-Chiffrierscheibe */
+        #cipher-svg {
+            width: 100%;
+            max-width: 345px;
+            height: auto;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.65));
+        }
+
+        .inner-draggable {
+            cursor: grab;
+        }
+        .inner-draggable:active {
+            cursor: grabbing;
+        }
+
+        /* Pergamentzettel des Phantoms */
+        .parchment-sheet {
+            background: radial-gradient(circle at 25% 20%, #FFFDF8 0%, var(--paper-warm) 60%, var(--paper-shade) 100%);
+            color: var(--ink-dark);
+            border: 1.5px solid #C5B38A;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), inset 0 0 22px rgba(138, 114, 78, 0.22);
+        }
+
+        .word-input {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-align: center;
+            color: #131C28;
+            background-color: #FFFFFF;
+            border: 2px solid #9C8A65;
+            border-radius: 8px;
+            padding: 7px 6px;
+            outline: none;
+            transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+        }
+
+        .word-input::placeholder {
+            color: #B5A689;
+            letter-spacing: 1px;
+            font-weight: normal;
+        }
+
+        .word-input:focus {
+            border-color: #131C28;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.45);
+        }
+
+        .word-input.input-error {
+            border-color: var(--ddd-red);
+            background-color: #FFF2F0;
+        }
+
+        .word-input.input-valid {
+            border-color: #1E8449;
+            background-color: #EAFAF1;
+            color: #145A32;
+        }
+
+        @keyframes shakeBox {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .shake {
+            animation: shakeBox 0.38s ease-in-out;
+        }
+
+        @keyframes revealDossier {
+            from { opacity: 0; transform: translateY(16px) scale(0.98); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .reveal-dossier {
+            animation: revealDossier 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- 1. SPOILERFREIES START-OVERLAY -->
+    <div id="start-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-5 text-center">
+        <div class="max-w-md w-full bg-[#131C2E]/95 border border-[#D4AF37]/40 rounded-3xl p-7 sm:p-8 shadow-2xl">
+            <div class="flex justify-center gap-4 text-5xl font-black mb-5 font-ui tracking-wider">
+                <span class="text-white drop-shadow">?</span>
+                <span class="text-[#E74C3C] drop-shadow">?</span>
+                <span class="text-[#3498DB] drop-shadow">?</span>
+            </div>
+            <div class="inline-block px-3.5 py-1 rounded-full bg-white/10 text-[#E8C652] text-xs font-ui font-bold tracking-widest uppercase mb-3">
+                DIE DREI ??? • ADVENTSKALENDER • TAG 4 | 4. DEZEMBER
+            </div>
+            <h1 class="font-ui text-xl sm:text-2xl font-extrabold text-white mb-3 leading-snug">
+                Kapitel 4: Schatten in der Nacht
+            </h1>
+            <p class="font-ui text-sm text-slate-300 mb-7 leading-relaxed">
+                Kurz vor Mitternacht beziehen Justus, Peter und Bob ihre Verstecke in der dunklen Starlight Roller Rink. Aktiviere die Ermittlungs-Atmosphäre, um die Akte zu öffnen.
+            </p>
+            <button id="btn-start-experience" type="button" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-[#E74C3C] via-[#B83227] to-[#2980B9] text-white font-ui font-extrabold text-sm sm:text-base tracking-wider uppercase shadow-lg shadow-black/60 active:scale-95 transition-transform cursor-pointer">
+                FALLAKTE #04 ÖFFNEN &amp; TON AKTIVIEREN
+            </button>
+            <button id="btn-start-silent" type="button" class="mt-4 text-xs font-ui text-slate-400 underline hover:text-white cursor-pointer">
+                Ohne Hintergrundmusik öffnen
+            </button>
+        </div>
+    </div>
+
+    <!-- 2. SCHWEBENDER AUDIO-PLAYER OBEN RECHTS / KOPFLEISTE -->
+    <header class="sticky top-0 z-40 bg-[#0F172A]/95 backdrop-blur-md border-b border-white/10 px-3 py-2.5 shadow-lg">
+        <div class="max-w-2xl mx-auto flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="flex items-center gap-0.5 font-ui font-black text-lg shrink-0 bg-white/5 px-2.5 py-1 rounded-lg border border-white/10">
+                    <span class="text-white">?</span>
+                    <span class="text-[#E74C3C]">?</span>
+                    <span class="text-[#3498DB]">?</span>
+                </div>
+                <div class="min-w-0">
+                    <div class="font-ui text-[10px] uppercase tracking-wider text-slate-400 font-bold">
+                        Tag 4 • 4. Dezember
+                    </div>
+                    <div id="scene-indicator" class="font-ui text-xs sm:text-sm font-bold text-[#E8C652] truncate">
+                        Starlight Roller Rink • Nachtwache
+                    </div>
+                </div>
+            </div>
+
+            <!-- Audio-Steuerung oben rechts -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="btn-toggle-audio" type="button" class="font-ui text-xs font-bold px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 flex items-center gap-1.5 cursor-pointer" aria-label="Hintergrundmusik ein- oder ausschalten">
+                    <span id="audio-icon">▶</span>
+                    <span id="audio-label">Ton an</span>
+                </button>
+                <label for="volume-slider" class="sr-only">Lautstärke</label>
+                <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.7" class="w-16 sm:w-20 accent-[#3498DB] cursor-pointer" title="Lautstärke">
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. HAUPTBEREICH: KAPITEL 4 & INTERAKTIVES CHIFFRE-TERMINAL -->
+    <main class="max-w-2xl mx-auto px-4 pt-6 pb-20 space-y-8">
+
+        <!-- KAPITEL-KOPF -->
+        <section class="text-center space-y-2.5 pt-1">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/5 border border-white/10 font-ui text-xs font-bold tracking-widest text-slate-300 uppercase">
+                <span>DIE DREI ???</span>
+                <span class="text-[#D4AF37]">•</span>
+                <span>ADVENTSKALENDER</span>
+                <span class="text-[#D4AF37]">•</span>
+                <span>TAG 4 | 4. DEZEMBER</span>
+            </div>
+            <h1 class="font-ui text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-snug">
+                Kapitel 4: Schatten in der Nacht
+            </h1>
+            <p class="font-ui text-xs sm:text-sm text-[#3498DB] font-semibold">
+                Ort: Starlight Roller Rink, Rocky Beach
+            </p>
+        </section>
+
+        <!-- VOLLSTÄNDIGE, UNGEKÜRZTE GESCHICHTE (OHNE BINDESTRICHE IM FLIESSTEXT) -->
+        <article class="book-page rounded-3xl p-6 sm:p-9 relative overflow-hidden">
+            <div class="flex items-center justify-between border-b border-[#C9B99F] pb-3 mb-5 font-ui">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-[#9B2C22]">Ermittlungsbericht • Nachtwache</span>
+                <span class="text-xs font-semibold text-[#685E4F]">22:30 Uhr – Mitternacht</span>
+            </div>
+
+            <div class="story-prose">
+                <p>Als am Abend des vierten Dezembers die Dunkelheit über Rocky Beach hereinbrach, herrschte an der kalifornischen Küste eine klirrende, kristallklare Winterkälte. Der Himmel hatte aufgerissen, und ein fast voller Mond warf sein blasses, silbriges Licht auf die schneebedeckten Dächer der Stadt. Doch während die meisten Bewohner von Rocky Beach es sich an diesem Abend vor prasselnden Kaminfeuern mit heißem Kakao gemütlich machten, schlichen drei dunkel gekleidete Gestalten über den menschenleeren, vereisten Parkplatz der <em>Starlight Roller Rink</em>.</p>
+
+                <p>„Brillante Idee, Justus“, flüsterte Peter Shaw sarkastisch, während er den Kragen seiner dicken Winterjacke bis über die Ohren hochzog und fröstelnd von einem Bein auf das andere trat. „Wirklich genial. Andere Leute sitzen jetzt bei Tante Mathildas frisch gebackenem Kirschkuchen im warmen Wohnzimmer, und wir spielen nachts um halb elf Eiszapfen auf einem verlassenen Parkplatz!“</p>
+
+                <p>„Deine Begeisterung für die kriminalistische Feldarbeit ist wie immer überwältigend, Zweiter“, gab Justus Jonas leise zurück, während er den Schein seiner abgeblendeten Taschenlampe über den Schnee gleiten ließ. „Aber die heutigen Erkenntnisse aus dem Stadtarchiv lassen uns gar keine andere Wahl. Wenn unter dem Parkett tatsächlich ein mechanisches Zifferblatt mit zwölf Drucksensoren verborgen liegt, wird unser Phantom nicht lange zögern, die nächtliche Ruhe für einen weiteren Vorstoß zu nutzen.“</p>
+
+                <p>Bob Andrews, der sich die Wollmütze tief ins Gesicht gezogen hatte und eine kleine Thermoskanne unter dem Arm trug, nickte zustimmend. „Außerdem hat Mr. Higgins uns heute Nachmittag ausdrücklich den Zweitschlüssel für den Seiteneingang überlassen. Niemand außer uns weiß, dass wir heute Nacht hier drinnen Wache halten.“</p>
+
+                <p>Behutsam schob Justus den Messingschlüssel in das Schloss der schweren Stahltür neben den Lieferantenrampen. Mit einem leisen, kaum hörbaren Klicken gab der Riegel nach. Die drei Detektive schlüpften ins Innere des Gebäudes und zogen die Tür vorsichtig wieder ins Schloss, ohne sie abzuschließen, um im Notfall einen schnellen Rückzugsweg zu haben.</p>
+
+                <p>Im Inneren der <em>Starlight Roller Rink</em> herrschte eine fast greifbare, ehrfürchtige Stille. Nur das leise, gleichmäßige Ticken der großen Pendeluhr im Foyer drang gedämpft durch die geschlossene Schwingtür. Als die drei Jungs den großen Hallenraum betraten, blieben sie unwillkürlich stehen und blickten hinauf zu den hohen Bogenfenstern und Oberlichtern. Durch die teilweise vom Schnee befreiten Glasscheiben fiel das kalte Mondlicht direkt auf das spiegelglatte Eichenparkett und ließ die weitläufige ovale Bahn wie einen zugefrorenen Bergsee schimmern.</p>
+
+                <p>„Unheimlich“, murmelte Peter und sah sich nervös nach allen Seiten um. „Bei Tag sieht diese Halle ja ganz gemütlich aus, aber nachts... da könnte hinter jedem Pfeiler jemand stehen.“</p>
+
+                <p>„Konzentrieren wir uns auf unsere Positionen, Kollegen“, ordnete Justus im Flüsterton an. „Wir teilen uns auf, damit wir sowohl den Haupteingang als auch die Umkleideräume und die eigentliche Bahn im Blick behalten. Bob, du postierst dich oben auf der kleinen Empore beim Mischpult. Von dort aus hast du die gesamte Fläche unter Beobachtung. Peter, du gehst hinüber zur gegenüberliegenden Seite hinter die hölzerne Bande nahe des Notausgangs. Ich selbst bleibe hier im Schatten der Kassenloge.“</p>
+
+                <p>„Und wie verständigen wir uns, falls etwas passiert?“, fragte Peter besorgt.</p>
+
+                <p>„Mit unseren Walkie Talkies auf Kanal drei, aber ausschließlich auf niedrigster Lautstärke“, erwiderte Justus. „Kein unnötiges Licht und keine hastigen Bewegungen. Sobald sich etwas rührt, geben wir ein kurzes Klickzeichen.“</p>
+
+                <p>Lautlos huschten die drei Detektive an ihre vereinbarten Plätze. Peter kauerte sich hinter die kniehohe Holzbande am südlichen Ende der Bahn, zog seine Beine an den Körper und versuchte, seinen Atem möglichst ruhig zu halten. Oben auf der Empore richtete Bob sein kleines Nachtsichtglas auf die Mitte des Parketts, während Justus hinter dem schweren Samtvorhang der Kassenloge verschwand.</p>
+
+                <p>Minuten verstrichen. Aus den Minuten wurde eine halbe Stunde, dann eine ganze. In der großen Halle war es inzwischen empfindlich kalt geworden, da Hausmeister Grumble die Heizung am Abend vollständig heruntergedreht hatte. Ab und zu knackte ein alter Holzbalken im Dachstuhl unter der Last des Schnees, und einmal ließ ein leises Rascheln nahe der Getränkebar Peter zusammenzucken, bis er erkannte, dass lediglich ein Luftzug ein paar Servietten vom Tresen geweht hatte.</p>
+
+                <p>Kurz vor Mitternacht begann Peter bereits, heimlich die Sekunden zu zählen, als plötzlich die große Pendeluhr im Foyer zum Schlag ausholte. Zwölf tiefe, dunkle Glockenschläge hallten durch das stille Gebäude.</p>
+
+                <p>Noch während der letzte Ton der Uhr langsam in den hohen Deckenbalken verklang, erstarrte Peter.</p>
+
+                <p>Da war ein Geräusch. Es kam nicht vom Dach und nicht aus dem Foyer, sondern direkt aus dem dunklen Korridor, der von den Umkleideräumen zur Rollschuhbahn führte. Es war ein leises, aber unverkennbares mechanisches Surren, begleitet von einem rhythmischen, rollenden Klacken auf den Holzdielen.</p>
+
+                <p><em>Srrrr klack. Srrrr klack.</em></p>
+
+                <p>Rollschuhe!</p>
+
+                <p>Peters Herz machte einen gewaltigen Satz. Blitzschnell drückte er zweimal kurz auf die Sendetaste seines Walkie Talkies, um Justus und Bob zu alarmieren. Oben auf der Empore huschte ein schwacher Lichtpunkt über Bobs Brillengläser, als der Dritte Detektiv das Zeichen bestätigte.</p>
+
+                <p>Im selben Augenblick öffnete sich die Schwingtür am Ende der Bahn.</p>
+
+                <p>Eine schattenhafte Gestalt glitt lautlos auf das mondbeschienene Parkett hinaus. Sie war groß, trug einen weiten, bodenlangen schwarzen Mantel, der bei jeder Bewegung wie die Flügel einer riesigen Fledermaus hinter ihr herwehte, und eine tief ins Gesicht gezogene Kapuze verbarg ihre Züge vollständig im Schatten.</p>
+
+                <p>Ohne auch nur einen einzigen Blick nach rechts oder links zu werfen, beschleunigte das Phantom auf der Bahn. Mit einer unheimlichen, fast schwerelosen Eleganz zog die Gestalt weite Bögen über das glatte Holz, setzte zu einer raschen Drehung an und glitt immer wieder gezielt über bestimmte Punkte nahe der Bahnmitte hinweg, als würde sie eine unsichtbare Melodie nachtanzen. Dabei hielt sie in der linken Hand ein kleines, schwach glimmendes Leselämpchen und studierte im Fahren immer wieder ein gefaltetes Blatt Papier.</p>
+
+                <p>Peter hielt den Atem an. Die Art und Weise, wie sich dieser Unbekannte auf Rollen bewegte, verriet jahrelange Erfahrung. Das war kein gewöhnlicher Einbrecher.</p>
+
+                <p>Plötzlich blickte das Phantom auf, als hätte es trotz der Dunkelheit gespürt, dass es beobachtet wurde. Der schwach glimmende Lichtpunkt erlosch augenblicklich, und die Gestalt drehte scharf ab, direkt auf den dunklen Gang zum Notausgang zu.</p>
+
+                <p>„Halt! Stehen bleiben!“, brüllte Peter, vergaß in diesem Moment jede Vorsicht und sprang mit einem Satz über die hölzerne Bande auf das Parkett.</p>
+
+                <p>Doch der Zweite Detektiv hatte in seinem Eifer eine entscheidende physikalische Tatsache außer Acht gelassen: Er trug keine Rollschuhe, sondern glatte, vom Schnee noch leicht feuchte Winterstiefel. Kaum berührten seine Sohlen das frisch gebohnerte Eichenholz, verlor Peter den Halt unter den Füßen. Mit wild rudernden Armen schlitterte er wie ein hilfloser Käfer quer über die Bahn und prallte mit einem dumpfen Poltern gegen die gegenüberliegende Bande.</p>
+
+                <p>„Autsch!“, stöhnte Peter benommen, während das Phantom bereits blitzschnell in den dunklen Flur entkam. Eine Sekunde später fiel die schwere Notausgangstür mit einem lauten Metallschlag ins Schloss, und draußen im Schnee knirschten hastige Schritte in Richtung der Küstenstraße davon.</p>
+
+                <p>„Peter! Ist dir etwas passiert?“, rief Justus, der gemeinsam mit Bob aus seinem Versteck herbeigeeilt war und den Lichtkegel seiner Taschenlampe auf seinen am Boden sitzenden Freund richtete.</p>
+
+                <p>„Nur mein Stolz und mein rechtes Knie“, brummte Peter und ließ sich von Bob auf die Beine helfen. „Verflixt noch mal! Ich hatte ihn fast! Aber auf diesem glatten Parkett hat man ohne Rollen nicht den Hauch einer Chance!“</p>
+
+                <p>„Tröste dich, Zweiter“, sagte Justus ruhig und schwenkte seine Taschenlampe suchend über den Boden nahe des Ausgangs. „Deine stürmische Attacke war keineswegs vergebens. Unser Phantom musste so überstürzt fliehen, dass es etwas verloren hat!“</p>
+
+                <p>Tatsächlich! Direkt vor der Schwingtür zum Notausgang, genau an der Stelle, an der die Gestalt ihre scharfe Kehrtwende vollzogen hatte, lag ein zusammengeknülltes Stück Pergamentpapier neben einer kleinen, kreisrunden Scheibe aus dünner Pappe und Messing.</p>
+
+                <p>Justus hob beide Gegenstände behutsam auf, strich das zerknitterte Pergament glatt und leuchtete mit seiner Lampe darauf. Auf dem Papier standen seltsam verschlüsselte Buchstabengruppen, und auf der Rückseite befand sich ein deutlicher Hinweis für die kleine Drehscheibe.</p>
+
+                <p>„Eine klassische Cäsar Chiffrierscheibe!“, rief Bob begeistert aus, als er einen Blick auf die Buchstabenringe warf. „Und seht euch den Hinweis auf der Rückseite des Zettels an, Kollegen: Der Buchstabe A entspricht dem Buchstaben D!“</p>
+
+                <p>Justus zupfte sich triumphierend an der Unterlippe, während ein breites Lächeln über sein Gesicht huschte. „Ausgezeichnet! Es scheint, als hätte unser geheimnisvoller Rollkunstläufer uns unfreiwillig den entscheidenden Hinweis hinterlassen, worum es bei diesem nächtlichen Spuk wirklich geht. Gehen wir zurück in den warmen Wohnwagen und entschlüsseln diese Botschaft!“</p>
+            </div>
+
+            <!-- ERMITTLUNGSAUFTRAG -->
+            <div class="mt-7 bg-[#E7DEC9] border-l-4 border-[#9B2C22] rounded-r-2xl p-5 font-ui">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-[#9B2C22] mb-2">
+                    Euer Auftrag für Tag 4
+                </div>
+                <ol class="list-decimal list-inside space-y-2 text-sm text-[#24201B] leading-relaxed">
+                    <li>Stellt unten im <strong>Detektivterminal</strong> die Cäsar Chiffrierscheibe auf die Verschiebung <strong>A = D</strong> ein (dreht den inneren Ring per Finger oder Tasten, bis das Schloss einrastet).</li>
+                    <li>Sucht jeden Geheimtext-Buchstaben im dunklen Innenring, lest den zugehörigen Klartext-Buchstaben im hellen Außenring ab und tragt alle sieben Wörter ein!</li>
+                </ol>
+            </div>
+        </article>
+
+        <!-- 4. INTERAKTIVES RÄTSEL-MODUL IM "DIE DREI ???"-TERMINAL -->
+        <section id="terminal-section" class="bg-[#162033] border-2 border-[#D4AF37]/50 rounded-3xl p-5 sm:p-7 shadow-2xl space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3 font-mono-tech">
+                <div class="flex items-center gap-2">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#3498DB] animate-pulse"></span>
+                    <span class="text-xs sm:text-sm font-bold text-[#E8C652] tracking-wider uppercase">
+                        DETEKTIVTERMINAL • BEWEISSTÜCK #04
+                    </span>
+                </div>
+                <span class="text-[11px] text-slate-300 bg-black/40 border border-white/15 px-2.5 py-0.5 rounded">
+                    FUNDORT: NOTAUSGANG
+                </span>
+            </div>
+
+            <!-- DREHBARE CÄSAR-CHIFFRIERSCHEIBE -->
+            <div class="bg-[#0F172A]/85 border border-white/10 rounded-2xl p-4 sm:p-5">
+                <div class="text-center mb-3">
+                    <h2 class="font-ui text-base sm:text-lg font-extrabold text-white">
+                        Interaktive Cäsar-Chiffrierscheibe
+                    </h2>
+                    <div class="grid grid-cols-2 gap-2 mt-2 font-mono-tech text-xs font-bold">
+                        <div class="bg-[#F6F0E4] text-[#1E1C19] py-1.5 px-2 rounded-lg border border-[#C5B38A]">
+                            Außen = Klartext
+                        </div>
+                        <div class="bg-[#1D2B3F] text-[#E8C652] py-1.5 px-2 rounded-lg border border-[#D4AF37]/40">
+                            Innen = Geheimtext
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SVG-Scheibe -->
+                <div class="flex justify-center items-center my-2">
+                    <svg id="cipher-svg" viewBox="0 0 420 420" role="img" aria-label="Drehbare Cäsar-Chiffrierscheibe">
+                        <defs>
+                            <radialGradient id="hubGrad" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#273A54" />
+                                <stop offset="85%" stop-color="#192536" />
+                                <stop offset="100%" stop-color="#0F172A" />
+                            </radialGradient>
+                        </defs>
+
+                        <!-- Äußerer Goldrahmen -->
+                        <circle id="wheel-outer-rim" cx="210" cy="210" r="203" fill="#0F172A" stroke="#D4AF37" stroke-width="3" />
+
+                        <!-- Fester Außenring (A-Z) -->
+                        <g id="outer-ring"></g>
+
+                        <!-- Drehbarer Innenring (A-Z) -->
+                        <g id="inner-ring" class="inner-draggable"></g>
+
+                        <!-- Feste Nabe -->
+                        <circle id="hub-circle" cx="210" cy="210" r="92" fill="url(#hubGrad)" stroke="#D4AF37" stroke-width="2.5" pointer-events="none" />
+                        <circle cx="210" cy="210" r="85" fill="none" stroke="#D4AF37" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.55" pointer-events="none" />
+
+                        <!-- Roter Zeiger auf 12 Uhr -->
+                        <polygon points="210,55 203,43 217,43" fill="#E74C3C" pointer-events="none" />
+
+                        <!-- Beschriftung in der Nabe -->
+                        <text x="210" y="185" text-anchor="middle" fill="#D4AF37" font-family="Courier New, monospace" font-weight="bold" font-size="12.5" letter-spacing="1" pointer-events="none">CÄSAR-SCHEIBE</text>
+                        <line x1="150" y1="194" x2="270" y2="194" stroke="#D4AF37" stroke-width="1" opacity="0.45" pointer-events="none" />
+                        <text id="hub-line-1" x="210" y="213" text-anchor="middle" fill="#ECF0F1" font-family="Courier New, monospace" font-weight="bold" font-size="12" pointer-events="none">A (Außen) = K</text>
+                        <text id="hub-line-2" x="210" y="232" text-anchor="middle" fill="#9FB0C4" font-family="sans-serif" font-size="10" pointer-events="none">Ziel: A = D einstellen</text>
+                    </svg>
+                </div>
+
+                <!-- Live-Einrast-Status -->
+                <div class="flex justify-center my-3">
+                    <div id="lock-status-pill" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0F172A] border border-[#D4AF37]/50 font-mono-tech text-xs sm:text-sm font-bold text-[#E8C652] transition-all duration-300">
+                        <span id="lock-status-icon">🔓</span>
+                        <span id="lock-status-text">Aktuell: A (Außen) = K (Innen)</span>
+                    </div>
+                </div>
+
+                <!-- Touch-Buttons zum Drehen -->
+                <div class="grid grid-cols-2 gap-3">
+                    <button type="button" id="btn-left" class="font-ui py-3 px-3 rounded-xl bg-[#1E2E47] hover:bg-[#273B5B] active:scale-95 text-white text-sm font-bold border border-[#D4AF37]/45 flex items-center justify-center gap-2 shadow cursor-pointer transition-transform">
+                        <span class="text-[#D4AF37]">◀</span> Links drehen
+                    </button>
+                    <button type="button" id="btn-right" class="font-ui py-3 px-3 rounded-xl bg-[#1E2E47] hover:bg-[#273B5B] active:scale-95 text-white text-sm font-bold border border-[#D4AF37]/45 flex items-center justify-center gap-2 shadow cursor-pointer transition-transform">
+                        Rechts drehen <span class="text-[#D4AF37]">▶</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PERGAMENTZETTEL MIT DEN 7 WORTFELDERN -->
+            <div class="parchment-sheet rounded-2xl p-5 sm:p-6">
+                <div class="flex items-center justify-between border-b-2 border-[#9B2C22]/70 pb-2.5 mb-4 font-mono-tech">
+                    <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#8B261D]">
+                        Geheimbotschaft des Phantoms
+                    </span>
+                    <span class="text-[11px] font-bold bg-[#E6D9BA] border border-[#BFA97A] px-2 py-0.5 rounded text-[#4A3E2E]">
+                        Asservat #04-B
+                    </span>
+                </div>
+
+                <form id="cipher-form" novalidate>
+                    <!-- Die 7 Geheimwörter mit Eingabefeldern passender Länge -->
+                    <div id="words-grid" class="flex flex-wrap justify-center gap-3 my-3"></div>
+
+                    <div class="mt-4 bg-[#EBE0C4]/75 border border-dashed border-[#9C8A65] rounded-xl p-3 text-center font-mono-tech text-xs text-[#362D22]">
+                        Rückseite des Pergaments: <strong>„Schlüssel: A = D (Suche den Geheimtext im dunklen Innenring!)“</strong>
+                    </div>
+
+                    <div class="mt-5 space-y-3">
+                        <button type="submit" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-b from-[#E8C652] to-[#D4AF37] hover:brightness-105 active:scale-[0.985] text-[#0F172A] font-ui font-black text-sm sm:text-base tracking-wider uppercase shadow-lg shadow-black/30 cursor-pointer transition-transform">
+                            BOTSCHAFT ENTSCHLÜSSELN
+                        </button>
+
+                        <!-- Detektiv-Rückmeldung bei Fehlern -->
+                        <div id="feedback-box" class="hidden rounded-xl bg-[#E74C3C]/15 border border-[#E74C3C]/70 p-3.5 font-ui text-xs sm:text-sm text-[#3A1814]" role="alert">
+                            <div class="font-extrabold text-[#B02A1E] mb-1">⚠ NOCH NICHT GANZ ENTSCHLÜSSELT</div>
+                            <div id="feedback-text"></div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 5. FREIGESCHALTETE FALLAKTE #04 -->
+            <div id="dossier-card" class="hidden bg-gradient-to-b from-[#142B22] to-[#0D1E18] border-2 border-[#2ECC71] rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4" aria-live="polite">
+                <div class="inline-block px-3 py-1 rounded-full bg-[#2ECC71]/20 border border-[#2ECC71]/50 font-mono-tech text-xs font-extrabold text-[#2ECC71] uppercase tracking-wider">
+                    ✓ BOTSCHAFT BESTÄTIGT • FALLAKTE #04 FREIGESCHALTET
+                </div>
+
+                <div class="bg-[#0B121C] border-2 border-[#D4AF37] rounded-xl p-4 text-center font-mono-tech text-base sm:text-lg font-extrabold text-[#E8C652] tracking-wide">
+                    „DAS GEHEIMNIS LIEGT IM HERZEN DER BAHN!“
+                </div>
+
+                <div class="font-ui text-sm sm:text-base text-slate-200 space-y-2 leading-relaxed">
+                    <p class="font-bold text-white">Justus schlägt flach mit der Hand auf die Tischplatte:</p>
+                    <blockquote class="pl-3.5 border-l-4 border-[#D4AF37] italic text-[#F6F0E4]">
+                        „Genau im Zentrum der ovalen Bahn! Dort liegt die Hauptachse von Elias Vances verborgenem Uhrwerk. Aber wer hat diesen Zettel verloren? So wie das Phantom vorhin auf Rollen über das Parkett geglitten ist, handelt es sich um einen erstklassigen Rollkunstläufer! Morgen nehmen wir uns die Meldeliste und die Umkleidekabinen der Konkurrenz vor!“
+                    </blockquote>
+                </div>
+
+                <div class="pt-3 border-t border-[#2ECC71]/30 flex items-center justify-between font-mono-tech text-xs font-bold text-[#2ECC71]">
+                    <span>TAG 4 ABGESCHLOSSEN</span>
+                    <span>WEITER AM 5. DEZEMBER</span>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center font-mono-tech text-xs text-slate-400 space-y-2">
+            <div>Die drei ??? Adventskalender • Spezialfall: Das Phantom der Starlight-Halle</div>
+            <button type="button" id="reset-btn" class="underline hover:text-white cursor-pointer">
+                Scheibe &amp; Eingaben zurücksetzen
+            </button>
+        </footer>
+
+    </main>
+
+    <script>
+        (function () {
+            /* =========================================================================
+               1. FILM-NOIR SOUNDTRACK, PENDELUHR & MECHANISCHE EFFEKTE (WEB AUDIO API)
+               ========================================================================= */
+            let audioCtx = null;
+            let masterGain = null;
+            let padFilter = null;
+            let padGain = null;
+
+            let isPlaying = false;
+            let chordTimer = null;
+            let clockTimer = null;
+            let chordIndex = 0;
+
+            const startOverlay = document.getElementById("start-overlay");
+            const btnStartExp = document.getElementById("btn-start-experience");
+            const btnStartSilent = document.getElementById("btn-start-silent");
+            const btnToggleAudio = document.getElementById("btn-toggle-audio");
+            const audioIcon = document.getElementById("audio-icon");
+            const audioLabel = document.getElementById("audio-label");
+            const volumeSlider = document.getElementById("volume-slider");
+
+            // Dunkle, nächtliche D-Moll Film-Noir-Akkorde
+            const NOIR_CHORDS = [
+                { bass: 73.42, notes: [146.83, 174.61, 220.00, 261.63] }, // Dm7
+                { bass: 58.27, notes: [116.54, 174.61, 220.00, 261.63] }, // Bbmaj7/F
+                { bass: 49.00, notes: [146.83, 196.00, 233.08, 293.66] }, // Gm7
+                { bass: 55.00, notes: [130.81, 164.81, 220.00, 277.18] }  // A7sus4 -> A7
+            ];
+
+            function initAudioEngine() {
+                if (audioCtx) return;
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+
+                masterGain = audioCtx.createGain();
+                masterGain.gain.value = parseFloat(volumeSlider.value);
+                masterGain.connect(audioCtx.destination);
+
+                padFilter = audioCtx.createBiquadFilter();
+                padFilter.type = "lowpass";
+                padFilter.frequency.value = 320;
+                padFilter.Q.value = 1.2;
+
+                padGain = audioCtx.createGain();
+                padGain.gain.value = 0.22;
+
+                padFilter.connect(padGain);
+                padGain.connect(masterGain);
+
+                // Dezentes nächtliches Hallen-Rauschen
+                const bufferSize = audioCtx.sampleRate * 3;
+                const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = noiseBuffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * 0.4;
+                }
+                const noiseSrc = audioCtx.createBufferSource();
+                noiseSrc.buffer = noiseBuffer;
+                noiseSrc.loop = true;
+
+                const noiseFilter = audioCtx.createBiquadFilter();
+                noiseFilter.type = "lowpass";
+                noiseFilter.frequency.value = 180;
+
+                const noiseGain = audioCtx.createGain();
+                noiseGain.gain.value = 0.02;
+
+                noiseSrc.connect(noiseFilter);
+                noiseFilter.connect(noiseGain);
+                noiseGain.connect(masterGain);
+                noiseSrc.start();
+            }
+
+            function playNoirChord(chord) {
+                if (!audioCtx || !isPlaying) return;
+                const now = audioCtx.currentTime;
+                const duration = 5.4;
+
+                // Tiefer Bass-Drone
+                const subOsc = audioCtx.createOscillator();
+                const subFilter = audioCtx.createBiquadFilter();
+                const subGain = audioCtx.createGain();
+
+                subOsc.type = "sawtooth";
+                subOsc.frequency.setValueAtTime(chord.bass, now);
+                subFilter.type = "lowpass";
+                subFilter.frequency.setValueAtTime(160, now);
+
+                subGain.gain.setValueAtTime(0.0001, now);
+                subGain.gain.linearRampToValueAtTime(0.18, now + 1.4);
+                subGain.gain.setValueAtTime(0.16, now + 3.6);
+                subGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                subOsc.connect(subFilter);
+                subFilter.connect(subGain);
+                subGain.connect(masterGain);
+                subOsc.start(now);
+                subOsc.stop(now + duration + 0.1);
+
+                // Gedämpfte E-Piano-Fläche
+                chord.notes.forEach((freq, idx) => {
+                    const osc1 = audioCtx.createOscillator();
+                    const osc2 = audioCtx.createOscillator();
+                    const vGain = audioCtx.createGain();
+
+                    osc1.type = "triangle";
+                    osc2.type = "sine";
+                    osc1.frequency.setValueAtTime(freq, now);
+                    osc2.frequency.setValueAtTime(freq * 1.003, now);
+
+                    const peak = idx === 0 ? 0.09 : 0.065;
+                    vGain.gain.setValueAtTime(0.0001, now);
+                    vGain.gain.linearRampToValueAtTime(peak, now + 1.5);
+                    vGain.gain.setValueAtTime(peak * 0.9, now + 3.5);
+                    vGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                    osc1.connect(vGain);
+                    osc2.connect(vGain);
+                    vGain.connect(padFilter);
+
+                    osc1.start(now);
+                    osc2.start(now);
+                    osc1.stop(now + duration + 0.1);
+                    osc2.stop(now + duration + 0.1);
+                });
+            }
+
+            // Dumpfes Ticken und gelegentlicher Mitternachts-Glockenschlag der Pendeluhr
+            function playPendulumClock(step) {
+                if (!audioCtx || !isPlaying) return;
+                const now = audioCtx.currentTime;
+
+                // Alle 24 Sekunden ein tiefer, gedämpfter Glockenschlag der Foyer-Uhr
+                if (step > 0 && step % 24 === 0) {
+                    const bellFreqs = [110, 220, 277.18];
+                    bellFreqs.forEach((f, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const g = audioCtx.createGain();
+                        osc.type = "sine";
+                        osc.frequency.setValueAtTime(f, now);
+                        g.gain.setValueAtTime(0.0001, now);
+                        g.gain.linearRampToValueAtTime(idx === 0 ? 0.08 : 0.03, now + 0.04);
+                        g.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
+                        osc.connect(g);
+                        g.connect(masterGain);
+                        osc.start(now);
+                        osc.stop(now + 2.9);
+                    });
+                    return;
+                }
+
+                // Sanftes Tick-Tack
+                const osc = audioCtx.createOscillator();
+                const filter = audioCtx.createBiquadFilter();
+                const gain = audioCtx.createGain();
+
+                osc.type = "triangle";
+                osc.frequency.setValueAtTime(step % 2 === 0 ? 300 : 255, now);
+                osc.frequency.exponentialRampToValueAtTime(90, now + 0.035);
+
+                filter.type = "lowpass";
+                filter.frequency.value = 420;
+
+                gain.gain.setValueAtTime(step % 2 === 0 ? 0.045 : 0.032, now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
+
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(masterGain);
+                osc.start(now);
+                osc.stop(now + 0.045);
+            }
+
+            function startSoundtrackLoops() {
+                if (chordTimer) clearInterval(chordTimer);
+                if (clockTimer) clearInterval(clockTimer);
+
+                playNoirChord(NOIR_CHORDS[chordIndex % NOIR_CHORDS.length]);
+                chordIndex++;
+
+                chordTimer = setInterval(() => {
+                    if (!isPlaying || !audioCtx) return;
+                    playNoirChord(NOIR_CHORDS[chordIndex % NOIR_CHORDS.length]);
+                    chordIndex++;
+                }, 4800);
+
+                let clockStep = 0;
+                clockTimer = setInterval(() => {
+                    if (!isPlaying || !audioCtx) return;
+                    playPendulumClock(clockStep);
+                    clockStep++;
+                }, 1000);
+            }
+
+            function setAudioState(active) {
+                initAudioEngine();
+                if (audioCtx.state === "suspended") {
+                    audioCtx.resume();
+                }
+                isPlaying = active;
+                if (isPlaying) {
+                    masterGain.gain.setTargetAtTime(parseFloat(volumeSlider.value), audioCtx.currentTime, 0.25);
+                    audioIcon.textContent = "⏸";
+                    audioLabel.textContent = "Pause";
+                    startSoundtrackLoops();
+                } else {
+                    masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.2);
+                    audioIcon.textContent = "▶";
+                    audioLabel.textContent = "Ton an";
+                }
+            }
+
+            // Sattes mechanisches Zahnrad-Klicken beim Drehen der Cäsar-Scheibe
+            function playGearClick(isLockAlign = false) {
+                if (!audioCtx) {
+                    initAudioEngine();
+                }
+                if (audioCtx.state === "suspended") {
+                    audioCtx.resume();
+                }
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = "triangle";
+                if (isLockAlign) {
+                    // Hellerer, satter Einrast-Klick bei A = D
+                    osc.frequency.setValueAtTime(620, now);
+                    osc.frequency.exponentialRampToValueAtTime(880, now + 0.06);
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+                } else {
+                    osc.frequency.setValueAtTime(340, now);
+                    osc.frequency.exponentialRampToValueAtTime(110, now + 0.032);
+                    gain.gain.setValueAtTime(0.09, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.036);
+                }
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.1);
+            }
+
+            // Tresor-Öffnungs-Sound bei gelöster Botschaft
+            function playVaultUnlockSound() {
+                if (!audioCtx) initAudioEngine();
+                if (audioCtx.state === "suspended") audioCtx.resume();
+
+                // Mechanischer Riegel-Schlag + warmer D-Dur-Akkord
+                const now = audioCtx.currentTime;
+                const clunk = audioCtx.createOscillator();
+                const clunkGain = audioCtx.createGain();
+                clunk.type = "sawtooth";
+                clunk.frequency.setValueAtTime(140, now);
+                clunk.frequency.exponentialRampToValueAtTime(55, now + 0.16);
+                clunkGain.gain.setValueAtTime(0.16, now);
+                clunkGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+                clunk.connect(clunkGain);
+                clunkGain.connect(audioCtx.destination);
+                clunk.start(now);
+                clunk.stop(now + 0.19);
+
+                const chord = [293.66, 369.99, 440.00, 587.33];
+                chord.forEach((freq, idx) => {
+                    const t = now + 0.14 + idx * 0.11;
+                    const osc = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    osc.type = "triangle";
+                    osc.frequency.setValueAtTime(freq, t);
+                    g.gain.setValueAtTime(0.001, t);
+                    g.gain.exponentialRampToValueAtTime(0.12, t + 0.06);
+                    g.gain.exponentialRampToValueAtTime(0.001, t + 1.15);
+                    osc.connect(g);
+                    g.connect(audioCtx.destination);
+                    osc.start(t);
+                    osc.stop(t + 1.2);
+                });
+            }
+
+            function playErrorSound() {
+                if (!audioCtx) initAudioEngine();
+                if (audioCtx.state === "suspended") audioCtx.resume();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const g = audioCtx.createGain();
+                osc.type = "sawtooth";
+                osc.frequency.setValueAtTime(115, now);
+                osc.frequency.linearRampToValueAtTime(85, now + 0.28);
+                g.gain.setValueAtTime(0.11, now);
+                g.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                osc.connect(g);
+                g.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.32);
+            }
+
+            btnStartExp.addEventListener("click", () => {
+                startOverlay.classList.add("hidden-overlay");
+                setAudioState(true);
+            });
+
+            btnStartSilent.addEventListener("click", () => {
+                startOverlay.classList.add("hidden-overlay");
+                initAudioEngine();
+            });
+
+            btnToggleAudio.addEventListener("click", () => {
+                setAudioState(!isPlaying);
+            });
+
+            volumeSlider.addEventListener("input", () => {
+                if (masterGain && audioCtx && isPlaying) {
+                    masterGain.gain.setTargetAtTime(parseFloat(volumeSlider.value), audioCtx.currentTime, 0.08);
+                }
+            });
+
+            /* =========================================================================
+               2. INTERAKTIVE CÄSAR-CHIFFRIERSCHEIBE (START: A = K, ZIEL: A = D)
+               ========================================================================= */
+            const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            const STEP_DEG = 360 / 26;
+            const TARGET_SHIFT = 3;   // A (Außen) = D (Innen)
+            const INITIAL_SHIFT = 10; // Startet bewusst verstellt auf A = K
+
+            let currentShift = INITIAL_SHIFT;
+            let currentRotationDeg = -INITIAL_SHIFT * STEP_DEG;
+            let lastSpokenStep = INITIAL_SHIFT;
+
+            const svgEl = document.getElementById("cipher-svg");
+            const outerRingEl = document.getElementById("outer-ring");
+            const innerRingEl = document.getElementById("inner-ring");
+            const wheelOuterRim = document.getElementById("wheel-outer-rim");
+            const hubCircle = document.getElementById("hub-circle");
+            const hubLine1 = document.getElementById("hub-line-1");
+            const hubLine2 = document.getElementById("hub-line-2");
+            const lockStatusPill = document.getElementById("lock-status-pill");
+            const lockStatusIcon = document.getElementById("lock-status-icon");
+            const lockStatusText = document.getElementById("lock-status-text");
+
+            const innerLetterTexts = [];
+
+            function buildSectorPath(cx, cy, rIn, rOut, aStart, aEnd) {
+                const toRad = (deg) => ((deg - 90) * Math.PI) / 180;
+                const x1 = cx + rOut * Math.cos(toRad(aStart));
+                const y1 = cy + rOut * Math.sin(toRad(aStart));
+                const x2 = cx + rOut * Math.cos(toRad(aEnd));
+                const y2 = cy + rOut * Math.sin(toRad(aEnd));
+                const x3 = cx + rIn * Math.cos(toRad(aEnd));
+                const y3 = cy + rIn * Math.sin(toRad(aEnd));
+                const x4 = cx + rIn * Math.cos(toRad(aStart));
+                const y4 = cy + rIn * Math.sin(toRad(aStart));
+                return `M ${x1} ${y1} A ${rOut} ${rOut} 0 0 1 ${x2} ${y2} L ${x3} ${y3} A ${rIn} ${rIn} 0 0 0 ${x4} ${y4} Z`;
+            }
+
+            function initWheel() {
+                const ns = "http://www.w3.org/2000/svg";
+                const cx = 210;
+                const cy = 210;
+
+                for (let i = 0; i < 26; i++) {
+                    const ch = ALPHABET[i];
+                    const midAngle = i * STEP_DEG;
+                    const startA = midAngle - STEP_DEG / 2;
+                    const endA = midAngle + STEP_DEG / 2;
+                    const rad = ((midAngle - 90) * Math.PI) / 180;
+
+                    // Fester Außenring (Klartext, A auf 12 Uhr rot hervorgehoben)
+                    const outPath = document.createElementNS(ns, "path");
+                    outPath.setAttribute("d", buildSectorPath(cx, cy, 148, 198, startA, endA));
+                    outPath.setAttribute("fill", i === 0 ? "#F3E2BC" : "#FAF3E0");
+                    outPath.setAttribute("stroke", "#BBA77F");
+                    outPath.setAttribute("stroke-width", "1");
+                    outerRingEl.appendChild(outPath);
+
+                    const ox = cx + 173 * Math.cos(rad);
+                    const oy = cy + 173 * Math.sin(rad);
+                    const outTxt = document.createElementNS(ns, "text");
+                    outTxt.setAttribute("x", ox);
+                    outTxt.setAttribute("y", oy);
+                    outTxt.setAttribute("text-anchor", "middle");
+                    outTxt.setAttribute("dominant-baseline", "central");
+                    outTxt.setAttribute("font-family", "Courier New, monospace");
+                    outTxt.setAttribute("font-weight", "bold");
+                    outTxt.setAttribute("font-size", "17");
+                    outTxt.setAttribute("fill", i === 0 ? "#E74C3C" : "#1C1915");
+                    outTxt.setAttribute("transform", `rotate(${midAngle}, ${ox}, ${oy})`);
+                    outTxt.textContent = ch;
+                    outerRingEl.appendChild(outTxt);
+
+                    // Drehbarer Innenring (Geheimtext)
+                    const inPath = document.createElementNS(ns, "path");
+                    inPath.setAttribute("d", buildSectorPath(cx, cy, 94, 145, startA, endA));
+                    inPath.setAttribute("fill", "#1D2B3F");
+                    inPath.setAttribute("stroke", "#D4AF37");
+                    inPath.setAttribute("stroke-opacity", "0.35");
+                    inPath.setAttribute("stroke-width", "1");
+                    innerRingEl.appendChild(inPath);
+
+                    const ix = cx + 119.5 * Math.cos(rad);
+                    const iy = cy + 119.5 * Math.sin(rad);
+                    const inTxt = document.createElementNS(ns, "text");
+                    inTxt.setAttribute("x", ix);
+                    inTxt.setAttribute("y", iy);
+                    inTxt.setAttribute("text-anchor", "middle");
+                    inTxt.setAttribute("dominant-baseline", "central");
+                    inTxt.setAttribute("font-family", "Courier New, monospace");
+                    inTxt.setAttribute("font-weight", "bold");
+                    inTxt.setAttribute("font-size", "16");
+                    inTxt.setAttribute("fill", "#ECF0F1");
+                    inTxt.setAttribute("transform", `rotate(${midAngle}, ${ix}, ${iy})`);
+                    inTxt.textContent = ch;
+                    innerRingEl.appendChild(inTxt);
+                    innerLetterTexts.push(inTxt);
+                }
+            }
+
+            function updateWheelDisplay(smooth = true, withSound = false) {
+                innerRingEl.style.transition = smooth ? "transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)" : "none";
+                innerRingEl.setAttribute("transform", `rotate(${currentRotationDeg}, 210, 210)`);
+
+                const steps = Math.round(-currentRotationDeg / STEP_DEG);
+                currentShift = ((steps % 26) + 26) % 26;
+                const alignedChar = ALPHABET[currentShift];
+                const isTargetAligned = currentShift === TARGET_SHIFT;
+
+                if (withSound && currentShift !== lastSpokenStep) {
+                    playGearClick(isTargetAligned);
+                }
+                lastSpokenStep = currentShift;
+
+                // D im Innenring golden hervorheben, wenn auf A eingestellt
+                innerLetterTexts.forEach((txt, idx) => {
+                    txt.setAttribute("fill", idx === TARGET_SHIFT && isTargetAligned ? "#E8C652" : "#ECF0F1");
+                });
+
+                hubLine1.textContent = `A (Außen) = ${alignedChar}`;
+
+                if (isTargetAligned) {
+                    wheelOuterRim.setAttribute("stroke", "#2ECC71");
+                    hubCircle.setAttribute("stroke", "#2ECC71");
+                    hubLine2.textContent = "EINGESCHNAPPT • A = D";
+                    hubLine2.setAttribute("fill", "#2ECC71");
+
+                    lockStatusPill.className = "inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#10291E] border-2 border-[#2ECC71] font-mono-tech text-xs sm:text-sm font-bold text-[#2ECC71] transition-all duration-300";
+                    lockStatusIcon.textContent = "🔒";
+                    lockStatusText.textContent = "Eingerastet: A (Außen) = D (Innen)";
+                } else {
+                    wheelOuterRim.setAttribute("stroke", "#D4AF37");
+                    hubCircle.setAttribute("stroke", "#D4AF37");
+                    hubLine2.textContent = "Ziel: A = D einstellen";
+                    hubLine2.setAttribute("fill", "#9FB0C4");
+
+                    lockStatusPill.className = "inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0F172A] border border-[#D4AF37]/50 font-mono-tech text-xs sm:text-sm font-bold text-[#E8C652] transition-all duration-300";
+                    lockStatusIcon.textContent = "🔓";
+                    lockStatusText.textContent = `Aktuell: A (Außen) = ${alignedChar} (Innen)`;
+                }
+            }
+
+            function stepWheel(deltaSteps) {
+                currentRotationDeg -= deltaSteps * STEP_DEG;
+                const snapped = Math.round(currentRotationDeg / STEP_DEG);
+                currentRotationDeg = snapped * STEP_DEG;
+                updateWheelDisplay(true, true);
+            }
+
+            // Touch- & Maus-Drag auf dem Innenring
+            let dragging = false;
+            let startPointerAngle = 0;
+            let startWheelDeg = 0;
+
+            function getAngleFromCenter(clientX, clientY) {
+                const rect = svgEl.getBoundingClientRect();
+                const cx = rect.left + rect.width / 2;
+                const cy = rect.top + rect.height / 2;
+                return (Math.atan2(clientY - cy, clientX - cx) * 180) / Math.PI;
+            }
+
+            function beginDrag(x, y) {
+                dragging = true;
+                startPointerAngle = getAngleFromCenter(x, y);
+                startWheelDeg = currentRotationDeg;
+            }
+
+            function moveDrag(x, y) {
+                if (!dragging) return;
+                let diff = getAngleFromCenter(x, y) - startPointerAngle;
+                if (diff > 180) diff -= 360;
+                if (diff < -180) diff += 360;
+                currentRotationDeg = startWheelDeg + diff;
+                updateWheelDisplay(false, true);
+            }
+
+            function endDrag() {
+                if (!dragging) return;
+                dragging = false;
+                const snapped = Math.round(currentRotationDeg / STEP_DEG);
+                currentRotationDeg = snapped * STEP_DEG;
+                updateWheelDisplay(true, true);
+            }
+
+            innerRingEl.addEventListener("mousedown", (e) => {
+                e.preventDefault();
+                beginDrag(e.clientX, e.clientY);
+            });
+            window.addEventListener("mousemove", (e) => moveDrag(e.clientX, e.clientY));
+            window.addEventListener("mouseup", endDrag);
+
+            innerRingEl.addEventListener("touchstart", (e) => {
+                if (e.touches.length === 1) {
+                    e.preventDefault();
+                    beginDrag(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: false });
+
+            window.addEventListener("touchmove", (e) => {
+                if (dragging && e.touches.length === 1) {
+                    moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: true });
+
+            window.addEventListener("touchend", endDrag);
+
+            document.getElementById("btn-left").addEventListener("click", () => stepWheel(-1));
+            document.getElementById("btn-right").addEventListener("click", () => stepWheel(1));
+
+            /* =========================================================================
+               3. PERGAMENT-WORTFELDER & LÖSUNGSPRÜFUNG
+               ========================================================================= */
+            const PUZZLE_WORDS = [
+                { cipher: "GDV",       plain: "DAS" },
+                { cipher: "JHKHLPQLV", plain: "GEHEIMNIS" },
+                { cipher: "OLHJW",     plain: "LIEGT" },
+                { cipher: "LP",        plain: "IM" },
+                { cipher: "KHUCHQ",    plain: "HERZEN" },
+                { cipher: "GHU",       plain: "DER" },
+                { cipher: "EDKQ",      plain: "BAHN" }
+            ];
+
+            const wordsGrid = document.getElementById("words-grid");
+            const cipherForm = document.getElementById("cipher-form");
+            const feedbackBox = document.getElementById("feedback-box");
+            const feedbackText = document.getElementById("feedback-text");
+            const dossierCard = document.getElementById("dossier-card");
+            const inputElements = [];
+
+            function initWordInputs() {
+                wordsGrid.innerHTML = "";
+                inputElements.length = 0;
+
+                PUZZLE_WORDS.forEach((item, idx) => {
+                    const len = item.plain.length;
+
+                    const unit = document.createElement("div");
+                    unit.className = "flex flex-col items-center bg-[#FFFDF8]/90 border border-[#D2C29E] rounded-xl px-2.5 py-2 shadow-sm";
+
+                    const label = document.createElement("label");
+                    label.className = "font-mono-tech text-sm sm:text-base font-extrabold tracking-widest text-[#8B261D] mb-1.5 select-none";
+                    label.setAttribute("for", `word-input-${idx}`);
+                    label.textContent = item.cipher;
+
+                    const input = document.createElement("input");
+                    input.type = "text";
+                    input.id = `word-input-${idx}`;
+                    input.className = "word-input";
+                    input.maxLength = len;
+                    input.autocomplete = "off";
+                    input.autocapitalize = "characters";
+                    input.spellcheck = false;
+                    input.setAttribute("aria-label", `Klartext für ${item.cipher} (${len} Buchstaben)`);
+                    input.placeholder = Array(len).fill("•").join(" ");
+
+                    const widthCh = Math.max(4.6, len * 1.45 + 1.4);
+                    input.style.width = `${widthCh}ch`;
+
+                    input.addEventListener("input", (e) => {
+                        const cleaned = input.value.replace(/[^a-zA-ZäöüÄÖÜß]/g, "").toUpperCase();
+                        if (input.value !== cleaned) {
+                            input.value = cleaned;
+                        }
+                        input.classList.remove("input-error");
+
+                        if (e.inputType && !e.inputType.startsWith("delete") && cleaned.length === len) {
+                            const nextInput = inputElements[idx + 1];
+                            if (nextInput && nextInput.value.length < nextInput.maxLength) {
+                                nextInput.focus();
+                            }
+                        }
+                    });
+
+                    input.addEventListener("keydown", (e) => {
+                        if (e.key === "Backspace" && input.value.length === 0 && idx > 0) {
+                            inputElements[idx - 1].focus();
+                        }
+                    });
+
+                    unit.appendChild(label);
+                    unit.appendChild(input);
+                    wordsGrid.appendChild(unit);
+                    inputElements.push(input);
+                });
+            }
+
+            cipherForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+
+                let correctCount = 0;
+                let emptyCount = 0;
+
+                PUZZLE_WORDS.forEach((item, idx) => {
+                    const inp = inputElements[idx];
+                    const userVal = inp.value.trim().toUpperCase();
+                    inp.classList.remove("input-error", "input-valid");
+
+                    if (userVal === "") {
+                        emptyCount++;
+                        inp.classList.add("input-error");
+                    } else if (userVal === item.plain) {
+                        correctCount++;
+                        inp.classList.add("input-valid");
+                    } else {
+                        inp.classList.add("input-error");
+                    }
+                });
+
+                if (correctCount === PUZZLE_WORDS.length) {
+                    playVaultUnlockSound();
+                    feedbackBox.classList.add("hidden");
+                    inputElements.forEach((inp) => {
+                        inp.disabled = true;
+                    });
+                    dossierCard.classList.remove("hidden");
+                    dossierCard.classList.add("reveal-dossier");
+                    setTimeout(() => {
+                        dossierCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                    }, 120);
+                } else {
+                    playErrorSound();
+                    feedbackBox.classList.remove("hidden", "shake");
+                    void feedbackBox.offsetWidth;
+                    feedbackBox.classList.add("shake");
+
+                    if (emptyCount === PUZZLE_WORDS.length) {
+                        feedbackText.innerHTML = `Bob hält seinen Notizblock bereit: <em>„Tragt zuerst eure entschlüsselten Wörter in die 7 Felder unter den Geheimwörtern ein!“</em>`;
+                    } else if (currentShift !== TARGET_SHIFT) {
+                        feedbackText.innerHTML = `Justus zupft sich an der Unterlippe: <em>„Bisher stimmen <strong>${correctCount} von 7</strong> Wörtern. Dreht zuerst den inneren Ring der Cäsar-Scheibe auf <strong>A (Außen) = D (Innen)</strong>, bis er grün einrastet!“</em>`;
+                    } else {
+                        feedbackText.innerHTML = `Justus prüft eure Notizen: <em>„<strong>${correctCount} von 7</strong> Wörtern stimmen schon! Die rot umrandeten Felder enthalten noch einen kleinen Übertragungsfehler. Sucht jeden Geheimtext-Buchstaben im dunklen Innenring und lest im hellen Außenring ab.“</em>`;
+                    }
+                }
+            });
+
+            document.getElementById("reset-btn").addEventListener("click", () => {
+                currentShift = INITIAL_SHIFT;
+                currentRotationDeg = -INITIAL_SHIFT * STEP_DEG;
+                lastSpokenStep = INITIAL_SHIFT;
+                updateWheelDisplay(true, false);
+
+                inputElements.forEach((inp) => {
+                    inp.disabled = false;
+                    inp.value = "";
+                    inp.classList.remove("input-error", "input-valid");
+                });
+
+                feedbackBox.classList.add("hidden");
+                dossierCard.classList.add("hidden");
+                dossierCard.classList.remove("reveal-dossier");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+
+            // Initialisierung
+            initWheel();
+            initWordInputs();
+            updateWheelDisplay(false, false);
+        })();
+    </script>
+</body>
+</html>

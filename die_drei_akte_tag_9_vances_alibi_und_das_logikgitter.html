@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Die drei ??? – Akte Tag 9: Vances Alibi und das Logikgitter</title>
+<style>
+  :root {
+    --bg: #0f1722;
+    --panel: #172334;
+    --panel-light: #1e2d42;
+    --border: #2c3f59;
+    --text: #eef3f8;
+    --muted: #9eb0c4;
+    --gold: #d4af37;
+    --gold-bright: #e8c652;
+    --police-blue: #3498db;
+    --alarm-red: #e74c3c;
+    --success: #2ecc71;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.68;
+    overflow-x: hidden;
+  }
+  /* Start Overlay */
+  #audio-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 14, 22, 0.97);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+  }
+  .dots {
+    font-family: 'Courier New', monospace;
+    font-size: 34px;
+    font-weight: bold;
+    letter-spacing: 8px;
+    margin-bottom: 12px;
+  }
+  .dot-white { color: #ffffff; }
+  .dot-red { color: var(--alarm-red); }
+  .dot-blue { color: var(--police-blue); }
+  #audio-overlay h1 {
+    font-size: 22px;
+    margin: 6px 0 10px 0;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  #audio-overlay p {
+    color: var(--muted);
+    max-width: 410px;
+    font-size: 15px;
+    margin-bottom: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .btn-start {
+    background: linear-gradient(135deg, #21618c, #3498db);
+    color: #fff;
+    border: none;
+    padding: 15px 28px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: 0.4px;
+  }
+  .btn-silent {
+    margin-top: 14px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 9px 18px;
+    font-size: 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  /* Floating Audio Bar */
+  .audio-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15, 23, 34, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .audio-status {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    display: inline-block;
+  }
+  .pulse-dot.muted { background: #7f8c8d; }
+  .btn-audio-toggle {
+    background: var(--panel-light);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  /* Container */
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 16px 64px 16px;
+  }
+  /* Header Card */
+  .chapter-header {
+    background: linear-gradient(145deg, #152132, #1c2d44);
+    border: 1px solid rgba(52, 152, 219, 0.45);
+    border-left: 5px solid var(--police-blue);
+    border-radius: 12px;
+    padding: 22px 20px;
+    margin-bottom: 26px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.38);
+  }
+  .tag-line {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .chapter-header h1 {
+    margin: 0 0 6px 0;
+    font-size: 26px;
+    color: #ffffff;
+    line-height: 1.25;
+  }
+  .location-line {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  /* Story Text */
+  .story-body p {
+    margin: 0 0 16px 0;
+    font-size: 17px;
+    color: #e6ecf2;
+    text-align: left;
+  }
+  .scene-break {
+    text-align: center;
+    letter-spacing: 10px;
+    color: var(--gold);
+    margin: 26px 0;
+    font-weight: bold;
+    font-size: 18px;
+  }
+  /* R.B.P.D. Puzzle Section */
+  .investigation-zone {
+    margin-top: 38px;
+    padding-top: 28px;
+    border-top: 2px dashed rgba(52, 152, 219, 0.5);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .zone-badge {
+    display: inline-block;
+    background: rgba(52, 152, 219, 0.16);
+    color: #74b9ff;
+    border: 1px solid rgba(52, 152, 219, 0.5);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .investigation-zone h2 {
+    margin: 4px 0 8px 0;
+    font-size: 22px;
+    font-family: Georgia, serif;
+    color: #fff;
+  }
+  .investigation-zone > p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+  /* Clues Card */
+  .clues-card {
+    background: var(--panel);
+    border: 1.5px solid rgba(212, 175, 55, 0.45);
+    border-radius: 14px;
+    padding: 18px 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+  .clues-card h3 {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    font-family: 'Courier New', monospace;
+    color: var(--gold-bright);
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  .clue-list {
+    margin: 0;
+    padding-left: 20px;
+    color: #e4ebf2;
+    font-size: 14px;
+  }
+  .clue-list li {
+    margin-bottom: 9px;
+    line-height: 1.5;
+  }
+  .clue-list li strong {
+    color: #74b9ff;
+  }
+  /* Progressive Hints Box */
+  .hints-card {
+    background: #131e2e;
+    border: 1px solid #2e4361;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 22px;
+  }
+  .hints-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .hints-header span {
+    font-size: 13.5px;
+    font-weight: bold;
+    color: var(--gold-bright);
+  }
+  .hints-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  @media (max-width: 520px) {
+    .hints-buttons { grid-template-columns: 1fr; }
+  }
+  .btn-hint {
+    background: #1d2e45;
+    color: #d6e4f0;
+    border: 1px solid #385173;
+    border-radius: 8px;
+    padding: 10px 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+  }
+  .btn-hint.revealed {
+    background: rgba(212, 175, 55, 0.16);
+    border-color: var(--gold);
+    color: var(--gold-bright);
+  }
+  .hint-output {
+    display: none;
+    margin-top: 12px;
+    padding: 12px;
+    background: rgba(15, 23, 34, 0.85);
+    border-left: 3px solid var(--gold);
+    border-radius: 6px;
+    font-size: 13.5px;
+    color: #dce6f0;
+  }
+  /* Interactive 5x4 Matrix */
+  .matrix-card {
+    background: var(--panel);
+    border: 1.5px solid rgba(52, 152, 219, 0.45);
+    border-radius: 14px;
+    padding: 16px 12px;
+    margin-bottom: 22px;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.45);
+  }
+  .matrix-title {
+    font-family: 'Courier New', monospace;
+    font-size: 13.5px;
+    font-weight: bold;
+    color: #74b9ff;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 4px;
+  }
+  .time-row {
+    background: #111b29;
+    border: 1px solid #293c57;
+    border-radius: 10px;
+    padding: 12px 10px;
+    margin-bottom: 10px;
+  }
+  .time-badge {
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--gold-bright);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .select-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+  @media (max-width: 600px) {
+    .select-grid { grid-template-columns: 1fr; }
+  }
+  .select-grid select {
+    width: 100%;
+    padding: 10px 8px;
+    border-radius: 8px;
+    border: 1px solid #354c6b;
+    background: #1a283b;
+    color: #eef3f8;
+    font-size: 13px;
+    font-family: inherit;
+  }
+  .btn-reset {
+    margin-top: 6px;
+    background: transparent;
+    border: 1px solid #354c6b;
+    color: var(--muted);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  /* Terminal Box */
+  .terminal-box {
+    background: linear-gradient(145deg, #111b29, #18273b);
+    border: 1.5px solid rgba(52, 152, 219, 0.55);
+    border-radius: 14px;
+    padding: 20px 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.45);
+  }
+  .terminal-box h3 {
+    margin: 0 0 8px 0;
+    font-size: 15px;
+    color: #74b9ff;
+    font-family: 'Courier New', monospace;
+  }
+  .terminal-box label {
+    display: block;
+    font-size: 13.5px;
+    color: var(--text);
+    margin: 12px 0 8px 0;
+    font-weight: 600;
+  }
+  .terminal-box input {
+    width: 100%;
+    padding: 13px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: #0a1018;
+    color: #fff;
+    font-size: 20px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    letter-spacing: 5px;
+    text-align: center;
+  }
+  .btn-verify {
+    margin-top: 16px;
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(180deg, #3498db 0%, #2471a3 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+  }
+  .feedback-msg {
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback-error {
+    background: rgba(231, 76, 60, 0.16);
+    border: 1px solid var(--alarm-red);
+    color: #ffb3ab;
+  }
+  .case-solved {
+    display: none;
+    margin-top: 20px;
+    background: linear-gradient(180deg, #162923 0%, #101f1a 100%);
+    border: 2px solid var(--success);
+    border-radius: 12px;
+    padding: 18px;
+    color: #eafaf1;
+  }
+  .case-solved h4 {
+    margin: 0 0 8px 0;
+    color: var(--success);
+    font-family: 'Courier New', monospace;
+    font-size: 16px;
+  }
+  .rbpd-dossier {
+    margin-top: 14px;
+    background: #0c141f;
+    border: 1px solid #2e4a6b;
+    border-radius: 8px;
+    padding: 14px;
+    font-family: 'Courier New', monospace;
+    font-size: 12.5px;
+    color: #d6e6f5;
+  }
+  .rbpd-dossier strong {
+    color: var(--gold-bright);
+  }
+</style>
+</head>
+<body>
+
+<div id="audio-overlay">
+  <div class="dots">
+    <span class="dot-white">?</span><span class="dot-red">?</span><span class="dot-blue">?</span>
+  </div>
+  <h1>Ermittlungsakte Tag 9</h1>
+  <p>9. Dezember • Kapitel 9: Vances Alibi und das Logikgitter<br>Polizeihauptquartier Rocky Beach • R.B.P.D. Aktenportal</p>
+  <button type="button" class="btn-start" onclick="startExperience(true)">Akte mit Ton öffnen</button>
+  <button type="button" class="btn-silent" onclick="startExperience(false)">Lautlos fortfahren</button>
+</div>
+
+<div class="audio-bar">
+  <div class="audio-status">
+    <span id="pulse-dot" class="pulse-dot muted"></span>
+    <span id="audio-label">Ton: Ausgeschaltet</span>
+  </div>
+  <button type="button" id="toggle-audio-btn" class="btn-audio-toggle" onclick="toggleAudio()">Ton einschalten</button>
+</div>
+
+<div class="container">
+  <div class="chapter-header">
+    <div class="tag-line">Die drei ??? • Adventskalender • Tag 9 | 9. Dezember</div>
+    <h1>Kapitel 9: Vances Alibi und das Logikgitter</h1>
+    <div class="location-line">Ort: Zentrale auf dem Schrottplatz und Polizeihauptquartier von Rocky Beach</div>
+  </div>
+
+  <div class="story-body">
+    <p>Ein blasser Winterhimmel spannte sich am Morgen des neunten Dezembers über die verschneiten Palmen von Rocky Beach, während die ersten Sonnenstrahlen den frisch gefallenen Schnee auf den Dächern glitzern ließen. Nach dem nächtlichen Abenteuer im Maklerbüro von Victor Vance hatten Justus Jonas, Peter Shaw und Bob Andrews nur wenige Stunden geschlafen, bevor sie sich bereits kurz nach acht Uhr wieder in ihrer Zentrale auf dem Schrottplatz versammelten.</p>
+
+    <p>Auf dem großen Schreibtisch des Wohnwagens lagen alle Beweisstücke der vergangenen Tage sauber nebeneinander ausgebreitet: der Zeitungsausschnitt aus der Rocky Beach Today, die beiden bisherigen Schnipsel von Lauras Kürplan und die exakten Abschriften, die Bob in der Nacht aus den Dokumenten in Vances Wandtresor angefertigt hatte.</p>
+
+    <p>Justus saß tief in seinen alten Drehsessel zurückgelehnt, hatte die Fingerspitzen aneinandergelegt und starrte nachdenklich an die Holzdecke des Wohnwagens. „Es gibt keinen Zweifel, Kollegen“, begann der Erste Detektiv schließlich mit ruhiger, konzentrierter Stimme. „Die Flugtickets der Transcontinental Airlines sowie die elektronisch gestempelten Hotelrechnungen aus Manhattan sind echt. Victor Vance hat Rocky Beach am frühen Morgen des ersten Dezembers verlassen und ist erst am späten Nachmittag des sechsten Dezembers aus New York zurückgekehrt.“</p>
+
+    <p>Peter runzelte verwirrt die Stirn und kratzte sich am Hinterkopf. „Aber das ergibt doch überhaupt keinen Sinn, Justus! Wenn dieser Vance die ganze erste Dezemberwoche an der Ostküste verbracht hat, dann kann er gar nicht das Phantom gewesen sein, das nachts auf dem Eichenparkett der Starlight Roller Rink seine Runden gedreht und Lauras Spind aufgebrochen hat!“</p>
+
+    <p>„Ganz genau, Zweiter“, pflichtete Bob ihm bei und blätterte in seinem Notizbuch. „In der Nacht vom vierten auf den fünften Dezember, als wir das Phantom mit eigenen Augen in der Halle gesehen haben, saß Victor Vance nachweislich bei einer Investorenkonferenz in New York. Und trotzdem will er die Halle abreißen lassen und unter dem Parkett eine tiefe Baugrube ausheben!“</p>
+
+    <p>„Vergesst dabei nicht die Botschaft auf der Kardangitterschablone vom siebten Dezember“, warf Justus ein und tippte mit dem Zeigefinger auf seine Notizen. „Das Phantom selbst hat uns überhaupt erst auf die Spur gebracht, in Vances Büro nachzusehen! Das beweist endgültig, dass das Phantom und Victor Vance nicht dieselbe Person sind. Im Gegenteil: Das Phantom scheint etwas verhindern zu wollen, was Vance oder ein unbekannter Verbündeter plant.“</p>
+
+    <p>In diesem Moment klingelte das rote Telefon auf dem Schreibtisch der Zentrale. Justus hob sofort den Hörer ab und meldete sich mit gewohnter Förmlichkeit: „Detektei Die drei Fragezeichen, Justus Jonas am Apparat.“</p>
+
+    <p>Am anderen Ende der Leitung ertönte die tiefe, vertraute Stimme von Kommissar Samuel Reynolds. „Guten Morgen, Justus! Ich habe gehofft, euch drei schon auf den Beinen zu erwischen. Eure Anfrage von gestern Nachmittag bezüglich der nächtlichen Streifenberichte rund um die Küstenstraße und die Ocean Avenue hat einige interessante Beobachtungen zutage gefördert. Wenn ihr Zeit habt, kommt doch direkt hierher ins Präsidium. Ich lasse euch einen Blick in unsere digitale Einsatzübersicht werfen.“</p>
+
+    <div class="scene-break">• • •</div>
+
+    <p>Keine zwanzig Minuten später betraten die drei Detektive das geschäftige Polizeihauptquartier von Rocky Beach. Durch die großen Glasfenster des Empfangsbereichs fiel das helle Winterlicht auf den polierten Steinfußboden, während Beamte mit dampfenden Kaffeebechern zwischen den Büros hin und her eilten.</p>
+
+    <p>Kommissar Reynolds begrüßte die drei Jungen mit einem herzlichen Händedruck und führte sie in einen ruhigen Besprechungsraum im ersten Stock, an dessen Stirnwand ein modernes Computerterminal aufgebaut war.</p>
+
+    <p>„Normalerweise gebe ich laufende Streifenprotokolle natürlich nicht aus der Hand, Justus“, erklärte der Kommissar und strich sich über seinen grauen Schnurrbart. „Aber da es sich bislang nur um verdächtige Fahrzeugsichtungen während des Schneesturms handelt und ich weiß, wie gründlich ihr arbeitet, mache ich eine Ausnahme. Meine Streifenwagen haben in den letzten Tagen genau fünf Personen und Fahrzeuge in der Nähe der Starlight Roller Rink und an der Ocean Avenue überprüft.“</p>
+
+    <p>Reynolds deutete auf ein Klemmbrett mit sieben zusammengefassten Zeugenaussagen auf dem Tisch und tippte anschließend auf den Bildschirm des Terminals. „Aus Datenschutzgründen ist die ausführliche Halterabfrage im System mit einer fünfstelligen Zugangskennung gesichert. Die Kennung setzt sich aus den fünf Sektorziffern der Kontrollpunkte zusammen, geordnet von der frühesten bis zur spätesten Uhrzeit. Wenn ihr die sieben Hinweise richtig miteinander kombiniert, öffnet sich die gesamte Ermittlungsakte.“</p>
+
+    <p>Mit diesen Worten verabschiedete sich Kommissar Reynolds für eine kurze Lagebesprechung und überließ den drei Detektiven den Raum.</p>
+
+    <div class="scene-break">• • •</div>
+
+    <p>Bob zog sofort seinen Spiralblock hervor und breitete das Klemmbrett mit den sieben polizeilichen Einzelhinweisen in der Mitte des Tisches aus, während Peter neugierig hinter seinen Stuhl trat und Justus die einzelnen Sätze aufmerksam studierte.</p>
+
+    <p>„Ein klassisches logisches Zuordnungsproblem“, murmelte Justus und zupfte sich zufrieden an der Unterlippe. „Kein einziger Hinweis verrät alles auf einmal, Kollegen. Wir müssen die Uhrzeiten, die Personen, die Fahrzeuge und die fünf Kontrollpunkte wie die Zahnräder eines präzisen Uhrwerks ineinandergreifen lassen.“</p>
+
+    <p>Peter kratzte sich nachdenklich am Kinn, während er die Zeilen überflog. „Besonders die Zeitabstände in Minuten haben es in sich! Und seht mal hier: Einige Personen haben gar kein eigenes Auto oder wurden an einem ganz anderen Ort gesehen, als man auf den ersten Blick vermuten würde.“</p>
+
+    <p>„Und vergesst nicht unsere eigenen Ermittlungsergebnisse der letzten Tage“, ergänzte Bob und tippte mit seinem Bleistift auf das Blatt. „Wenn wir alles sauber in eine chronologische Tabelle eintragen, erhalten wir am Ende die fünf Sektorziffern von zwanzig Uhr fünfzehn bis null Uhr dreißig und können das Terminal entsperren!“</p>
+  </div>
+
+  <!-- INTERACTIVE EINSTEIN LOGIC PUZZLE -->
+  <div id="investigation-section" class="investigation-zone">
+    <div class="zone-badge">R.B.P.D. Polizeiterminal • Logik-Gitter</div>
+    <h2>Die 5 Sichtungen von Rocky Beach</h2>
+    <p>Ordnet mithilfe der 7 Zeugenaussagen jedem der 5 Zeitpunkte die richtige <strong>Person</strong>, das <strong>Fortbewegungsmittel</strong> und den <strong>Kontrollpunkt (inklusive Sektorziffer)</strong> zu. Die 5 Sektorziffern in chronologischer Reihenfolge ergeben den Zugangscode für das Polizeiterminal.</p>
+
+    <!-- 7 Cryptic Clues -->
+    <div class="clues-card">
+      <h3>Polizeibericht R.B.P.D. • Die 7 Zeugenhinweise</h3>
+      <ol class="clue-list">
+        <li><strong>Notar Arthur Sterling</strong> fuhr seinen dunkelgrauen Mercedes und wurde um <strong>21:30 Uhr</strong> kontrolliert, jedoch <em>nicht</em> an der Küstenstraße und <em>nicht</em> an der Ocean Avenue.</li>
+        <li>Die Sichtung an der <strong>Küstenstraße (Sektor 8)</strong> ereignete sich exakt <strong>1 Stunde und 45 Minuten nach</strong> der Kontrolle von Notar Sterling.</li>
+        <li><strong>Julian Vance</strong> fuhr einen schwarzen Sportwagen; seine Kontrolle fand genau <strong>30 Minuten nach</strong> der Überprüfung von <strong>Chloe Baker</strong> statt.</li>
+        <li><strong>Chloe Baker</strong> saß in einem blauen Kleinwagen und wurde <strong>nicht</strong> am Yacht Club und <strong>nicht</strong> am Hintereingang gesehen.</li>
+        <li><strong>Hausmeister Arthur Grumble</strong> besitzt kein Auto; er wurde exakt <strong>1 Stunde und 15 Minuten vor</strong> Notar Sterling an einem der fünf Kontrollpunkte angetroffen.</li>
+        <li>Der <strong>Yacht Club (Sektor 4)</strong> wurde zeitlich <strong>unmittelbar nach</strong> dem <strong>Hintereingang (Sektor 2)</strong> kontrolliert.</li>
+        <li>Der <strong>unbekannte Kurier</strong> wurde als Letzter in der Nacht (<strong>00:30 Uhr</strong>) gesichtet; an der <strong>Ocean Avenue (Sektor 9)</strong> stand <em>kein</em> Kleinwagen und <em>kein</em> Sportwagen.</li>
+      </ol>
+    </div>
+
+    <!-- Progressive 3-Stage Hints -->
+    <div class="hints-card">
+      <div class="hints-header">
+        <span>💡 Justus' Denk-Anstöße (Stufen-Tipps bei Bedarf)</span>
+      </div>
+      <div class="hints-buttons">
+        <button type="button" id="hint-btn-1" class="btn-hint" onclick="revealHint(1)">Tipp 1: Ankerpunkt finden</button>
+        <button type="button" id="hint-btn-2" class="btn-hint" onclick="revealHint(2)">Tipp 2: Zeitabstände</button>
+        <button type="button" id="hint-btn-3" class="btn-hint" onclick="revealHint(3)">Tipp 3: Orte &amp; Rest</button>
+      </div>
+      <div id="hint-box-1" class="hint-output">
+        <strong>Tipp 1 (Ankerpunkt):</strong> Starte bei <strong>21:30 Uhr</strong> (Hinweis 1: Notar Sterling im dunkelgrauen Mercedes). Rechne von dort aus 1 Std. 15 Min. zurück (Hinweis 5 $\rightarrow$ 20:15 Uhr: Arthur Grumble zu Fuß) und 1 Std. 45 Min. vorwärts (Hinweis 2 $\rightarrow$ 23:15 Uhr: Küstenstraße, Sektor 8).
+      </div>
+      <div id="hint-box-2" class="hint-output">
+        <strong>Tipp 2 (Zeitabstände):</strong> Da der unbekannte Kurier um 00:30 Uhr gesichtet wurde (Hinweis 7), bleiben für <strong>22:45 Uhr</strong> und <strong>23:15 Uhr</strong> nur noch Chloe Baker und Julian Vance übrig. Hinweis 3 verrät: Julian Vance (schwarzer Sportwagen) war 30 Minuten <em>nach</em> Chloe Baker (blauer Kleinwagen) dran – also Chloe um 22:45 Uhr und Julian um 23:15 Uhr!
+      </div>
+      <div id="hint-box-3" class="hint-output">
+        <strong>Tipp 3 (Kontrollpunkte):</strong> Hinweis 6 ordnet 20:15 Uhr dem <strong>Hintereingang (2)</strong> und 21:30 Uhr dem <strong>Yacht Club (4)</strong> zu. Für 22:45 Uhr (Chloe) und 00:30 Uhr (Kurier) bleiben nur noch <strong>Parkplatz Nord (5)</strong> und <strong>Ocean Avenue (9)</strong> übrig – und laut Hinweis 7 stand an der Ocean Avenue kein Kleinwagen!
+      </div>
+    </div>
+
+    <!-- Interactive Logic Table -->
+    <div class="matrix-card">
+      <div class="matrix-title">
+        <span>CHRONOLOGISCHE ZUORDNUNGSTABELLE</span>
+        <button type="button" class="btn-reset" onclick="resetGrid()">Zurücksetzen</button>
+      </div>
+
+      <div id="grid-rows"></div>
+    </div>
+
+    <!-- R.B.P.D. Terminal Input -->
+    <div class="terminal-box">
+      <h3>R.B.P.D. AKTEN-PORTAL • ZUGANGSKONTROLLE</h3>
+      <label for="rbpd-pin">Gib die 5 Sektorziffern von 20:15 Uhr bis 00:30 Uhr ein:</label>
+      <input type="text" id="rbpd-pin" maxlength="5" inputmode="numeric" placeholder="• • • • •" autocomplete="off" />
+
+      <button type="button" class="btn-verify" onclick="checkRbpdPin()">
+        🚔 Aktenportal entsperren &amp; Fallakte #09 öffnen
+      </button>
+
+      <div id="feedback-error" class="feedback-msg feedback-error"></div>
+
+      <div id="case-solved" class="case-solved">
+        <h4>R.B.P.D. AKTE FREIGESCHALTET – FALLAKTE #09!</h4>
+        <p style="margin: 0 0 10px 0; font-size: 14.5px; color: #e8c652; font-family: 'Courier New', monospace; font-weight: bold;">
+          CHRONOLOGISCHE SEKTOR-KENNUNG: 2 – 4 – 5 – 8 – 9
+        </p>
+        <p style="margin: 0 0 10px 0; font-size: 14px;">
+          <strong>Justus beugt sich gespannt über den Bildschirm des Polizeiterminals:</strong> „Da haben wir den Beweis, Kollegen! Während Victor Vance noch in New York weilte, fuhr um 00:30 Uhr ein unbekannter Kurier mit einem weißen Lieferwagen direkt vor sein Büro an der Ocean Avenue!“
+        </p>
+
+        <div class="rbpd-dossier">
+          <strong>R.B.P.D. HALTERABFRAGE • KENNZEICHEN 4-XTR-902</strong><br>
+          • Fahrzeug: Weißer Kastenlieferwagen (Sichtung Ocean Avenue, 00:30 Uhr)<br>
+          • Halter: <strong>„Starlight Props &amp; Stage Design“</strong> (Theater- und Requisitenwerkstatt, Hollywood)<br>
+          • Vermerk der Streife: Auf dem Beifahrersitz des Lieferwagens lag eine <strong>halbtransparente Architekturfolie mit roten Markierungen</strong> sowie ein Karton mit schwarzem Theaterstoff.
+        </div>
+
+        <p style="margin: 12px 0 0 0; font-size: 14px; color: #b8e994;">
+          <strong>Bob blickt auf die Uhr:</strong> „Eine Requisitenwerkstatt in Hollywood – und eine Transparentfolie mit roten Markierungen! Wir müssen morgen sofort herausfinden, was es mit dieser Folie auf sich hat!“
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let audioCtx = null;
+  let isBgPlaying = false;
+  let bgTimer = null;
+  let stepIndex = 0;
+
+  function initAudio() {
+    if (!audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContext();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  function playBgStep() {
+    if (!isBgPlaying || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const bassNotes = [82.41, 73.42, 65.41, 73.42, 98.0, 82.41, 61.74, 73.42];
+    const idx = stepIndex % bassNotes.length;
+
+    const bass = audioCtx.createOscillator();
+    const bassGain = audioCtx.createGain();
+    bass.type = 'sine';
+    bass.frequency.setValueAtTime(bassNotes[idx], now);
+    bassGain.gain.setValueAtTime(0.001, now);
+    bassGain.gain.linearRampToValueAtTime(0.045, now + 0.3);
+    bassGain.gain.exponentialRampToValueAtTime(0.001, now + 2.2);
+    bass.connect(bassGain);
+    bassGain.connect(audioCtx.destination);
+    bass.start(now);
+    bass.stop(now + 2.3);
+
+    if (stepIndex % 2 === 0) {
+      const blip = audioCtx.createOscillator();
+      const blipGain = audioCtx.createGain();
+      blip.type = 'triangle';
+      blip.frequency.setValueAtTime(stepIndex % 4 === 0 ? 587.33 : 440.0, now);
+      blipGain.gain.setValueAtTime(0.001, now);
+      blipGain.gain.linearRampToValueAtTime(0.012, now + 0.04);
+      blipGain.gain.exponentialRampToValueAtTime(0.0005, now + 0.9);
+      blip.connect(blipGain);
+      blipGain.connect(audioCtx.destination);
+      blip.start(now);
+      blip.stop(now + 0.95);
+    }
+    stepIndex++;
+  }
+
+  function playClickSound() {
+    if (!audioCtx || !isBgPlaying) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(620, now);
+    gain.gain.setValueAtTime(0.05, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.045);
+  }
+
+  function playSuccessSound() {
+    if (!audioCtx || !isBgPlaying) return;
+    [440, 554.37, 659.25, 880].forEach((f, i) => {
+      const now = audioCtx.currentTime + i * 0.09;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(f, now);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.55);
+    });
+  }
+
+  function startBgMusic() {
+    if (bgTimer) clearInterval(bgTimer);
+    playBgStep();
+    bgTimer = setInterval(playBgStep, 2000);
+  }
+
+  function updateAudioUI() {
+    const dot = document.getElementById('pulse-dot');
+    const label = document.getElementById('audio-label');
+    const btn = document.getElementById('toggle-audio-btn');
+    if (isBgPlaying) {
+      dot.classList.remove('muted');
+      label.textContent = 'Ton: R.B.P.D. Ermittlungs-Atmosphäre';
+      btn.textContent = 'Ton aus';
+    } else {
+      dot.classList.add('muted');
+      label.textContent = 'Ton: Ausgeschaltet';
+      btn.textContent = 'Ton einschalten';
+    }
+  }
+
+  function startExperience(withSound) {
+    document.getElementById('audio-overlay').style.display = 'none';
+    if (withSound) {
+      initAudio();
+      isBgPlaying = true;
+      startBgMusic();
+    }
+    updateAudioUI();
+  }
+
+  function toggleAudio() {
+    if (!isBgPlaying) {
+      initAudio();
+      isBgPlaying = true;
+      startBgMusic();
+    } else {
+      isBgPlaying = false;
+      if (bgTimer) clearInterval(bgTimer);
+    }
+    updateAudioUI();
+  }
+
+  // --- LOGIC GRID SETUP ---
+  const TIMES = ["20:15 Uhr", "21:30 Uhr", "22:45 Uhr", "23:15 Uhr", "00:30 Uhr"];
+  const PERSONS = [
+    "Arthur Grumble",
+    "Notar Arthur Sterling",
+    "Chloe Baker",
+    "Julian Vance",
+    "Unbekannter Kurier"
+  ];
+  const VEHICLES = [
+    "Zu Fuß",
+    "Dunkelgrauer Mercedes",
+    "Blauer Kleinwagen",
+    "Schwarzer Sportwagen",
+    "Weißer Lieferwagen"
+  ];
+  const LOCATIONS = [
+    { label: "Hintereingang (Sektor 2)", code: "2" },
+    { label: "Yacht Club (Sektor 4)", code: "4" },
+    { label: "Parkplatz Nord (Sektor 5)", code: "5" },
+    { label: "Küstenstraße (Sektor 8)", code: "8" },
+    { label: "Ocean Avenue (Sektor 9)", code: "9" }
+  ];
+
+  function buildGrid() {
+    const container = document.getElementById('grid-rows');
+    container.innerHTML = '';
+    TIMES.forEach((time, idx) => {
+      const row = document.createElement('div');
+      row.className = 'time-row';
+      row.innerHTML = `
+        <div class="time-badge">
+          <span>ZEITPUNKT #${idx + 1}: ${time}</span>
+          <span id="sector-preview-${idx}" style="color:#74b9ff;">Sektor: ?</span>
+        </div>
+        <div class="select-grid">
+          <select id="sel-person-${idx}" onchange="onCellChange(${idx})">
+            <option value="">-- Person wählen --</option>
+            ${PERSONS.map(p => `<option value="${p}">${p}</option>`).join('')}
+          </select>
+          <select id="sel-vehicle-${idx}" onchange="onCellChange(${idx})">
+            <option value="">-- Fahrzeug wählen --</option>
+            ${VEHICLES.map(v => `<option value="${v}">${v}</option>`).join('')}
+          </select>
+          <select id="sel-loc-${idx}" onchange="onCellChange(${idx})">
+            <option value="">-- Kontrollpunkt --</option>
+            ${LOCATIONS.map(l => `<option value="${l.code}">${l.label}</option>`).join('')}
+          </select>
+        </div>
+      `;
+      container.appendChild(row);
+    });
+  }
+
+  function onCellChange(idx) {
+    playClickSound();
+    const locVal = document.getElementById(`sel-loc-${idx}`).value;
+    document.getElementById(`sector-preview-${idx}`).textContent = locVal ? `Sektor: ${locVal}` : 'Sektor: ?';
+  }
+
+  function resetGrid() {
+    playClickSound();
+    buildGrid();
+  }
+
+  function revealHint(num) {
+    playClickSound();
+    const box = document.getElementById(`hint-box-${num}`);
+    const btn = document.getElementById(`hint-btn-${num}`);
+    const isVisible = box.style.display === 'block';
+    box.style.display = isVisible ? 'none' : 'block';
+    if (!isVisible) btn.classList.add('revealed');
+  }
+
+  function checkRbpdPin() {
+    const inp = document.getElementById('rbpd-pin');
+    const errBox = document.getElementById('feedback-error');
+    const solvedBox = document.getElementById('case-solved');
+    const val = inp.value.replace(/\D/g, '');
+
+    errBox.style.display = 'none';
+
+    if (val.length !== 5) {
+      errBox.textContent = 'R.B.P.D. Systemhinweis: Bitte gib genau 5 Ziffern ein (die fünf Sektorziffern in zeitlicher Reihenfolge von 20:15 Uhr bis 00:30 Uhr).';
+      errBox.style.display = 'block';
+      return;
+    }
+
+    if (val !== "24589") {
+      errBox.textContent = `Zugriff verweigert (Code ${val} ungültig). Justus rät: „Prüft noch einmal die Zeitabstände in den Hinweisen 2, 3 und 5 – oder nutzt oben einen der drei Stufen-Tipps!“`;
+      errBox.style.display = 'block';
+      return;
+    }
+
+    playSuccessSound();
+    inp.disabled = true;
+    solvedBox.style.display = 'block';
+    setTimeout(() => {
+      solvedBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 120);
+  }
+
+  buildGrid();
+</script>
+</body>
+</html>

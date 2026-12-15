@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Die drei ??? – Akte Tag 15: Das Tagebuch im Geräteraum</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          midnight: {
+            950: '#070d1f',
+            900: '#0b132b',
+            800: '#1c2541',
+            700: '#2a3759',
+          },
+          parchment: {
+            100: '#f4ecd8',
+            200: '#e6d8b5',
+            300: '#d4c194',
+          },
+          detective: {
+            red: '#d90429',
+            blue: '#2563eb',
+            gold: '#f59e0b',
+          }
+        },
+        fontFamily: {
+          display: ['Cinzel', 'Georgia', 'serif'],
+          serif: ['Lora', 'Georgia', 'serif'],
+          mono: ['JetBrains Mono', 'monospace'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background-color: #0b132b;
+    color: #f4ecd8;
+  }
+  .parchment-texture {
+    background: radial-gradient(circle at top left, #f7f0df 0%, #f4ecd8 55%, #e6d8b5 100%);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), inset 0 0 28px rgba(139, 94, 43, 0.16);
+  }
+  #heat-canvas {
+    touch-action: none;
+    cursor: crosshair;
+  }
+  @keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 18px rgba(245, 158, 11, 0.25); }
+    50% { box-shadow: 0 0 32px rgba(245, 158, 11, 0.55); }
+  }
+  .gold-glow {
+    animation: glowPulse 3s infinite ease-in-out;
+  }
+</style>
+</head>
+<body class="bg-midnight-900 text-parchment-100 antialiased selection:bg-detective-gold selection:text-midnight-950">
+
+  <!-- Sticky Top Audio & Chapter Bar -->
+  <header class="sticky top-0 z-40 border-b border-midnight-700/80 bg-midnight-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
+      <div class="flex items-center gap-3">
+        <div class="font-mono text-base sm:text-lg font-extrabold tracking-[0.22em]">
+          <span class="text-white">?</span><span class="text-detective-red">?</span><span class="text-detective-blue">?</span>
+        </div>
+        <span class="h-4 w-px bg-midnight-700"></span>
+        <span class="font-mono text-xs font-bold uppercase tracking-wider text-detective-gold">
+          Tag 15 • 15. Dez
+        </span>
+      </div>
+
+      <button type="button" id="audio-toggle-btn" onclick="toggleAudio()" class="flex items-center gap-2 rounded-xl border border-detective-gold/50 bg-midnight-800 px-3.5 py-2 font-mono text-xs font-bold text-detective-gold shadow-sm transition hover:bg-midnight-700 active:scale-95">
+        <span id="audio-dot" class="inline-block h-2 w-2 rounded-full bg-slate-500"></span>
+        <span id="audio-label">Ton an</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="mx-auto max-w-3xl px-4 sm:px-6 pt-6 pb-24">
+
+    <!-- Chapter Header Card -->
+    <section class="mb-8 rounded-2xl border border-detective-gold/40 border-l-4 border-l-detective-red bg-gradient-to-br from-midnight-800 to-midnight-950 p-5 sm:p-7 shadow-2xl">
+      <div class="font-mono text-xs font-bold uppercase tracking-widest text-detective-gold mb-2">
+        TAG 15  |  15. DEZEMBER  •  KAPITEL 15
+      </div>
+      <h1 class="font-display text-2xl sm:text-3xl font-bold text-white leading-snug mb-2">
+        Das Tagebuch im Geräteraum
+      </h1>
+      <p class="font-serif italic text-sm text-slate-300">
+        Ort: Östlicher Geräteraum der Starlight Roller Rink, Rocky Beach
+      </p>
+    </section>
+
+    <!-- Chapter Story Prose (Strictly zero hyphens or dashes in the prose!) -->
+    <article class="font-serif text-base sm:text-[17.5px] leading-[1.82] text-slate-100 space-y-5">
+      <p>
+        Ein klarer, klirrend kalter Wintermorgen lag am fünfzehnten Dezember über Rocky Beach. Während die städtischen Bautrupps draußen an der Küstenstraße noch immer damit beschäftigt waren, die umgestürzten Strommasten aufzuräumen, hatte sich die Wolkendecke über dem Pazifik erstmals seit Tagen wieder aufgelockert. Ein blasses, goldenes Sonnenlicht fiel schräg durch die hoch gelegenen Lüftungsfenster in den engen Geräteraum hinter der östlichen Bande der Starlight Roller Rink und ließ die feinen Staubkörnchen in der kühlen Luft tanzen.
+      </p>
+
+      <p>
+        Justus Jonas, Peter Shaw und Bob Andrews hatten den günstigen Augenblick genutzt, als Hausmeister Arthur Grumble gegen neun Uhr morgens mit seinem alten Pickup in Richtung Innenstadt aufgebrochen war, um neue Hochleistungssicherungen für den Hauptverteilerkasten zu besorgen. Laura hielt unterdessen vorn an der Eingangstür der Halle unauffällig Ausschau, damit niemand die drei Detektive bei ihrer Suche überraschte.
+      </p>
+
+      <p>
+        Der Geräteraum roch intensiv nach Bohnerwachs, alten Holzspänen, Maschinenöl und kaltem Eisen. Entlang der Wände reihten sich schwere Metallregale mit Ersatzrollen, Kugellagern, Poliermaschinen und Eimern voller Streusalz aneinander, während unter dem schmalen Fenster eine massive, zerschrammte Werkbank aus Eichenholz stand.
+      </p>
+
+      <p>
+        „Elias Vance hat auf der Kassette ausdrücklich erwähnt, dass er seine persönlichen Aufzeichnungen im östlichen Geräteraum verborgen hat“, murmelte Justus und leuchtete mit seiner Taschenlampe systematisch die Rückwand hinter den Regalen ab. „Seht euch die Fußleisten und die Holzverkleidung unter der Werkbank genau an, Kollegen. Ein Uhrmacher seines Formats wählt niemals ein gewöhnliches Versteck.“
+      </p>
+
+      <p>
+        Peter kniete sich sofort auf den kalten Betonboden, klopfte mit den Fingerknöcheln gegen die dunklen Holzpaneele unter der Werkbank und horchte aufmerksam. Beim dritten Brett von links klang das Holz plötzlich nicht mehr dumpf, sondern hohl.
+      </p>
+
+      <p>
+        „Hier drüben, Erster!“, flüsterte Peter aufgeregt und tastete mit den Fingerspitzen an der unteren Kante entlang. „Da ist ein winziger Federriegel eingelassen, genau wie bei einem alten Geheimfach in einer Standuhr!“
+      </p>
+
+      <p>
+        Mit einem leisen Klicken gab das schmale Holzbrett nach und schwang zur Seite. Dahinter kam eine flache, mit trockenem Ölpapier ausgekleidete Nische zum Vorschein, in der ein abgegriffenes, in dunkelbraunes Leder gebundenes Notizbuch lag. Auf dem Einband prangte in verblasster Goldprägung die Jahreszahl neunzehnhundertvierundsiebzig neben dem bekannten Zahnradwappen.
+      </p>
+
+      <div class="py-3 text-center font-mono text-lg font-bold tracking-[0.6em] text-detective-gold">
+        • • •
+      </div>
+
+      <p>
+        Behutsam hob Justus das alte Werkstatttagebuch aus dem Versteck, blies den feinen Staub vom Ledereinband und legte es auf die Werkbank. Bob stellte sofort den kleinen tragbaren Heizstrahler, den sie aus der Musikloge mitgebracht hatten, auf die Ecke des Tisches, damit ihre klamm gewordenen Finger ein wenig Wärme abbekamen.
+      </p>
+
+      <p>
+        „Das ist tatsächlich das Konstruktionstagebuch von Elias Vance!“, hauchte Bob ehrfürchtig, als Justus die ersten Seiten vorsichtig umschlug. Die Seiten waren dicht gefüllt mit gestochen scharfer Handschrift, präzisen Zahnradzeichnungen und technischen Notizen über die zwölf Drucksensoren unter dem Eichenparkett.
+      </p>
+
+      <p>
+        Doch als Justus das letzte Drittel des Buches aufschlug, runzelte er überrascht die Stirn. Die letzten drei Doppelseiten waren vollständig weiß und unbeschrieben, obwohl die Seitenzahlen oben in den Ecken fortlaufend nummeriert waren.
+      </p>
+
+      <p>
+        „Nanu?“, wunderte sich Peter und beugte sich über Justus Schulter. „Warum hat der alte Uhrmacher die letzten Seiten leer gelassen, Erster? Ist ihm kurz vor der Fertigstellung der Halle die Tinte ausgegangen?“
+      </p>
+
+      <p>
+        „Keineswegs, Zweiter“, entgegnete Justus und hielt das aufgeschlagene Buch schräg gegen das schwache Sonnenlicht, das durch das Lüftungsfenster fiel. „Betrachte einmal die Oberfläche des Papiers genauer. Sie schimmert leicht wächsern und fühlt sich glatter an als die vorderen Seiten. Elias Vance hat hier eine wärmeempfindliche Geheimtinte auf Wachs und Zitronensäurebasis verwendet, damit kein Neugieriger beim bloßen Durchblättern seine wichtigsten Sicherheitsvorkehrungen lesen kann!“
+      </p>
+
+      <p>
+        Bob schob sofort den warmen Luftstrom des kleinen Heizstrahlers behutsam über die aufgeschlagene Doppelseite. Kaum hatten die Papierfasern etwas Wärme aufgenommen, geschah ein kleines Wunder: Wie von Geisterhand verfärbten sich unsichtbare Linien auf dem Pergament zu einem kräftigen Kastanienbraun.
+      </p>
+
+      <p>
+        Zum Vorschein kam eine kreisrunde Zifferblattzeichnung mit vier eingetragenen Prüfprotokollen und sechs strengen logischen Zuordnungsregeln, die ein fünfstelliges Losungswort verschlüsselten.
+      </p>
+
+      <p>
+        „Typisch Elias Vance!“, rief Bob anerkennend aus und zückte seinen Bleistift. „Selbst nachdem man die unsichtbare Schrift sichtbar gemacht hat, muss man erst seine Uhrmacherlogik knacken, um das eigentliche Schlüsselwort für den letzten Nachtrag zu erfahren!“
+      </p>
+
+      <p>
+        Justus lächelte zufrieden und strich sich nachdenklich über das Kinn. „Eine hervorragende Übung für unseren Verstand, Kollegen. Wenn wir die sechs Bedingungen sauber miteinander verknüpfen und jedem der vier Protokolle seinen richtigen Wochentag, seinen Sektor und sein Symbol zuordnen, enthüllen wir das letzte Geheimnis des alten Uhrmachers!“
+      </p>
+    </article>
+
+    <!-- Interactive Laboratory Section -->
+    <section id="puzzle-lab" class="mt-12 border-t-2 border-dashed border-detective-gold/45 pt-8">
+      <div class="inline-flex items-center gap-2 rounded-md border border-detective-gold/45 bg-detective-gold/15 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-detective-gold mb-3">
+        Geräteraum-Labor • Zweistufige Analyse
+      </div>
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
+        Elias Vances Geheimtinte &amp; Chronometer-Logik
+      </h2>
+      <p class="font-serif text-sm sm:text-base text-slate-300 mb-6 leading-relaxed">
+        Erwärmt zunächst das wächserne Pergamentblatt mit dem Heizstrahler-Kegel, um die sechs verborgenen Regeln freizulegen. Ordnet anschließend in Phase 2 alle vier Prüfprotokolle logisch zu und entschlüsselt das fünfstellige Uhrmacher-Losungswort.
+      </p>
+
+      <!-- PHASE 1: Interactive Thermal Parchment Reveal -->
+      <div class="mb-8 rounded-2xl border-2 border-parchment-300 parchment-texture p-4 sm:p-6 text-slate-900">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-amber-900/30 pb-3 mb-4 font-mono">
+          <div>
+            <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-950 block">
+              PHASE 1 • WÄRME-ENTHÜLLUNG (SEITE 84)
+            </span>
+            <span class="text-[11px] text-amber-900">
+              Streiche mit dem Finger oder der Maus über das leere Wachsblatt!
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="heat-progress-badge" class="rounded-lg bg-amber-900/15 border border-amber-900/30 px-2.5 py-1 text-xs font-bold text-amber-950">
+              Erwärmt: 0 %
+            </span>
+            <button type="button" id="btn-full-heat" onclick="revealAllHeat()" class="hidden rounded-lg bg-detective-red px-3 py-1.5 text-xs font-bold text-white shadow transition hover:bg-red-700 active:scale-95">
+              🔥 Vollständig erwärmen
+            </button>
+          </div>
+        </div>
+
+        <!-- Parchment Container with Canvas Wax Overlay -->
+        <div id="parchment-reveal-wrapper" class="relative overflow-hidden rounded-xl border border-amber-900/35 bg-[#f7efdc] p-4 sm:p-5 select-none">
+          
+          <!-- Hidden / Revealed Brown Ink Content Underneath -->
+          <div class="space-y-3 text-[#4a2511]">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#6b3618]/30 pb-2 font-mono text-xs font-bold">
+              <span>CHRONIK DER MECHANISCHEN PRÜFLÄUFE (1974)</span>
+              <span>GEHEIMTINTE • REZEPTUR IV</span>
+            </div>
+
+            <ol class="list-decimal pl-5 space-y-2 font-serif text-xs sm:text-sm leading-relaxed font-medium">
+              <li>
+                <strong>Eintrag Alpha</strong> entstand am <strong>Mittwoch</strong> und ist weder mit dem Sektor <strong>Ost</strong> noch mit dem Sektor <strong>West</strong> verknüpft; sein Symbol ist der <strong>Zahnradsatz (N)</strong>.
+              </li>
+              <li>
+                Der Eintrag im Sektor <strong>West</strong> ist der späteste der Woche (<strong>Samstag</strong>) und gehört weder zu <strong>Eintrag Alpha</strong> noch zu <strong>Eintrag Delta</strong>; er trägt das Symbol <strong>Zifferblatt (E)</strong>.
+              </li>
+              <li>
+                <strong>Eintrag Beta</strong> wurde zwei Tage vor Eintrag Alpha verfasst (<strong>Montag</strong>) und liegt <em>nicht</em> im Sektor <strong>Nord</strong>.
+              </li>
+              <li>
+                Das Symbol <strong>Unruh (A)</strong> gehört zu dem Eintrag vom <strong>Montag</strong>, während das Symbol <strong>Pendel (K)</strong> im Sektor <strong>Süd</strong> liegt.
+              </li>
+              <li>
+                Der Eintrag im Sektor <strong>Süd</strong> wurde direkt nach dem Mittwochseintrag (am <strong>Freitag</strong>) protokolliert.
+              </li>
+              <li>
+                Liest man die vier Symbole in der <strong>chronologischen Reihenfolge ihrer Wochentage (Montag, Mittwoch, Freitag, Samstag)</strong> und ergänzt das feste Chronik-Endzeichen <strong>R (Regulator)</strong>, erhält man das fünfstellige Losungswort!
+              </li>
+            </ol>
+
+            <!-- Symbol Legend Strip -->
+            <div class="mt-3 pt-2.5 border-t border-[#6b3618]/30 flex flex-wrap gap-2 font-mono text-[11px] font-bold text-[#3b1c0a]">
+              <span class="rounded bg-[#e6d5b3] px-2 py-0.5 border border-[#8c5828]/40">⚙ Zahnradsatz = N</span>
+              <span class="rounded bg-[#e6d5b3] px-2 py-0.5 border border-[#8c5828]/40">🧭 Zifferblatt = E</span>
+              <span class="rounded bg-[#e6d5b3] px-2 py-0.5 border border-[#8c5828]/40">⏱ Unruh = A</span>
+              <span class="rounded bg-[#e6d5b3] px-2 py-0.5 border border-[#8c5828]/40">⚖ Pendel = K</span>
+              <span class="rounded bg-[#d90429]/15 text-[#9b111e] px-2 py-0.5 border border-[#9b111e]/30">+ Endzeichen Regulator = R</span>
+            </div>
+          </div>
+
+          <!-- Top Interactive Wax Canvas Layer -->
+          <canvas id="heat-canvas" class="absolute inset-0 h-full w-full rounded-xl"></canvas>
+        </div>
+      </div>
+
+      <!-- PHASE 2: Interactive 6-Rule Chronometer Logic Grid -->
+      <div class="mb-8 rounded-2xl border border-midnight-700 bg-gradient-to-b from-midnight-800 to-midnight-950 p-4 sm:p-6 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-midnight-700 pb-3 mb-5">
+          <div>
+            <span class="font-mono text-xs sm:text-sm font-bold text-detective-gold block">
+              PHASE 2 • CHRONOMETER-LOGIKGITTER (KOMBINATORIK)
+            </span>
+            <span class="font-serif text-xs text-slate-300">
+              Ordne jedem der vier Prüfprotokolle Wochentag, Sektor und Symbol zu:
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="checkLogicGrid()" class="rounded-lg border border-detective-blue/60 bg-detective-blue/20 px-3 py-1.5 font-mono text-xs font-bold text-sky-300 transition hover:bg-detective-blue/30 active:scale-95">
+              Logik prüfen
+            </button>
+            <button type="button" onclick="resetLogicGrid()" class="rounded-lg border border-midnight-700 bg-midnight-900 px-3 py-1.5 font-mono text-xs font-semibold text-slate-300 transition hover:border-slate-500 active:scale-95">
+              Zurücksetzen
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Entry Cards (Alpha, Beta, Gamma, Delta) -->
+        <div id="entries-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+
+        <!-- Live Chronological Preview Strip -->
+        <div class="mt-5 rounded-xl border border-midnight-700 bg-midnight-900/90 p-3.5">
+          <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+            Chronologische Auswertung (Montag → Mittwoch → Freitag → Samstag + R):
+          </div>
+          <div id="chrono-preview" class="grid grid-cols-5 gap-2 text-center font-mono">
+            <div class="rounded-lg border border-midnight-700 bg-midnight-950 py-2">
+              <div class="text-[10px] text-slate-400">MO</div>
+              <div class="text-base font-extrabold text-detective-gold">?</div>
+            </div>
+            <div class="rounded-lg border border-midnight-700 bg-midnight-950 py-2">
+              <div class="text-[10px] text-slate-400">MI</div>
+              <div class="text-base font-extrabold text-detective-gold">?</div>
+            </div>
+            <div class="rounded-lg border border-midnight-700 bg-midnight-950 py-2">
+              <div class="text-[10px] text-slate-400">FR</div>
+              <div class="text-base font-extrabold text-detective-gold">?</div>
+            </div>
+            <div class="rounded-lg border border-midnight-700 bg-midnight-950 py-2">
+              <div class="text-[10px] text-slate-400">SA</div>
+              <div class="text-base font-extrabold text-detective-gold">?</div>
+            </div>
+            <div class="rounded-lg border border-detective-red/50 bg-detective-red/15 py-2">
+              <div class="text-[10px] text-rose-300">ENDE</div>
+              <div class="text-base font-extrabold text-white">R</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="grid-feedback" class="mt-4 hidden rounded-xl border px-4 py-3 text-xs sm:text-sm font-medium"></div>
+      </div>
+
+      <!-- 3-Stage Progressive Hint System -->
+      <div class="mb-8 rounded-2xl border border-midnight-700 bg-midnight-800/80 p-4 sm:p-5">
+        <div class="font-mono text-xs sm:text-sm font-bold text-detective-gold mb-3">
+          💡 Detektiv-Hilfe (3-Stufen-Tippsystem bei Bedarf)
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button type="button" id="hint-btn-1" onclick="toggleHint(1)" class="rounded-xl border border-midnight-700 bg-midnight-900 px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-detective-gold/60 active:scale-95">
+            Stufe 1: Bob Andrews
+          </button>
+          <button type="button" id="hint-btn-2" onclick="toggleHint(2)" class="rounded-xl border border-midnight-700 bg-midnight-900 px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-detective-gold/60 active:scale-95">
+            Stufe 2: Peter Shaw
+          </button>
+          <button type="button" id="hint-btn-3" onclick="toggleHint(3)" class="rounded-xl border border-midnight-700 bg-midnight-900 px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-detective-gold/60 active:scale-95">
+            Stufe 3: Justus Jonas
+          </button>
+        </div>
+
+        <div id="hint-box-1" class="mt-3 hidden rounded-xl border-l-4 border-detective-gold bg-midnight-950/90 p-3.5 font-serif text-xs sm:text-sm text-slate-200 leading-relaxed">
+          <strong class="font-mono text-detective-gold">Stufe 1 (Bob Andrews – Startpunkte Mittwoch &amp; Montag):</strong><br>
+          Beginnt mit <strong>Regel 1</strong> und <strong>Regel 3</strong>: <strong>Eintrag Alpha</strong> gehört eindeutig zum <strong>Mittwoch</strong> und trägt das Symbol <strong>Zahnradsatz (N)</strong>. Zwei Tage davor liegt <strong>Eintrag Beta</strong> auf dem <strong>Montag</strong> – und laut <strong>Regel 4</strong> gehört zum Montag das Symbol <strong>Unruh (A)</strong>!
+        </div>
+
+        <div id="hint-box-2" class="mt-3 hidden rounded-xl border-l-4 border-detective-gold bg-midnight-950/90 p-3.5 font-serif text-xs sm:text-sm text-slate-200 leading-relaxed">
+          <strong class="font-mono text-detective-gold">Stufe 2 (Peter Shaw – Sektoren &amp; verbleibende Einträge):</strong><br>
+          Nach <strong>Regel 2</strong> liegt der <strong>Samstag</strong> im Sektor <strong>West</strong> mit dem Symbol <strong>Zifferblatt (E)</strong> – und da weder Alpha noch Delta am Samstag waren (und Beta am Montag lag), bleibt für Samstag nur <strong>Eintrag Gamma</strong> übrig! Damit gehört <strong>Eintrag Delta</strong> zum <strong>Freitag</strong>, liegt laut <strong>Regel 5</strong> im Sektor <strong>Süd</strong> und trägt das Symbol <strong>Pendel (K)</strong>. Für Alpha (Mittwoch) bleibt somit der Sektor <strong>Nord</strong> und für Beta (Montag) der Sektor <strong>Ost</strong>!
+        </div>
+
+        <div id="hint-box-3" class="mt-3 hidden rounded-xl border-l-4 border-detective-gold bg-midnight-950/90 p-3.5 font-serif text-xs sm:text-sm text-slate-200 leading-relaxed">
+          <strong class="font-mono text-detective-gold">Stufe 3 (Justus Jonas – Chronologisches Losungswort):</strong><br>
+          Ordne die Symbole nach den Wochentagen:<br>
+          • <strong>Montag (Beta):</strong> Unruh = <strong>A</strong><br>
+          • <strong>Mittwoch (Alpha):</strong> Zahnradsatz = <strong>N</strong><br>
+          • <strong>Freitag (Delta):</strong> Pendel = <strong>K</strong><br>
+          • <strong>Samstag (Gamma):</strong> Zifferblatt = <strong>E</strong><br>
+          • <strong>Endzeichen (Regulator):</strong> <strong>R</strong><br>
+          → Das fünfstellige Losungswort lautet <strong>ANKER</strong>!
+        </div>
+      </div>
+
+      <!-- Digital Diary Lock & Case File #15 -->
+      <div id="diary-lock-card" class="rounded-2xl border-2 border-detective-gold/55 bg-gradient-to-br from-midnight-950 to-midnight-800 p-5 sm:p-6 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="font-mono text-sm font-bold text-detective-gold">
+            TAGEBUCH-VERSCHLUSS • ELIAS VANCE 1974
+          </div>
+          <span class="font-mono text-xs text-slate-400">5 BUCHSTABEN</span>
+        </div>
+
+        <label for="keyword-input" class="block font-serif text-sm text-slate-200 mb-2.5">
+          Gib das fünfstellige Uhrmacher-Losungswort ein, um den geheimen letzten Nachtrag im Werkstatttagebuch zu öffnen:
+        </label>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input type="text" id="keyword-input" maxlength="5" placeholder="• • • • •" autocomplete="off" class="w-full sm:w-56 rounded-xl border-2 border-midnight-700 bg-midnight-900 px-4 py-3.5 text-center font-mono text-2xl font-extrabold uppercase tracking-[0.28em] text-white outline-none focus:border-detective-gold" />
+          <button type="button" id="unlock-diary-btn" onclick="verifyKeyword()" class="flex-1 rounded-xl bg-gradient-to-r from-amber-600 via-detective-gold to-yellow-400 px-5 py-3.5 font-mono text-xs sm:text-sm font-extrabold uppercase tracking-wider text-midnight-950 shadow-lg shadow-detective-gold/25 transition active:scale-[0.99]">
+            🔓 Nachtrag entsiegeln &amp; Fallakte #15 öffnen
+          </button>
+        </div>
+
+        <div id="keyword-error" class="mt-4 hidden rounded-xl border border-detective-red/70 bg-detective-red/15 p-3.5 text-xs sm:text-sm text-rose-200"></div>
+
+        <!-- Solved Case File #15 -->
+        <div id="case-solved" class="mt-6 hidden rounded-2xl border-2 border-emerald-500 bg-gradient-to-b from-emerald-950/90 to-midnight-950 p-5 sm:p-6 text-emerald-50 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="font-mono text-sm sm:text-base font-extrabold text-emerald-400">
+              ✓ FALLAKTE #15 – DER GEHEIME NACHTRAG DES UHRMACHERS
+            </span>
+            <span class="rounded bg-emerald-500/20 border border-emerald-400/40 px-2.5 py-0.5 font-mono text-xs font-bold text-emerald-300">
+              LOSUNG: ANKER
+            </span>
+          </div>
+
+          <div class="mb-4 rounded-xl border border-parchment-300 parchment-texture p-4 text-slate-900 shadow-inner">
+            <div class="font-mono text-xs font-extrabold uppercase text-detective-red border-b border-amber-900/30 pb-1.5 mb-2.5">
+              LETZTER EINTRAG • SEITE 86 (HANDSCHRIFT ELIAS VANCE)
+            </div>
+            <p class="font-serif italic text-xs sm:text-sm leading-relaxed text-amber-950 mb-2">
+              „Sollte jemals ein Unbefugter versuchen, die Bodenklappe über dem zentralen Zifferblatt gewaltsam aufzuhebeln, ohne die vier Schritte der Kürchoreografie zu durchlaufen, löst die mechanische Hemmung selbsttätig den <strong>schweren Sperrbolzen</strong> aus! Diese Sicherheitsfalle verriegelt die gesamte Unterbühne und unterbricht den Hauptsteuerkreis durch einen <strong>dreistelligen Prüfcode</strong>, der nur an der abfangenden Relaisschaltung im Bühnenschacht zurückgesetzt werden kann.“
+            </p>
+            <div class="font-mono text-[11px] font-bold text-amber-900">
+              WARNVERMERK MIT BLEISTIFT (NEU): „Sperrbolzen-Relais wurde gestern manipuliert! Fehlercode 404 aktiv!“
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-midnight-700 bg-midnight-900/95 p-4 font-serif text-xs sm:text-sm leading-relaxed text-sky-100">
+            <strong class="font-mono text-detective-gold block mb-1">
+              JUSTUS' ALARMSTUFE &amp; AUSBLICK AUF TAG 16:
+            </strong>
+            „Seht euch diese frische Bleistiftnotiz am unteren Seitenrand an, Kollegen! Notar Sterling oder Victor Vance haben bereits versucht, den Zugang unter dem Parkett aufzubrechen, und dabei genau jene <strong>mechanische Blockierfalle</strong> ausgelöst! Wenn wir den Sperrbolzen nicht rechtzeitig über die Relaisschaltung entschärfen, kann Laura an Heiligabend die Kür niemals vollenden! Morgen früh steigen wir hinab in den Wartungsschacht – in <em>Kapitel 16: Die Falle von Vance und der 404 Code</em>!“
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+<script>
+  // --- WEB AUDIO API PROCEDURAL SOUND ENGINE ---
+  let audioCtx = null;
+  let isAudioOn = false;
+  let ambientTimer = null;
+  let ambientStep = 0;
+  let lastCrackleTime = 0;
+
+  function ensureAudioContext() {
+    if (!audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContext();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function playAmbientNote() {
+    if (!isAudioOn || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const bassFreqs = [73.42, 65.41, 82.41, 73.42, 55.0, 65.41, 73.42, 61.74];
+    const chimeFreqs = [440.0, 523.25, 659.25, 587.33, 493.88, 523.25, 440.0, 392.0];
+    const idx = ambientStep % bassFreqs.length;
+
+    const bass = audioCtx.createOscillator();
+    const bassGain = audioCtx.createGain();
+    bass.type = 'sine';
+    bass.frequency.setValueAtTime(bassFreqs[idx], now);
+    bassGain.gain.setValueAtTime(0.001, now);
+    bassGain.gain.linearRampToValueAtTime(0.038, now + 0.35);
+    bassGain.gain.exponentialRampToValueAtTime(0.001, now + 2.3);
+    bass.connect(bassGain);
+    bassGain.connect(audioCtx.destination);
+    bass.start(now);
+    bass.stop(now + 2.4);
+
+    if (ambientStep % 2 === 0) {
+      const chime = audioCtx.createOscillator();
+      const chimeGain = audioCtx.createGain();
+      chime.type = 'triangle';
+      chime.frequency.setValueAtTime(chimeFreqs[idx], now);
+      chimeGain.gain.setValueAtTime(0.001, now);
+      chimeGain.gain.linearRampToValueAtTime(0.013, now + 0.06);
+      chimeGain.gain.exponentialRampToValueAtTime(0.0005, now + 1.6);
+      chime.connect(chimeGain);
+      chimeGain.connect(audioCtx.destination);
+      chime.start(now);
+      chime.stop(now + 1.7);
+    }
+    ambientStep++;
+  }
+
+  function toggleAudio() {
+    const dot = document.getElementById('audio-dot');
+    const label = document.getElementById('audio-label');
+
+    if (!isAudioOn) {
+      ensureAudioContext();
+      isAudioOn = true;
+      playAmbientNote();
+      ambientTimer = setInterval(playAmbientNote, 2200);
+      dot.classList.remove('bg-slate-500');
+      dot.classList.add('bg-emerald-400');
+      label.textContent = 'Ton stumm';
+    } else {
+      isAudioOn = false;
+      if (ambientTimer) {
+        clearInterval(ambientTimer);
+        ambientTimer = null;
+      }
+      dot.classList.remove('bg-emerald-400');
+      dot.classList.add('bg-slate-500');
+      label.textContent = 'Ton an';
+    }
+  }
+
+  function playPaperWarmCrackle() {
+    if (!isAudioOn || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    if (now - lastCrackleTime < 0.09) return;
+    lastCrackleTime = now;
+
+    // Warm low heater hum + soft parchment rustle
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(140 + Math.random() * 60, now);
+    gain.gain.setValueAtTime(0.025, now);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.08);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.085);
+  }
+
+  function playClockworkClick(freq = 640) {
+    if (!isAudioOn || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, now);
+    osc.frequency.exponentialRampToValueAtTime(210, now + 0.04);
+    gain.gain.setValueAtTime(0.06, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.05);
+  }
+
+  function playSuccessChord() {
+    if (!isAudioOn || !audioCtx) return;
+    [329.63, 415.30, 493.88, 659.25].forEach((freq, i) => {
+      const t = audioCtx.currentTime + i * 0.09;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.085, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.75);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(t);
+      osc.stop(t + 0.8);
+    });
+  }
+
+  // --- PHASE 1: INTERACTIVE HEAT-LAMP WAX REVEAL CANVAS ---
+  const heatCanvas = document.getElementById('heat-canvas');
+  const hCtx = heatCanvas.getContext('2d');
+  const revealWrapper = document.getElementById('parchment-reveal-wrapper');
+  let isRubbing = false;
+  let heatRevealedFully = false;
+  let strokeCounter = 0;
+
+  function initHeatCanvas() {
+    if (heatRevealedFully) return;
+    const rect = revealWrapper.getBoundingClientRect();
+    heatCanvas.width = rect.width;
+    heatCanvas.height = rect.height;
+
+    // Draw opaque waxy parchment surface covering the invisible ink
+    const grad = hCtx.createLinearGradient(0, 0, heatCanvas.width, heatCanvas.height);
+    grad.addColorStop(0, '#f5eedb');
+    grad.addColorStop(0.5, '#ede0c4');
+    grad.addColorStop(1, '#e4d3b0');
+    hCtx.globalCompositeOperation = 'source-over';
+    hCtx.fillStyle = grad;
+    hCtx.fillRect(0, 0, heatCanvas.width, heatCanvas.height);
+
+    // Subtle wax sheen lines
+    hCtx.strokeStyle = 'rgba(180, 145, 95, 0.25)';
+    hCtx.lineWidth = 1;
+    for (let y = 24; y < heatCanvas.height; y += 28) {
+      hCtx.beginPath();
+      hCtx.moveTo(16, y);
+      hCtx.lineTo(heatCanvas.width - 16, y);
+      hCtx.stroke();
+    }
+
+    // Center instruction watermark on the unheated wax layer
+    hCtx.fillStyle = 'rgba(110, 78, 42, 0.78)';
+    hCtx.font = 'bold 14px "JetBrains Mono", monospace';
+    hCtx.textAlign = 'center';
+    hCtx.fillText('🔥 HEIZSTRAHLER-FELD • HIER ERWÄRMEN', heatCanvas.width / 2, heatCanvas.height / 2 - 8);
+    hCtx.font = '12px "Lora", serif';
+    hCtx.fillText('Streiche mit dem Finger oder der Maus über das Pergament', heatCanvas.width / 2, heatCanvas.height / 2 + 14);
+  }
+
+  function applyHeatAt(clientX, clientY) {
+    if (heatRevealedFully) return;
+    const rect = heatCanvas.getBoundingClientRect();
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
+
+    hCtx.globalCompositeOperation = 'destination-out';
+    const radius = 34;
+    const radGrad = hCtx.createRadialGradient(x, y, 6, x, y, radius);
+    radGrad.addColorStop(0, 'rgba(0,0,0,1)');
+    radGrad.addColorStop(0.65, 'rgba(0,0,0,0.85)');
+    radGrad.addColorStop(1, 'rgba(0,0,0,0)');
+    hCtx.fillStyle = radGrad;
+    hCtx.beginPath();
+    hCtx.arc(x, y, radius, 0, Math.PI * 2);
+    hCtx.fill();
+
+    playPaperWarmCrackle();
+
+    strokeCounter++;
+    if (strokeCounter % 5 === 0) {
+      updateHeatPercentage();
+    }
+  }
+
+  function updateHeatPercentage() {
+    if (heatRevealedFully) return;
+    try {
+      const imgData = hCtx.getImageData(0, 0, heatCanvas.width, heatCanvas.height).data;
+      let transparentPixels = 0;
+      const step = 16; // sample every 4th pixel for fast mobile performance
+      let totalSampled = 0;
+      for (let i = 3; i < imgData.length; i += step) {
+        totalSampled++;
+        if (imgData[i] < 128) transparentPixels++;
+      }
+      const pct = Math.min(100, Math.round((transparentPixels / totalSampled) * 100));
+      document.getElementById('heat-progress-badge').textContent = `Erwärmt: ${pct} %`;
+      if (pct >= 45) {
+        document.getElementById('btn-full-heat').classList.remove('hidden');
+      }
+      if (pct >= 88) {
+        revealAllHeat();
+      }
+    } catch (e) {}
+  }
+
+  function revealAllHeat() {
+    heatRevealedFully = true;
+    heatCanvas.style.transition = 'opacity 0.6s ease';
+    heatCanvas.style.opacity = '0';
+    setTimeout(() => {
+      heatCanvas.style.display = 'none';
+    }, 620);
+    document.getElementById('heat-progress-badge').textContent = 'Erwärmt: 100 % ✓';
+    document.getElementById('btn-full-heat').classList.add('hidden');
+    playClockworkClick(780);
+  }
+
+  heatCanvas.addEventListener('pointerdown', (e) => {
+    isRubbing = true;
+    applyHeatAt(e.clientX, e.clientY);
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!isRubbing) return;
+    applyHeatAt(e.clientX, e.clientY);
+  });
+  window.addEventListener('pointerup', () => {
+    if (isRubbing) {
+      isRubbing = false;
+      updateHeatPercentage();
+    }
+  });
+
+  window.addEventListener('load', initHeatCanvas);
+  window.addEventListener('resize', () => {
+    if (!heatRevealedFully && strokeCounter === 0) initHeatCanvas();
+  });
+
+  // --- PHASE 2: 6-RULE CHRONOMETER LOGIC GRID ---
+  // Unique Logic Solution:
+  // Alpha: Mittwoch | Nord | Zahnradsatz (N)
+  // Beta:  Montag   | Ost  | Unruh (A)
+  // Gamma: Samstag  | West | Zifferblatt (E)
+  // Delta: Freitag  | Süd  | Pendel (K)
+  // Chronological (Mo -> Mi -> Fr -> Sa + R): A - N - K - E - R => ANKER
+
+  const ENTRIES = [
+    { id: 'alpha', title: 'EINTRAG ALPHA' },
+    { id: 'beta',  title: 'EINTRAG BETA' },
+    { id: 'gamma', title: 'EINTRAG GAMMA' },
+    { id: 'delta', title: 'EINTRAG DELTA' }
+  ];
+
+  const DAYS = ['Montag', 'Mittwoch', 'Freitag', 'Samstag'];
+  const SECTORS = ['Nord', 'Ost', 'Süd', 'West'];
+  const SYMBOLS = [
+    { id: 'Unruh', label: '⏱ Unruh (A)', letter: 'A' },
+    { id: 'Zahnradsatz', label: '⚙ Zahnradsatz (N)', letter: 'N' },
+    { id: 'Pendel', label: '⚖ Pendel (K)', letter: 'K' },
+    { id: 'Zifferblatt', label: '🧭 Zifferblatt (E)', letter: 'E' }
+  ];
+
+  let gridData = {
+    alpha: { day: '', sector: '', symbol: '' },
+    beta:  { day: '', sector: '', symbol: '' },
+    gamma: { day: '', sector: '', symbol: '' },
+    delta: { day: '', sector: '', symbol: '' }
+  };
+
+  function renderEntriesGrid() {
+    const container = document.getElementById('entries-grid');
+    container.innerHTML = '';
+
+    ENTRIES.forEach(entry => {
+      const state = gridData[entry.id];
+      const symObj = SYMBOLS.find(s => s.id === state.symbol);
+
+      const card = document.createElement('div');
+      card.className = 'rounded-xl border border-midnight-700 bg-midnight-900 p-4 flex flex-col justify-between shadow-md';
+
+      card.innerHTML = `
+        <div class="flex items-center justify-between border-b border-midnight-700/80 pb-2 mb-3">
+          <span class="font-mono text-xs font-extrabold tracking-wider text-detective-gold">${entry.title}</span>
+          <span class="rounded bg-midnight-800 border border-midnight-700 px-2 py-0.5 font-mono text-xs font-bold ${symObj ? 'text-emerald-300' : 'text-slate-500'}">
+            Buchstabe: ${symObj ? symObj.letter : '?'}
+          </span>
+        </div>
+
+        <div class="space-y-2.5">
+          <div>
+            <label class="block font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-1">1. Wochentag:</label>
+            <select onchange="updateEntry('${entry.id}', 'day', this.value)" class="w-full rounded-lg border border-midnight-700 bg-midnight-950 px-2.5 py-2 text-xs font-semibold text-slate-100 outline-none focus:border-detective-gold">
+              <option value="">-- Wochentag wählen --</option>
+              ${DAYS.map(d => `<option value="${d}" ${state.day === d ? 'selected' : ''}>${d}</option>`).join('')}
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-1">2. Zifferblatt-Sektor:</label>
+            <select onchange="updateEntry('${entry.id}', 'sector', this.value)" class="w-full rounded-lg border border-midnight-700 bg-midnight-950 px-2.5 py-2 text-xs font-semibold text-slate-100 outline-none focus:border-detective-gold">
+              <option value="">-- Sektor wählen --</option>
+              ${SECTORS.map(s => `<option value="${s}" ${state.sector === s ? 'selected' : ''}>Sektor ${s}</option>`).join('')}
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-1">3. Uhrmacher-Symbol:</label>
+            <select onchange="updateEntry('${entry.id}', 'symbol', this.value)" class="w-full rounded-lg border border-midnight-700 bg-midnight-950 px-2.5 py-2 text-xs font-semibold text-slate-100 outline-none focus:border-detective-gold">
+              <option value="">-- Symbol wählen --</option>
+              ${SYMBOLS.map(sym => `<option value="${sym.id}" ${state.symbol === sym.id ? 'selected' : ''}>${sym.label}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+
+    updateChronoPreview();
+  }
+
+  function updateEntry(entryId, field, value) {
+    playClockworkClick(580);
+    gridData[entryId][field] = value;
+    document.getElementById('grid-feedback').classList.add('hidden');
+    renderEntriesGrid();
+  }
+
+  function updateChronoPreview() {
+    const dayLetters = { Montag: '?', Mittwoch: '?', Freitag: '?', Samstag: '?' };
+    Object.values(gridData).forEach(item => {
+      if (item.day && item.symbol) {
+        const sym = SYMBOLS.find(s => s.id === item.symbol);
+        if (sym) {
+          dayLetters[item.day] = dayLetters[item.day] === '?' ? sym.letter : '!';
+        }
+      }
+    });
+
+    const previewEl = document.getElementById('chrono-preview');
+    const order = [
+      { short: 'MO', val: dayLetters['Montag'] },
+      { short: 'MI', val: dayLetters['Mittwoch'] },
+      { short: 'FR', val: dayLetters['Freitag'] },
+      { short: 'SA', val: dayLetters['Samstag'] }
+    ];
+
+    previewEl.innerHTML = order.map(slot => `
+      <div class="rounded-lg border border-midnight-700 bg-midnight-950 py-2">
+        <div class="text-[10px] text-slate-400">${slot.short}</div>
+        <div class="text-base font-extrabold ${slot.val === '!' ? 'text-rose-400' : 'text-detective-gold'}">${slot.val}</div>
+      </div>
+    `).join('') + `
+      <div class="rounded-lg border border-detective-red/50 bg-detective-red/15 py-2">
+        <div class="text-[10px] text-rose-300">ENDE</div>
+        <div class="text-base font-extrabold text-white">R</div>
+      </div>
+    `;
+  }
+
+  function resetLogicGrid() {
+    playClockworkClick(380);
+    gridData = {
+      alpha: { day: '', sector: '', symbol: '' },
+      beta:  { day: '', sector: '', symbol: '' },
+      gamma: { day: '', sector: '', symbol: '' },
+      delta: { day: '', sector: '', symbol: '' }
+    };
+    document.getElementById('grid-feedback').classList.add('hidden');
+    renderEntriesGrid();
+  }
+
+  function showGridFeedback(msg, type) {
+    const el = document.getElementById('grid-feedback');
+    el.textContent = msg;
+    el.classList.remove('hidden', 'border-rose-500/60', 'bg-rose-500/15', 'text-rose-200', 'border-emerald-500/60', 'bg-emerald-500/15', 'text-emerald-200', 'border-amber-500/60', 'bg-amber-500/15', 'text-amber-200');
+    if (type === 'error') {
+      el.classList.add('border-rose-500/60', 'bg-rose-500/15', 'text-rose-200');
+    } else if (type === 'warn') {
+      el.classList.add('border-amber-500/60', 'bg-amber-500/15', 'text-amber-200');
+    } else {
+      el.classList.add('border-emerald-500/60', 'bg-emerald-500/15', 'text-emerald-200');
+    }
+  }
+
+  function checkLogicGrid() {
+    playClockworkClick(660);
+    const items = Object.values(gridData);
+
+    if (items.some(i => !i.day || !i.sector || !i.symbol)) {
+      showGridFeedback('Bitte weist zunächst jedem der vier Prüfprotokolle (Alpha bis Delta) einen Wochentag, einen Sektor und ein Uhrmacher-Symbol zu.', 'warn');
+      return;
+    }
+
+    const daysSet = new Set(items.map(i => i.day));
+    const sectorsSet = new Set(items.map(i => i.sector));
+    const symbolsSet = new Set(items.map(i => i.symbol));
+
+    if (daysSet.size !== 4 || sectorsSet.size !== 4 || symbolsSet.size !== 4) {
+      showGridFeedback('Regelverstoß: Jeder Wochentag, jeder Zifferblatt-Sektor und jedes Symbol darf in der Chronik nur genau einmal vorkommen!', 'error');
+      return;
+    }
+
+    const isExact =
+      gridData.alpha.day === 'Mittwoch' && gridData.alpha.sector === 'Nord' && gridData.alpha.symbol === 'Zahnradsatz' &&
+      gridData.beta.day  === 'Montag'   && gridData.beta.sector  === 'Ost'  && gridData.beta.symbol  === 'Unruh' &&
+      gridData.gamma.day === 'Samstag'  && gridData.gamma.sector === 'West' && gridData.gamma.symbol === 'Zifferblatt' &&
+      gridData.delta.day === 'Freitag'  && gridData.delta.sector === 'Süd'  && gridData.delta.symbol === 'Pendel';
+
+    if (!isExact) {
+      showGridFeedback('Mindestens eine der sechs Chronik-Regeln ist noch nicht erfüllt. Prüft besonders die Wochentage von Alpha, Beta und Gamma sowie die Sektoren Süd und West!', 'error');
+      return;
+    }
+
+    showGridFeedback('✓ Hervorragend! Alle vier Prüfprotokolle erfüllen sämtliche sechs Chronik-Regeln! Lest jetzt oben das chronologische Losungswort (Montag bis Samstag + R) ab und gebt es unten ein.', 'ok');
+  }
+
+  function toggleHint(num) {
+    playClockworkClick(520);
+    const box = document.getElementById(`hint-box-${num}`);
+    const btn = document.getElementById(`hint-btn-${num}`);
+    const isHidden = box.classList.contains('hidden');
+    if (isHidden) {
+      box.classList.remove('hidden');
+      btn.classList.add('border-detective-gold', 'bg-detective-gold/15', 'text-detective-gold');
+    } else {
+      box.classList.add('hidden');
+    }
+  }
+
+  function verifyKeyword() {
+    const inp = document.getElementById('keyword-input');
+    const errBox = document.getElementById('keyword-error');
+    const solvedBox = document.getElementById('case-solved');
+    const val = inp.value.replace(/[^a-zA-Z]/g, '').toUpperCase();
+
+    errBox.classList.add('hidden');
+
+    if (val !== 'ANKER') {
+      errBox.textContent = `Das Tagebuchschloss bleibt versiegelt (Eingabe: ${val || '—'}). Justus rät: „Ordnet die vier Symbole streng chronologisch nach ihren Wochentagen (Montag, Mittwoch, Freitag, Samstag) und hängt am Ende das Regulator-Zeichen R an!“`;
+      errBox.classList.remove('hidden');
+      return;
+    }
+
+    playSuccessChord();
+    inp.disabled = true;
+    const btn = document.getElementById('unlock-diary-btn');
+    btn.disabled = true;
+    btn.textContent = '✓ Nachtrag entsiegelt (ANKER)';
+    document.getElementById('diary-lock-card').classList.add('gold-glow');
+    solvedBox.classList.remove('hidden');
+
+    setTimeout(() => {
+      solvedBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 150);
+  }
+
+  // Initialize logic grid on load
+  renderEntriesGrid();
+</script>
+</body>
+</html>

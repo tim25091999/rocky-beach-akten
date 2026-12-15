@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Die drei ??? – Akte Tag 8: Einbruch bei Victor Vance</title>
+<style>
+  :root {
+    --bg: #131c28;
+    --panel: #192536;
+    --panel-light: #1e2d42;
+    --border: #2c3f59;
+    --text: #eef3f8;
+    --muted: #9eb0c4;
+    --gold: #d4af37;
+    --gold-bright: #e8c652;
+    --accent-red: #e74c3c;
+    --accent-blue: #3498db;
+    --success: #2ecc71;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  /* Audio Start Overlay */
+  #audio-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 17, 26, 0.96);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+  }
+  .dots {
+    font-family: 'Courier New', monospace;
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 8px;
+    margin-bottom: 12px;
+  }
+  .dot-white { color: #ffffff; }
+  .dot-red { color: var(--accent-red); }
+  .dot-blue { color: var(--accent-blue); }
+  #audio-overlay h1 {
+    font-size: 22px;
+    margin: 6px 0 10px 0;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  #audio-overlay p {
+    color: var(--muted);
+    max-width: 400px;
+    font-size: 15px;
+    margin-bottom: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .btn-start {
+    background: linear-gradient(135deg, #c0392b, #e74c3c);
+    color: #fff;
+    border: none;
+    padding: 15px 28px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: 0.5px;
+  }
+  .btn-silent {
+    margin-top: 14px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 9px 18px;
+    font-size: 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  /* Floating Audio Bar */
+  .audio-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(19, 28, 40, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .audio-status {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    display: inline-block;
+  }
+  .pulse-dot.muted { background: #7f8c8d; }
+  .btn-audio-toggle {
+    background: var(--panel-light);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  /* Container */
+  .container {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 20px 18px 60px 18px;
+  }
+  /* Header Card */
+  .chapter-header {
+    background: linear-gradient(145deg, #162232, #1f3047);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-left: 5px solid var(--gold);
+    border-radius: 12px;
+    padding: 22px 20px;
+    margin-bottom: 26px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+  }
+  .tag-line {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .chapter-header h1 {
+    margin: 0 0 6px 0;
+    font-size: 26px;
+    color: #ffffff;
+    line-height: 1.25;
+  }
+  .location-line {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  /* Story Text */
+  .story-body p {
+    margin: 0 0 16px 0;
+    font-size: 17px;
+    color: #e6ecf2;
+    text-align: left;
+  }
+  .scene-break {
+    text-align: center;
+    letter-spacing: 10px;
+    color: var(--gold);
+    margin: 26px 0;
+    font-weight: bold;
+    font-size: 18px;
+  }
+  /* Safe Puzzle Section */
+  .investigation-zone {
+    margin-top: 38px;
+    padding-top: 28px;
+    border-top: 2px dashed rgba(212, 175, 55, 0.45);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .zone-badge {
+    display: inline-block;
+    background: rgba(212, 175, 55, 0.16);
+    color: var(--gold-bright);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .investigation-zone h2 {
+    margin: 4px 0 8px 0;
+    font-size: 22px;
+    font-family: Georgia, serif;
+    color: #fff;
+  }
+  .investigation-zone > p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+  /* Newspaper Clue Card */
+  .clue-paper {
+    background: #f4ebd3;
+    color: #1c1915;
+    border: 2px solid #b5a37e;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.45);
+  }
+  .clue-paper-head {
+    border-bottom: 2px solid #1c1915;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'Courier New', monospace;
+  }
+  .clue-paper-head strong {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .clue-paper-head span {
+    font-size: 11px;
+    color: #5c4e3c;
+  }
+  .handwritten-note {
+    background: #fffdf8;
+    border-left: 4px solid #8b1e16;
+    padding: 10px 12px;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 14px;
+    color: #2c241b;
+    margin-bottom: 12px;
+  }
+  .circled-numbers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    text-align: center;
+    font-family: 'Courier New', monospace;
+  }
+  .num-chip {
+    background: #fffdf7;
+    border: 1.5px solid #8b1e16;
+    border-radius: 8px;
+    padding: 8px 4px;
+  }
+  .num-chip small {
+    display: block;
+    font-size: 10.5px;
+    color: #5c4e3c;
+    font-weight: bold;
+  }
+  .num-chip strong {
+    display: inline-block;
+    margin-top: 3px;
+    font-size: 16px;
+    color: #8b1e16;
+    border: 2px solid #8b1e16;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    line-height: 26px;
+  }
+  /* Accordion for Newspaper Register */
+  .register-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 22px;
+    overflow: hidden;
+  }
+  .register-toggle {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 13.5px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+  }
+  .register-content {
+    display: none;
+    padding: 14px 16px 16px 16px;
+    border-top: 1px solid var(--border);
+    background: rgba(11, 17, 26, 0.55);
+    font-family: 'Courier New', monospace;
+    font-size: 12.5px;
+  }
+  .register-content.open {
+    display: block;
+  }
+  .reg-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+  }
+  .reg-table th, .reg-table td {
+    border: 1px solid #2e425d;
+    padding: 6px 4px;
+    text-align: center;
+  }
+  .reg-table th {
+    background: #162233;
+    color: var(--gold-bright);
+  }
+  .reg-table td.highlight-cell {
+    background: rgba(212, 175, 55, 0.16);
+    color: var(--gold-bright);
+    font-weight: bold;
+  }
+  /* Wall Safe Card */
+  .safe-door {
+    background: linear-gradient(145deg, #232d3b, #141b24);
+    border: 3px solid #48596e;
+    border-radius: 18px;
+    padding: 20px 14px;
+    box-shadow: inset 0 0 25px rgba(0,0,0,0.8), 0 12px 28px rgba(0,0,0,0.55);
+    margin-bottom: 20px;
+  }
+  .safe-plate {
+    background: linear-gradient(180deg, #b89635, #8f7121);
+    color: #14110b;
+    text-align: center;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1.5px solid #e8c652;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.4);
+  }
+  .dials-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    max-width: 360px;
+    margin: 0 auto 18px auto;
+  }
+  .dial-unit {
+    background: #0d131c;
+    border: 1.5px solid #3c4e66;
+    border-radius: 12px;
+    padding: 8px 4px;
+    text-align: center;
+  }
+  .dial-dir {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--gold-bright);
+    margin-bottom: 6px;
+  }
+  .dial-btn {
+    width: 100%;
+    background: #1f2e42;
+    color: #fff;
+    border: 1px solid #3c4e66;
+    border-radius: 6px;
+    padding: 6px 0;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .dial-btn:active {
+    background: #2c415e;
+  }
+  .dial-window {
+    margin: 6px 0;
+    background: linear-gradient(180deg, #cfd6df 0%, #ffffff 50%, #b8c2cf 100%);
+    color: #11161d;
+    font-family: 'Courier New', monospace;
+    font-size: 26px;
+    font-weight: 900;
+    padding: 8px 0;
+    border-radius: 6px;
+    border: 2px solid #1c2430;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.45);
+  }
+  .btn-unlock {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 100%);
+    color: #131c28;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(212, 175, 55, 0.3);
+  }
+  .feedback-msg {
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback-error {
+    background: rgba(231, 76, 60, 0.16);
+    border: 1px solid var(--accent-red);
+    color: #ffb3ab;
+  }
+  .case-solved {
+    display: none;
+    margin-top: 20px;
+    background: linear-gradient(180deg, #182b24 0%, #12211b 100%);
+    border: 2px solid var(--success);
+    border-radius: 12px;
+    padding: 18px;
+    color: #eafaf1;
+  }
+  .case-solved h4 {
+    margin: 0 0 8px 0;
+    color: var(--success);
+    font-family: 'Courier New', monospace;
+    font-size: 16px;
+  }
+  .alibi-document {
+    margin-top: 14px;
+    background: #faf3e0;
+    color: #1c1915;
+    border: 1.5px solid #9c8a65;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: 'Courier New', monospace;
+    font-size: 12.5px;
+  }
+  .alibi-document strong {
+    color: #8b1e16;
+  }
+</style>
+</head>
+<body>
+
+<div id="audio-overlay">
+  <div class="dots">
+    <span class="dot-white">?</span><span class="dot-red">?</span><span class="dot-blue">?</span>
+  </div>
+  <h1>Ermittlungsakte Tag 8</h1>
+  <p>8. Dezember • Kapitel 8: Einbruch bei Victor Vance<br>Ocean Avenue, Rocky Beach • Wandtresor-Analyse</p>
+  <button type="button" class="btn-start" onclick="startExperience(true)">Akte mit Ton öffnen</button>
+  <button type="button" class="btn-silent" onclick="startExperience(false)">Lautlos fortfahren</button>
+</div>
+
+<div class="audio-bar">
+  <div class="audio-status">
+    <span id="pulse-dot" class="pulse-dot muted"></span>
+    <span id="audio-label">Ton: Ausgeschaltet</span>
+  </div>
+  <button type="button" id="toggle-audio-btn" class="btn-audio-toggle" onclick="toggleAudio()">Ton einschalten</button>
+</div>
+
+<div class="container">
+  <div class="chapter-header">
+    <div class="tag-line">Die drei ??? • Adventskalender • Tag 8 | 8. Dezember</div>
+    <h1>Kapitel 8: Einbruch bei Victor Vance</h1>
+    <div class="location-line">Ort: Geschäftsviertel Ocean Avenue, Rocky Beach</div>
+  </div>
+
+  <div class="story-body">
+    <p>Ein dichter Vorhang aus treibenden Schneeflocken hüllte die Straßen von Rocky Beach ein, als am späten Abend des achten Dezembers ein kleiner, gelber Volkswagen Käfer mit gedimmten Scheinwerfern in die sonst so belebte Ocean Avenue einbog. Durch das vereiste Seitenfenster spähte Peter Shaw nervös auf die verschneiten Gehwege, auf denen um diese Uhrzeit keine Menschenseele mehr unterwegs war.</p>
+
+    <p>„Bist du dir wirklich absolut sicher, dass wir das tun sollten, Erster?“, fragte der Zweite Detektiv mit leicht belegter Stimme und zog seinen dicken Wollschal bis über die Nasenspitze hoch. „Ich meine, es ist eine Sache, nachts in der Starlight Roller Rink Wache zu halten, wenn uns der Besitzer darum gebeten hat. Aber heimlich in das Maklerbüro von Victor Vance einzusteigen, ist glatter Hausfriedensbruch! Wenn uns hier eine Streife von Kommissar Reynolds erwischt, können wir unsere Detektei über Weihnachten dichtmachen.“</p>
+
+    <p>„Beruhige dich, Zweiter“, erwiderte Justus Jonas gelassen vom Beifahrersitz aus, während er durch das beschlagene Glas zu dem modernen, zweistöckigen Bürogebäude auf der gegenüberliegenden Straßenseite hinüberblickte. „Erstens hat uns das Phantom durch die Schablonenbotschaft ausdrücklich aufgefordert, in Vances Büro nachzusehen. Und zweitens dringen wir nirgendwo gewaltsam ein. Bob hat heute Nachmittag bei seiner Erkundung beobachtet, dass die Reinigungskraft den kleinen Lüftungsschieber neben dem Lieferanteneingang im Hinterhof nie vollständig verriegelt.“</p>
+
+    <p>Bob Andrews, der den gelben Käfer behutsam in eine schmale, von einer hohen Mauer verdeckte Parkbucht lenkte, schaltete den Motor ab und nickte zustimmend. „Außerdem brennt im gesamten Gebäude kein einziges Licht mehr, Peter. Der Nachtwächter dreht seine Runde immer erst zur vollen Stunde. Wir haben also mindestens vierzig Minuten Zeit, um uns im oberen Stockwerk umzusehen.“</p>
+
+    <p>Mit hochgeschlagenen Mantelkragen schlichen die drei Fragezeichen durch den kniehohen Schnee in den dunklen Hinterhof des Bürokomplexes. Tatsächlich ließ sich das schmale Metallfenster neben der Laderampe ohne das geringste Geräusch nach innen schieben. Flink wie eine Katze schwang sich Peter als Erster hindurch, streckte Justus die Hand entgegen und half anschließend Bob in den stillen, nach Bohnerwachs riechenden Korridor.</p>
+
+    <p>Im Lichtkegel ihrer abgeblendeten Taschenlampen huschten die drei Detektive die breite Teppichtreppe hinauf in das erste Obergeschoss. Am Ende des Flurs prangte an einer schweren zweiflügeligen Eichentür ein poliertes Messingschild mit der Aufschrift: Vance Immobilien und Stadtentwicklung.</p>
+
+    <p>Justus prüfte vorsichtig die Klinke. Die Tür war verschlossen, doch für einen erfahrenen Schlossknacker wie Peter Shaw stellte das schlichte Zylinderschloss kein ernsthaftes Hindernis dar. Nach kaum dreißig Sekunden ertönte ein leises, metallisches Klicken, und die Tür glitt lautlos auf.</p>
+
+    <div class="scene-break">• • •</div>
+
+    <p>Das Büro von Victor Vance war weitläufig, modern und kühl eingerichtet. Durch die großen Panoramafenster fiel das blasse Licht der Straßenlaternen auf einen gewaltigen Schreibtisch aus dunklem Mahagoniholz, hinter dem ein hochlehniger schwarzer Ledersessel stand. An der linken Wand hing ein großes gerahmtes Ölgemälde, das die Küste von Rocky Beach bei Sonnenuntergang zeigte.</p>
+
+    <p>„Bleibt dicht an den Wänden und haltet eure Taschenlampen unterhalb der Fensterkante“, flüsterte Justus, während er zielstrebig auf den großen Schreibtisch zusteuerte. „Bob, du nimmst dir die Ablagekörbe und den Terminkalender vor. Peter, sieh bitte nach, ob hinter dem Ölgemälde oder hinter den Bücherregalen ein Tresor verborgen ist.“</p>
+
+    <p>Während Peter bereits an den Wänden entlangtastete, leuchtete Justus auf die Mitte des Schreibtisches. Dort lag eine große, aufgerollte Architekturzeichnung, die an den Ecken mit schweren gläsernen Briefbeschwerern fixiert war. Als Justus den Plan mit seinem Lichtkegel abfuhr, zog er scharf die Luft ein.</p>
+
+    <p>„Seht euch das an, Kollegen“, murmelte der Erste Detektiv grimmig. „Das ist der fertige Bauplan für das neue Einkaufszentrum Rocky Beach Grand Plaza. Und direkt in der Mitte des Grundstücks, wo heute noch das Eichenparkett der Starlight Roller Rink liegt, ist hier eine tief ausgeschachtete Tiefgarage eingezeichnet! Victor Vance plant also nicht nur den Abriss der Halle, er will das gesamte Fundament bis tief in den Boden hinein ausheben lassen!“</p>
+
+    <p>Bob trat mit einem kleinen ledernen Tischkalender und einem ausgeschnittenen Zeitungsartikel an den Schreibtisch heran und runzelte nachdenklich die Stirn. „Dann wäre das mechanische Zifferblatt von Elias Vance für immer zerstört – oder jemand könnte vorher heimlich bergen, was auch immer darunter verborgen liegt. Aber seht euch mal an, was neben Vances Terminkalender liegt, Justus!“</p>
+
+    <p>Weiter kam Bob nicht, denn von der linken Zimmerwand ertönte ein gedämpfter Ausruf Peters: „He, Justus! Komm schnell her! Hinter diesem Küstengemälde ist tatsächlich ein massiver Wandtresor eingelassen!“</p>
+
+    <p>Justus trat sofort hinüber. Peter hatte das schwere Ölgemälde zur Seite geschwenkt und legte eine dunkelgraue Stahltür frei, in deren Mitte ein mechanisches Buchstabenschloss mit vier drehbaren Metallringen angebracht war. Auf einer alten Messingplakette direkt über den vier Buchstabenrädern waren die vier Himmelsrichtungen eingraviert: Nord, Ost, Süd und West.</p>
+
+    <p>„Ein vierstelliges Codewort!“, rief Bob aufgeregt und hielt den ausgeschnittenen Zeitungsartikel in den Lichtkegel von Justus Taschenlampe. „Seht euch das an! Victor Vance hat nach seiner Rückkehr gestern die Weihnachtsausgabe der Rocky Beach Today vom ersten Dezember durchgearbeitet! Auf der Meldeliste der Weihnachtskür hat er vier Startnummern mit rotem Filzstift eingekreist: null drei, null sieben, elf und zwölf! Und direkt daneben hat er notiert: Neue Kombination für den Wandtresor – nach dem Zifferblattregister meines Großvaters!“</p>
+
+    <p>„Exzellent kombiniert, Dritter!“, lobte Justus seinen Freund mit leuchtenden Augen. „Vance hat die vier eingekreisten Startnummern aus der Zeitung vom ersten Dezember mit den vier Himmelsrichtungen Nord, Ost, Süd und West des alten Zifferblattregisters verknüpft! Zum Glück kennen wir das Register auswendig und können die vier Buchstaben sofort bestimmen.“</p>
+
+    <p>Draußen auf der Straße heulte der Schneesturm noch einmal kräftig auf, während im Treppenhaus des Bürogebäudes plötzlich das entfernte Klappern von Schlüsselbunden erklang. Der Nachtwächter hatte seine Runde begonnen!</p>
+
+    <p>„Beeilen wir uns, Kollegen!“, flüsterte Justus. „Sobald wir die vier Buchstaben eingestellt haben, öffnen wir den Safe, werfen einen Blick auf die geheimen Unterlagen und verschwinden wieder unbemerkt durch den Hinterhof!“</p>
+  </div>
+
+  <!-- INTERACTIVE SAFE PUZZLE -->
+  <div id="investigation-section" class="investigation-zone">
+    <div class="zone-badge">Tatort Ocean Avenue • Wandtresor</div>
+    <h2>Victor Vances Kombinationsschloss</h2>
+    <p>Bestimmt mithilfe von Vances Zeitungsnotiz vom 1. Dezember und dem Zifferblattregister aus der <em>Rocky Beach Today</em> die vier Buchstaben für <strong>NORD (03)</strong>, <strong>OST (07)</strong>, <strong>SÜD (11)</strong> und <strong>WEST (12)</strong> und stellt sie an den Metallwalzen ein.</p>
+
+    <!-- Newspaper Clue Card -->
+    <div class="clue-paper">
+      <div class="clue-paper-head">
+        <strong>Rocky Beach Today • 1. Dezember</strong>
+        <span>Fundstück vom Schreibtisch</span>
+      </div>
+      <div class="handwritten-note">
+        Handschriftlicher Vermerk von Victor Vance: „Neue Tresor-Kombination (Nord – Ost – Süd – West) aus den vier eingekreisten Startnummern im Zifferblattregister meines Großvaters Elias.“
+      </div>
+      <div class="circled-numbers">
+        <div class="num-chip"><small>NORD</small><strong>03</strong></div>
+        <div class="num-chip"><small>OST</small><strong>07</strong></div>
+        <div class="num-chip"><small>SÜD</small><strong>11</strong></div>
+        <div class="num-chip"><small>WEST</small><strong>12</strong></div>
+      </div>
+    </div>
+
+    <!-- Collapsible Zifferblattregister from Tag 1 Newspaper -->
+    <div class="register-box">
+      <button type="button" class="register-toggle" onclick="toggleRegister()">
+        <span>📰 Auszug aus der Zeitung von Tag 1: Zifferblattregister ansehen</span>
+        <span id="reg-arrow">▼</span>
+      </button>
+      <div id="register-content" class="register-content">
+        <div style="color: #9eb0c4; margin-bottom: 6px;">Zifferblattregister (Seiten 1 &amp; 3 der Rocky Beach Today vom 1. Dezember):</div>
+        <table class="reg-table">
+          <thead>
+            <tr>
+              <th>Ziffer / Nr.</th>
+              <th>NORD</th>
+              <th>OST</th>
+              <th>SÜD</th>
+              <th>WEST</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>01</td><td>A</td><td>M</td><td>R</td><td>K</td></tr>
+            <tr><td>02</td><td>L</td><td>S</td><td>T</td><td>B</td></tr>
+            <tr><td>03</td><td class="highlight-cell">Z</td><td>P</td><td>O</td><td>W</td></tr>
+            <tr><td>04</td><td>D</td><td>N</td><td>U</td><td>G</td></tr>
+            <tr><td>05</td><td>H</td><td>C</td><td>V</td><td>F</td></tr>
+            <tr><td>06</td><td>K</td><td>R</td><td>E</td><td>M</td></tr>
+            <tr><td>07</td><td>B</td><td class="highlight-cell">E</td><td>A</td><td>L</td></tr>
+            <tr><td>08</td><td>W</td><td>T</td><td>S</td><td>D</td></tr>
+            <tr><td>09</td><td>G</td><td>F</td><td>N</td><td>P</td></tr>
+            <tr><td>10</td><td>M</td><td>O</td><td>K</td><td>C</td></tr>
+            <tr><td>11</td><td>R</td><td>H</td><td class="highlight-cell">I</td><td>V</td></tr>
+            <tr><td>12</td><td>U</td><td>A</td><td>L</td><td class="highlight-cell">T</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Wall Safe Door -->
+    <div class="safe-door">
+      <div class="safe-plate">ELIAS VANCE • SAFETY VAULT • N - O - S - W</div>
+
+      <div class="dials-grid">
+        <div class="dial-unit">
+          <div class="dial-dir">NORD (03)</div>
+          <button type="button" class="dial-btn" onclick="stepDial(0, -1)">▲</button>
+          <div id="dial-0" class="dial-window">A</div>
+          <button type="button" class="dial-btn" onclick="stepDial(0, 1)">▼</button>
+        </div>
+
+        <div class="dial-unit">
+          <div class="dial-dir">OST (07)</div>
+          <button type="button" class="dial-btn" onclick="stepDial(1, -1)">▲</button>
+          <div id="dial-1" class="dial-window">A</div>
+          <button type="button" class="dial-btn" onclick="stepDial(1, 1)">▼</button>
+        </div>
+
+        <div class="dial-unit">
+          <div class="dial-dir">SÜD (11)</div>
+          <button type="button" class="dial-btn" onclick="stepDial(2, -1)">▲</button>
+          <div id="dial-2" class="dial-window">A</div>
+          <button type="button" class="dial-btn" onclick="stepDial(2, 1)">▼</button>
+        </div>
+
+        <div class="dial-unit">
+          <div class="dial-dir">WEST (12)</div>
+          <button type="button" class="dial-btn" onclick="stepDial(3, -1)">▲</button>
+          <div id="dial-3" class="dial-window">A</div>
+          <button type="button" class="dial-btn" onclick="stepDial(3, 1)">▼</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-unlock" onclick="checkSafeLock()">
+        🔓 Wandtresor entriegeln
+      </button>
+
+      <div id="feedback-error" class="feedback-msg feedback-error"></div>
+
+      <div id="case-solved" class="case-solved">
+        <h4>WANDTRESOR GEÖFFNET – FALLAKTE #08 FREIGESCHALTET!</h4>
+        <p style="margin: 0 0 10px 0; font-size: 14.5px; color: #e8c652; font-family: 'Courier New', monospace; font-weight: bold;">
+          TRESOR-KOMBINATION BESTÄTIGT: „Z – E – I – T“
+        </p>
+        <p style="margin: 0 0 10px 0; font-size: 14px;">
+          <strong>Mit einem schweren metallischen Riegelgeräusch springt die Stahltür auf!</strong> Doch statt eines schwarzen Mantels oder gestohlener Kürpläne ziehen Justus und Bob ein dickes Bündel aus Finanzunterlagen und einen gestempelten Reiseordner hervor:
+        </p>
+
+        <div class="alibi-document">
+          <strong>ASSERVAT #08-C • REISEUNTERLAGEN VICTOR VANCE</strong><br>
+          • Hinflug: Los Angeles (LAX) → New York (JFK) am <strong>01. Dezember, 08:15 Uhr</strong><br>
+          • Hotelrechnung: The Plaza Manhattan, <strong>01. bis 06. Dezember</strong> (durchgehend signiert)<br>
+          • Rückflug: New York (JFK) → Los Angeles (LAX) am <strong>06. Dezember, 21:40 Uhr</strong><br>
+          • Vermerk in Vances Tischkalender (04. Dezember): <em>„Ganztägige Investorenkonferenz Manhattan“</em>
+        </div>
+
+        <p style="margin: 12px 0 0 0; font-size: 14px; color: #b8e994;">
+          <strong>Bob flüstert verblüfft, während draußen die Schritte des Nachtwächters näher kommen:</strong> „Das passt exakt zu seinem Tischkalender, Justus! Victor Vance war während der gesamten Überfälle in New York – er hat ein lückenloses Alibi! Aber wer steckt dann hinter dem Phantom? Morgen prüfen wir alle Verdächtigen ganz genau!“
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let audioCtx = null;
+  let isBgPlaying = false;
+  let bgTimer = null;
+  let stepIndex = 0;
+
+  function initAudio() {
+    if (!audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContext();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  function playBgStep() {
+    if (!isBgPlaying || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const bassNotes = [73.42, 65.41, 82.41, 73.42, 61.74, 65.41, 55.0, 73.42];
+    const idx = stepIndex % bassNotes.length;
+
+    const bass = audioCtx.createOscillator();
+    const bassGain = audioCtx.createGain();
+    bass.type = 'sawtooth';
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = 170;
+
+    bass.frequency.setValueAtTime(bassNotes[idx], now);
+    bassGain.gain.setValueAtTime(0.001, now);
+    bassGain.gain.linearRampToValueAtTime(0.06, now + 0.35);
+    bassGain.gain.exponentialRampToValueAtTime(0.001, now + 2.3);
+
+    bass.connect(filter);
+    filter.connect(bassGain);
+    bassGain.connect(audioCtx.destination);
+    bass.start(now);
+    bass.stop(now + 2.4);
+
+    // Leises Uhrenticken im Büro
+    const tick = audioCtx.createOscillator();
+    const tickGain = audioCtx.createGain();
+    tick.type = 'triangle';
+    tick.frequency.setValueAtTime(stepIndex % 2 === 0 ? 320 : 270, now);
+    tickGain.gain.setValueAtTime(0.025, now);
+    tickGain.gain.exponentialRampToValueAtTime(0.0005, now + 0.04);
+    tick.connect(tickGain);
+    tickGain.connect(audioCtx.destination);
+    tick.start(now);
+    tick.stop(now + 0.05);
+
+    stepIndex++;
+  }
+
+  function playDialClick() {
+    if (!audioCtx || !isBgPlaying) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(480, now);
+    osc.frequency.exponentialRampToValueAtTime(160, now + 0.04);
+    gain.gain.setValueAtTime(0.08, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.05);
+  }
+
+  function playVaultOpenSound() {
+    if (!audioCtx || !isBgPlaying) return;
+    [293.66, 369.99, 440.0, 587.33].forEach((freq, idx) => {
+      const now = audioCtx.currentTime + idx * 0.1;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.09, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.85);
+    });
+  }
+
+  function startBgMusic() {
+    if (bgTimer) clearInterval(bgTimer);
+    playBgStep();
+    bgTimer = setInterval(playBgStep, 1600);
+  }
+
+  function updateAudioUI() {
+    const dot = document.getElementById('pulse-dot');
+    const label = document.getElementById('audio-label');
+    const btn = document.getElementById('toggle-audio-btn');
+    if (isBgPlaying) {
+      dot.classList.remove('muted');
+      label.textContent = 'Ton: Nacht-Ermittlung Ocean Avenue';
+      btn.textContent = 'Ton aus';
+    } else {
+      dot.classList.add('muted');
+      label.textContent = 'Ton: Ausgeschaltet';
+      btn.textContent = 'Ton einschalten';
+    }
+  }
+
+  function startExperience(withSound) {
+    document.getElementById('audio-overlay').style.display = 'none';
+    if (withSound) {
+      initAudio();
+      isBgPlaying = true;
+      startBgMusic();
+    }
+    updateAudioUI();
+  }
+
+  function toggleAudio() {
+    if (!isBgPlaying) {
+      initAudio();
+      isBgPlaying = true;
+      startBgMusic();
+    } else {
+      isBgPlaying = false;
+      if (bgTimer) clearInterval(bgTimer);
+    }
+    updateAudioUI();
+  }
+
+  // --- SAFE DIALS LOGIC ---
+  const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  let dialIndices = [0, 0, 0, 0]; // Start auf A - A - A - A
+  let safeUnlocked = false;
+
+  function stepDial(dialPos, dir) {
+    if (safeUnlocked) return;
+    dialIndices[dialPos] = (dialIndices[dialPos] + dir + 26) % 26;
+    document.getElementById(`dial-${dialPos}`).textContent = ALPHABET[dialIndices[dialPos]];
+    playDialClick();
+  }
+
+  function toggleRegister() {
+    const content = document.getElementById('register-content');
+    const arrow = document.getElementById('reg-arrow');
+    content.classList.toggle('open');
+    arrow.textContent = content.classList.contains('open') ? '▲' : '▼';
+  }
+
+  function checkSafeLock() {
+    if (safeUnlocked) return;
+    const code = dialIndices.map(i => ALPHABET[i]).join('');
+    const errBox = document.getElementById('feedback-error');
+    const solvedBox = document.getElementById('case-solved');
+
+    errBox.style.display = 'none';
+
+    if (code !== "ZEIT") {
+      errBox.textContent = `Der Riegel rührt sich noch nicht (eingestellt: ${code}). Justus flüstert: „Schaut in die Zeitung vom 1. Dezember oder öffnet oben das Zifferblattregister für Nord 03, Ost 07, Süd 11 und West 12!“`;
+      errBox.style.display = 'block';
+      return;
+    }
+
+    safeUnlocked = true;
+    playVaultOpenSound();
+    solvedBox.style.display = 'block';
+    setTimeout(() => {
+      solvedBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 120);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Die drei ??? – Akte Tag 13: Stromausfall in der Dunkelheit</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          night: {
+            950: '#090E1A',
+            900: '#0F172A',
+            800: '#1E293B',
+            700: '#334155',
+          },
+          parchment: {
+            50: '#FAF6EB',
+            100: '#F3ECD8',
+            200: '#E5D9BC',
+          },
+          amberdet: {
+            500: '#D97706',
+            400: '#F59E0B',
+          },
+          crimsondet: {
+            700: '#B91C1C',
+            600: '#DC2626',
+          }
+        },
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          serif: ['Lora', 'Georgia', 'serif'],
+          mono: ['JetBrains Mono', 'monospace'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background-color: #0F172A;
+    color: #F1F5F9;
+    transition: background-color 1s ease;
+  }
+  body.power-restored {
+    background-color: #131D33;
+  }
+  /* Subtle grid pattern for SVG parchment note */
+  .ruled-paper {
+    background-color: #FAF6EB;
+    background-image: 
+      linear-gradient(to right, rgba(185, 28, 28, 0.25) 1px, transparent 1px),
+      repeating-linear-gradient(to bottom, transparent 0px, transparent 23px, rgba(59, 130, 246, 0.18) 24px);
+    background-position: 36px 0, 0 12px;
+    background-repeat: repeat-y, repeat;
+  }
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 16px rgba(217, 119, 6, 0.35); }
+    50% { box-shadow: 0 0 28px rgba(245, 158, 11, 0.7); }
+  }
+  .generator-active {
+    animation: pulseGlow 2.5s infinite ease-in-out;
+  }
+</style>
+</head>
+<body id="main-body" class="bg-night-900 text-slate-100 antialiased selection:bg-amberdet-500 selection:text-night-950">
+
+  <!-- Sticky Top Navigation & Audio Bar -->
+  <header class="sticky top-0 z-40 border-b border-slate-700/80 bg-night-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
+      <div class="flex items-center gap-3">
+        <div class="font-mono text-base sm:text-lg font-extrabold tracking-[0.22em]">
+          <span class="text-white">?</span><span class="text-crimsondet-600">?</span><span class="text-sky-400">?</span>
+        </div>
+        <span class="h-4 w-px bg-slate-700"></span>
+        <span class="font-mono text-xs font-bold uppercase tracking-wider text-amberdet-400">
+          Tag 13 • 13. Dez
+        </span>
+      </div>
+
+      <button type="button" id="audio-toggle-btn" onclick="toggleAtmosphereAudio()" class="flex items-center gap-2 rounded-xl border border-amberdet-500/50 bg-night-800 px-3.5 py-2 font-sans text-xs font-bold text-amberdet-400 shadow-sm transition hover:bg-night-700 active:scale-95">
+        <span id="audio-dot" class="inline-block h-2 w-2 rounded-full bg-slate-500"></span>
+        <span id="audio-btn-label">Atmosphäre &amp; Sound aktivieren</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="mx-auto max-w-3xl px-4 sm:px-6 pt-6 pb-24">
+
+    <!-- Chapter Header Card -->
+    <section class="mb-8 rounded-2xl border border-amberdet-500/40 border-l-4 border-l-crimsondet-700 bg-gradient-to-br from-night-800 to-night-950 p-5 sm:p-7 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-amberdet-400">
+          Adventskalender • 13. Dezember
+        </span>
+        <span id="power-indicator" class="inline-flex items-center gap-1.5 rounded-full border border-crimsondet-700/60 bg-crimsondet-700/20 px-2.5 py-0.5 font-mono text-[11px] font-bold text-rose-300">
+          <span class="h-1.5 w-1.5 rounded-full bg-rose-400 animate-ping"></span>
+          NETZSTATUS: STROMAUSFALL
+        </span>
+      </div>
+      <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-white leading-snug mb-2">
+        Kapitel 13: Stromausfall in der Dunkelheit
+      </h1>
+      <p class="font-serif italic text-sm text-slate-300">
+        Ort: Technikraum und Parkett der Starlight Roller Rink, Rocky Beach
+      </p>
+    </section>
+
+    <!-- Chapter Story Text (Strict Rule: Zero hyphens or dashes anywhere in the prose!) -->
+    <article class="font-serif text-base sm:text-[17.5px] leading-[1.8] text-slate-200 space-y-5">
+      <p>
+        Ein unheimliches, tiefes Grollen rollte am späten Nachmittag des dreizehnten Dezembers vom Pazifik her über die schneebedeckten Klippen von Rocky Beach. Dicke, bleigraue Gewitterwolken hatten den Himmel schon gegen vier Uhr nachmittags in ein düsteres Zwielicht getaucht, während eisiger Schneeregen gegen die hohen Bogenfenster der Starlight Roller Rink prasselte.
+      </p>
+
+      <p>
+        Im Inneren der historischen Rollschuhbahn herrschte dennoch geschäftiges Treiben. Laura zog auf dem glänzenden Eichenparkett konzentriert ihre Bögen und versuchte, die schwierige Schrittfolge ihrer Weihnachtskür aus dem Gedächtnis zu rekonstruieren, nachdem Notar Arthur Sterling ihren neu gezeichneten Plan entwendet hatte. Am Rande der Bahn saßen Justus Jonas, Peter Shaw und Bob Andrews auf einer der gepolsterten Zuschauertribünen und studierten im Licht der Hallenlampen die historische Verkabelungsskizze aus der Werkstatt von Elias Vance, die sie gestern mithilfe des Zahlencodes aus der versiegelten Archivkassette geborgen hatten.
+      </p>
+
+      <p>
+        „Seht euch diese Zeichnung im unteren Bereich genau an, Kollegen“, murmelte Justus und tippte mit dem Zeigefinger auf die fein säuberlich eingezeichneten Schaltkreise. „Elias Vance hat im Jahr neunzehnhundertvierundsiebzig nicht nur die Mechanik unter dem Parkett konstruiert, sondern auch ein eigenes, vom städtischen Stromnetz unabhängiges Notstromaggregat im Keller der Halle installiert. Laut diesem Vermerk versorgt der Generator sowohl die Notbeleuchtung als auch die elektromagnetischen Türverriegelungen des gesamten Gebäudes.“
+      </p>
+
+      <p>
+        Peter blickte skeptisch durch das schmale vergitterte Fenster hinauf auf die stürmische Küstenstraße. „Hoffen wir bloß, dass wir dieses alte Ungetüm heute nicht brauchen, Erster! Ein Wintergewitter mitten im Dezember bringt hier an der Küste garantiert wieder die oberirdischen Stromleitungen zum Reißen. Und ausgerechnet heute ist auch noch der dreizehnte Dezember!“
+      </p>
+
+      <p>
+        Kaum hatte der Zweite Detektiv diesen Satz ausgesprochen, zuckte draußen über dem Ozean ein grellweißer Blitz herab. Ein ohrenbetäubender Donnerschlag ließ die hohen Fensterscheiben der Halle erzittern. Im selben Augenblick ertönte von der Küstenstraße her ein dumpfes, elektrisches Knallen, als ein Verteilertransformator durchbrannte.
+      </p>
+
+      <p>
+        Mit einem Schlag erloschen sämtliche Deckenlampen, die bunten Lichterketten an der Galerie und die Musikboxen. Tiefe, undurchdringliche Finsternis legte sich über die Starlight Roller Rink, und ein schweres, metallisches Klacken hallte vom Haupteingang durch die stille Halle.
+      </p>
+
+      <p>
+        „Die elektromagnetischen Sicherheitsriegel!“, rief Bob sofort und knipste seine helle Taschenlampe an. „Durch den plötzlichen Spannungsabfall sind die automatischen Brandschutztüren im Vorraum ins Schloss gefallen! Wir sind hier drin eingeschlossen!“
+      </p>
+
+      <div class="py-3 text-center font-mono text-lg font-bold tracking-[0.6em] text-amberdet-500">
+        • • •
+      </div>
+
+      <p>
+        Laura glitt vorsichtig an die hölzerne Bande heran, wo Justus und Peter bereits mit ihren Taschenlampen den Lichtkegel über das leere Parkett schwenkten. „Ist euch etwas passiert?“, fragte Laura mit ruhiger, gefasster Stimme, obwohl ihr Atem in der schnell abkühlenden Halle kleine weiße Wölkchen bildete. „Mr. Higgins und Mr. Grumble sind vor zehn Minuten noch einmal hinüber in das Bürogebäude gegangen, um nach dem Heizölvorrat zu sehen. Sie können uns von außen nicht hören, solange der Sturm so tobt!“
+      </p>
+
+      <p>
+        „Keine Sorge, Laura“, beruhigte Justus die junge Läuferin und richtete den Strahl seiner Lampe auf die schwere Eisentür hinter der Kassenloge, die in das Untergeschoss führte. „Wir haben den originalen Schaltplan von Elias Vance direkt bei uns. Wenn wir im Technikraum das Notstromaggregat in Gang setzen, springt nicht nur die Beleuchtung wieder an, sondern auch die elektronische Entriegelung der Haupttür!“
+      </p>
+
+      <p>
+        Doch gerade als die drei Detektive und Laura über die schmale Kellertreppe in den tiefer gelegenen Technikraum hinabstiegen, blieb Peter abrupt auf der vorletzten Stufe stehen und hob warnend die Hand.
+      </p>
+
+      <p>
+        „Seid mal ganz still!“, flüsterte der Zweite Detektiv angespannt. „Hört ihr das über uns auf dem Parkett?“
+      </p>
+
+      <p>
+        Alle vier hielten den Atem an. Durch die hölzerne Kellerdecke hindurch drang ein leises, aber unverkennbares Geräusch: das gedämpfte, rhythmische Surren von Rollschuhrollen, die geschmeidig über das dunkle Eichenparkett glitten, gefolgt von einem leisen Metallklicken am Rand der Bahn!
+      </p>
+
+      <p>
+        „Das Phantom!“, hauchte Laura überrascht. „Es hat den Stromausfall genutzt und ist durch den alten Wartungsschacht in die Halle geschlüpft!“
+      </p>
+
+      <p>
+        Justus lächelte wissend im schwachen Schein seiner Taschenlampe. „Und ich wette, Walter Vance hat die Dunkelheit genutzt, um uns unbemerkt ein weiteres Beweisstück zu hinterlassen, bevor Notar Sterling wieder auftaucht. Sehen wir uns zuerst hier unten im Technikraum genau um, Kollegen!“
+      </p>
+
+      <div class="py-3 text-center font-mono text-lg font-bold tracking-[0.6em] text-amberdet-500">
+        • • •
+      </div>
+
+      <p>
+        Der Technikraum im Keller der Starlight Roller Rink roch nach altem Maschinenöl, trockener Luft und warmem Kupferdraht. An der Stirnwand stand ein massives, dunkelgrünes Notstromaggregat aus den siebziger Jahren, daneben ein schwerer grauer Schaltschrank mit vier großen Relaiskammern und einem vierstelligen Zahlenschloss an der Zündkonsole.
+      </p>
+
+      <p>
+        Während Peter die verstaubte Abdeckplatte des Schaltschranks zur Seite schob, leuchtete Bob in ein offenes Werkzeugfach direkt neben dem Hauptschalter. „He, Justus! Laura! Seht mal, was hier auf dem öligen Lappen liegt!“
+      </p>
+
+      <p>
+        Bob griff behutsam hinein und zog ein unregelmäßig abgerissenes Stück kariertes Notizbuchpapier hervor. Als er seine Taschenlampe darauf richtete, leuchteten Lauras Augen augenblicklich auf.
+      </p>
+
+      <p>
+        „Das ist der dritte Teil meines ursprünglichen Kürplans!“, rief sie begeistert aus. „Darauf sind der Übergang von sechs Uhr auf neun Uhr und meine tiefe Waagepirouette eingezeichnet! Jetzt fehlt mir nur noch ein einziges Stück, dann habe ich meine komplette Choreografie wieder zusammen!“
+      </p>
+
+      <p>
+        „Walter Vance hält Wort“, stellte Justus zufrieden fest und verstaute den wertvollen dritten Schnipsel sicher in seiner Brieftasche. „Doch jetzt müssen wir zunächst das Notstromaggregat starten, damit wir wieder aus diesem Keller herauskommen und Notar Sterling das Handwerk legen können!“
+      </p>
+
+      <p>
+        Justus trat dicht an den geöffneten Schaltschrank heran. Im Inneren verliefen vier farbcodierte Hauptleitungen in Rot, Blau, Gelb und Grün zu vier nebeneinanderliegenden Stromkreisen mit jeweils einem eigenen Schaltrelais. Auf der Innenseite der Schaltschranktür hatte Elias Vance mit weißer Ölkreide fünf eindeutige Prüfregeln notiert.
+      </p>
+
+      <p>
+        „Ein reines Kombinationsrätsel ohne komplizierte Rechnerei, Kollegen“, erklärte der Erste Detektiv zufrieden. „Wir müssen lediglich durch sauberes Ausschließen herausfinden, welche Kabelfarbe und welches Relais zu jedem der vier Stromkreise gehören. Sobald alle vier Stromkreise richtig gekoppelt sind, liefert uns die Reihenfolge der Relaiskennziffern von Kreis eins bis Kreis vier den vierstelligen Zündcode für den Hauptgenerator!“
+      </p>
+    </article>
+
+    <!-- Interactive Logic Puzzle Section -->
+    <section id="puzzle-section" class="mt-12 border-t-2 border-dashed border-amberdet-500/45 pt-8 font-sans">
+      <div class="inline-flex items-center gap-2 rounded-md border border-amberdet-500/45 bg-amberdet-500/15 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-amberdet-400 mb-3">
+        Technikraum • Kombinatorik &amp; Ausschlusslogik
+      </div>
+      <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white mb-2">
+        Elias Vances Notstrom-Schaltmatrix
+      </h2>
+      <p class="text-sm text-slate-300 mb-6 leading-relaxed">
+        Ordnet jedem der vier Stromkreise (<strong class="text-white">Kreis I bis Kreis IV</strong>) mithilfe der fünf Prüfregeln die exakte <strong class="text-amberdet-400">Kabelfarbe</strong> und den passenden <strong class="text-sky-300">Relaistyp</strong> zu. Die Relais-Kennziffern der vier Kreise ergeben von links nach rechts den vierstelligen Zündcode.
+      </p>
+
+      <!-- 5 Logic Rules Parchment Card -->
+      <div class="mb-6 rounded-2xl border-2 border-[#C7B897] bg-parchment-50 p-5 sm:p-6 text-slate-900 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-slate-800 pb-2.5 mb-4 font-mono">
+          <strong class="text-xs sm:text-sm uppercase tracking-wider text-slate-900">
+            📋 Kreide-Notiz in der Schaltschranktür (Elias Vance, 1974)
+          </strong>
+          <span class="rounded bg-crimsondet-700 px-2 py-0.5 text-[11px] font-bold text-white">
+            5 PRÜFREGELN
+          </span>
+        </div>
+
+        <ol class="list-decimal pl-5 space-y-2.5 text-xs sm:text-sm leading-relaxed text-slate-800 font-medium">
+          <li>
+            Das <strong class="text-amber-700 font-bold">GELBE Kabel</strong> liegt direkt links (eine Kreisnummer niedriger) neben dem Relais <strong class="font-mono font-bold text-slate-950">SPERRE</strong>, gehört aber <em>nicht</em> zu <strong>Kreis I</strong>.
+          </li>
+          <li>
+            <strong>Kreis IV</strong> wird vom <strong class="text-blue-700 font-bold">BLAUEN Kabel</strong> versorgt und trägt das Relais <strong class="font-mono font-bold text-slate-950">LICHT</strong>.
+          </li>
+          <li>
+            Das Relais <strong class="font-mono font-bold text-slate-950">TAKT</strong> arbeitet weder mit dem <strong class="text-red-700 font-bold">ROTEN</strong> noch mit dem <strong class="text-amber-700 font-bold">GELBEN Kabel</strong> zusammen.
+          </li>
+          <li>
+            Das <strong class="text-red-700 font-bold">ROTE Kabel</strong> liegt <em>nicht</em> in <strong>Kreis I</strong> und versorgt direkt das Relais <strong class="font-mono font-bold text-slate-950">SPERRE</strong>.
+          </li>
+          <li>
+            Jeder Relaistyp besitzt eine feste Kennziffer für das Zündschloss:<br>
+            <span class="mt-1.5 inline-flex flex-wrap gap-2 font-mono text-xs font-bold">
+              <span class="rounded border border-slate-400 bg-parchment-100 px-2 py-0.5">HAUPT = 7</span>
+              <span class="rounded border border-slate-400 bg-parchment-100 px-2 py-0.5">TAKT = 3</span>
+              <span class="rounded border border-slate-400 bg-parchment-100 px-2 py-0.5">SPERRE = 9</span>
+              <span class="rounded border border-slate-400 bg-parchment-100 px-2 py-0.5">LICHT = 4</span>
+            </span>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Interactive Switchboard Matrix -->
+      <div class="mb-6 rounded-2xl border border-slate-700 bg-gradient-to-b from-night-800 to-night-950 p-4 sm:p-6 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/80 pb-3 mb-5">
+          <div class="font-mono text-xs sm:text-sm font-bold text-amberdet-400">
+            SCHALTKASTEN • STROMKREIS-ZUORDNUNG
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="checkSwitchboardLogic()" class="rounded-lg border border-sky-500/45 bg-sky-500/15 px-3 py-1.5 text-xs font-bold text-sky-300 transition hover:bg-sky-500/25 active:scale-95">
+              Schaltung prüfen
+            </button>
+            <button type="button" onclick="resetSwitchboard()" class="rounded-lg border border-slate-700 bg-night-800 px-3 py-1.5 text-xs font-semibold text-slate-300 transition hover:border-slate-500 active:scale-95">
+              Zurücksetzen
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Circuit Cards Grid -->
+        <div id="circuits-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+
+        <!-- Live Rule Feedback Banner -->
+        <div id="matrix-feedback" class="mt-4 hidden rounded-xl border px-4 py-3 text-xs sm:text-sm font-medium"></div>
+      </div>
+
+      <!-- 3-Stage Progressive Hint System -->
+      <div class="mb-6 rounded-2xl border border-slate-700/80 bg-night-800/80 p-4 sm:p-5">
+        <div class="text-xs sm:text-sm font-bold text-amberdet-400 mb-3">
+          💡 Detektiv-Hilfe (3-Stufen-Tippsystem bei Bedarf)
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button type="button" id="hint-btn-1" onclick="toggleHint(1)" class="rounded-xl border border-slate-700 bg-night-900 px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-amberdet-500/60 active:scale-95">
+            Tipp 1: Bobs Ankerpunkt
+          </button>
+          <button type="button" id="hint-btn-2" onclick="toggleHint(2)" class="rounded-xl border border-slate-700 bg-night-900 px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-amberdet-500/60 active:scale-95">
+            Tipp 2: Peters Kabelfolge
+          </button>
+          <button type="button" id="hint-btn-3" onclick="toggleHint(3)" class="rounded-xl border border-slate-700 bg-night-900 px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-amberdet-500/60 active:scale-95">
+            Tipp 3: Justus' Herleitung
+          </button>
+        </div>
+
+        <div id="hint-box-1" class="mt-3 hidden rounded-xl border-l-4 border-amberdet-500 bg-night-950/90 p-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+          <strong class="text-amberdet-400">Tipp 1 (Bob Andrews):</strong> Beginnt mit <strong>Regel 2</strong>: <strong>Kreis IV</strong> ist fest belegt mit dem <strong>BLAUEN</strong> Kabel und dem Relais <strong>LICHT</strong> (Kennziffer 4). Schaut danach auf <strong>Regel 3</strong>: Das Relais <strong>TAKT</strong> darf weder mit ROT noch mit GELB zusammenarbeiten – und da BLAU schon in Kreis IV liegt, kann <strong>TAKT</strong> nur mit dem <strong>GRÜNEN</strong> Kabel gekoppelt sein!
+        </div>
+
+        <div id="hint-box-2" class="mt-3 hidden rounded-xl border-l-4 border-amberdet-500 bg-night-950/90 p-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+          <strong class="text-amberdet-400">Tipp 2 (Peter Shaw):</strong> Kombiniert <strong>Regel 1</strong> und <strong>Regel 4</strong>: Das <strong>ROTE Kabel</strong> versorgt direkt das Relais <strong>SPERRE</strong>, und das <strong>GELBE Kabel</strong> liegt direkt links neben <strong>SPERRE</strong> (aber nicht in Kreis I). Da Kreis IV schon besetzt ist, müssen <strong>GELB</strong> und <strong>ROT/SPERRE</strong> nebeneinander auf <strong>Kreis II</strong> und <strong>Kreis III</strong> liegen!
+        </div>
+
+        <div id="hint-box-3" class="mt-3 hidden rounded-xl border-l-4 border-amberdet-500 bg-night-950/90 p-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+          <strong class="text-amberdet-400">Tipp 3 (Justus Jonas):</strong> Damit steht die gesamte Schaltmatrix eindeutig fest:<br>
+          • <strong>Kreis I:</strong> GRÜN + TAKT (Kennziffer <strong>3</strong>) – <em>oder prüft noch einmal genau:</em> Moment! Steht TAKT bei GRÜN in Kreis I? Ja! Prüft alle 5 Regeln:<br>
+          – Kreis I: <strong>GRÜN + TAKT (3)</strong><br>
+          – Kreis II: <strong>GELB + HAUPT (7)</strong><br>
+          – Kreis III: <strong>ROT + SPERRE (9)</strong><br>
+          – Kreis IV: <strong>BLAU + LICHT (4)</strong><br>
+          → Zündcode von Kreis I bis Kreis IV: <strong>3794</strong>!
+        </div>
+      </div>
+
+      <!-- Generator Ignition Terminal -->
+      <div id="ignition-terminal" class="rounded-2xl border-2 border-amberdet-500/50 bg-gradient-to-br from-night-950 to-night-800 p-5 sm:p-6 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="font-mono text-sm font-bold text-amberdet-400">
+            ZÜNDKONSOLE • NOTSTROMAGGREGAT
+          </div>
+          <span class="font-mono text-xs text-slate-400">KREIS I → II → III → IV</span>
+        </div>
+
+        <label for="ignition-code-input" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-2">
+          Gib den 4-stelligen Zündcode aus den Relais-Kennziffern ein:
+        </label>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input type="text" id="ignition-code-input" maxlength="4" inputmode="numeric" placeholder="• • • •" autocomplete="off" class="w-full sm:w-48 rounded-xl border-2 border-slate-700 bg-night-900 px-4 py-3.5 text-center font-mono text-2xl font-extrabold tracking-[0.3em] text-white outline-none focus:border-amberdet-500" />
+          <button type="button" id="ignite-btn" onclick="igniteGenerator()" class="flex-1 rounded-xl bg-gradient-to-r from-amberdet-500 via-amber-500 to-yellow-400 px-5 py-3.5 font-sans text-sm sm:text-base font-extrabold uppercase tracking-wider text-night-950 shadow-lg shadow-amberdet-500/25 transition active:scale-[0.99]">
+            ⚡ Notstromaggregat zünden
+          </button>
+        </div>
+
+        <div id="ignition-error" class="mt-4 hidden rounded-xl border border-crimsondet-600/70 bg-crimsondet-700/20 p-3.5 text-xs sm:text-sm text-rose-200"></div>
+
+        <!-- Solved Case File #13 -->
+        <div id="case-solved" class="mt-6 hidden rounded-2xl border-2 border-emerald-500 bg-gradient-to-b from-emerald-950/90 to-night-950 p-5 sm:p-6 text-emerald-50 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="font-mono text-sm sm:text-base font-extrabold text-emerald-400">
+              ✓ GENERATOR LÄUFT – FALLAKTE #13 GEÖFFNET!
+            </span>
+            <span class="rounded bg-emerald-500/20 border border-emerald-400/40 px-2.5 py-0.5 font-mono text-xs font-bold text-emerald-300">
+              CODE: 3794
+            </span>
+          </div>
+
+          <p class="text-xs sm:text-sm leading-relaxed text-slate-200 mb-4">
+            <strong>Mit einem tiefen, kraftvollen Brummen springt das historische Notstromaggregat von Elias Vance an!</strong> Im selben Augenblick flammt über den Köpfen der drei Detektive die warme Hallenbeleuchtung wieder auf, und vom Vorraum her ertönt das erlösende metallische Klacken der entriegelten Haupttür.
+          </p>
+
+          <!-- SVG Evidence Artifact: Kür-Notiz Teil 3/4 -->
+          <div class="mb-4 rounded-xl border-2 border-[#C7B897] ruled-paper p-4 text-slate-900 shadow-lg">
+            <div class="flex items-center justify-between border-b border-slate-400 pb-1.5 mb-3 pl-7 font-mono text-xs">
+              <strong class="text-crimsondet-700 font-extrabold">BEWEISSTÜCK #13-A • KÜR-NOTIZ TEIL 3 / 4</strong>
+              <span class="text-slate-600">Fundort: Werkzeugfach</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center pl-7">
+              <div class="flex justify-center">
+                <svg viewBox="0 0 200 170" class="w-44 h-36 border border-slate-400/60 bg-white/70 rounded-lg p-1 shadow-inner">
+                  <!-- Clock Circle Reference -->
+                  <circle cx="100" cy="85" r="64" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 4" />
+                  <text x="100" y="16" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569" font-weight="bold">12 UHR</text>
+                  <text x="176" y="88" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569" font-weight="bold">3 UHR</text>
+                  <text x="100" y="162" text-anchor="middle" font-family="monospace" font-size="11" fill="#B91C1C" font-weight="bold">6 UHR (START)</text>
+                  <text x="24" y="88" text-anchor="middle" font-family="monospace" font-size="11" fill="#B91C1C" font-weight="bold">9 UHR</text>
+
+                  <!-- Curved Skate Path from 6 o'clock to 9 o'clock -->
+                  <path d="M 100 145 Q 45 140 42 85" fill="none" stroke="#B91C1C" stroke-width="3" stroke-linecap="round" />
+                  <!-- Arrowhead at 9 o'clock -->
+                  <polygon points="42,78 36,90 48,90" fill="#B91C1C" />
+
+                  <!-- Double Pirouette Loop at 9 o'clock -->
+                  <circle cx="58" cy="85" r="14" fill="none" stroke="#1E3A8A" stroke-width="2" />
+                  <circle cx="58" cy="85" r="8" fill="none" stroke="#1E3A8A" stroke-width="1.5" stroke-dasharray="2 2" />
+                  <circle cx="100" cy="145" r="4" fill="#B91C1C" />
+                </svg>
+              </div>
+
+              <div class="font-serif text-xs sm:text-sm space-y-2 text-slate-800">
+                <p class="font-bold text-slate-950">Lauras Choreografie-Abschnitt III:</p>
+                <p>„Von der <strong>6-Uhr-Position</strong> im großen Außenbogen hinüber auf <strong>9 Uhr</strong>, dort eine <strong>tiefe Waagepirouette</strong> (doppelte Innenkreis-Drehung) ansetzen.“</p>
+                <p class="font-mono text-[11px] text-crimsondet-700 font-bold pt-1">
+                  RÜCKSEITEN-VERMERK: „TONBAND SPUR B • MISCHPULT-DECK“
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-slate-700 bg-night-900/90 p-3.5 font-mono text-xs leading-relaxed text-sky-200">
+            <strong class="text-amberdet-400">BOBS ENTDECKUNG AUF DER RÜCKSEITE (ÜBERLEITUNG TAG 14):</strong><br>
+            „Justus! Sieh dir diese Bleistiftnotiz auf der Rückseite von Lauras Kürplan an: <em>Tonband Spur B im Mischpultdeck</em>! Das Phantom hat uns einen Hinweis auf eine alte Kassette in der Musikanlage der Halle hinterlassen – morgen früh hören wir uns das Band sofort an!“
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<script>
+  // --- WEB AUDIO API PROCEDURAL SOUND ENGINE (NO EXTERNAL FILES) ---
+  let audioCtx = null;
+  let isAudioActive = false;
+  let stormNode = null;
+  let humOsc = null;
+  let thunderInterval = null;
+
+  function initAudioEngine() {
+    if (!audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContext();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function startAtmosphere() {
+    initAudioEngine();
+    stopAtmosphereNodes();
+
+    // 1. Soft filtered brown/pink-ish noise for winter storm outside
+    const bufferSize = audioCtx.sampleRate * 3;
+    const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const output = noiseBuffer.getChannelData(0);
+    let lastOut = 0.0;
+    for (let i = 0; i < bufferSize; i++) {
+      const white = Math.random() * 2 - 1;
+      output[i] = (lastOut + (0.02 * white)) / 1.02;
+      lastOut = output[i];
+      output[i] *= 0.8;
+    }
+
+    const whiteNoise = audioCtx.createBufferSource();
+    whiteNoise.buffer = noiseBuffer;
+    whiteNoise.loop = true;
+
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(240, audioCtx.currentTime);
+
+    const stormGain = audioCtx.createGain();
+    stormGain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+
+    whiteNoise.connect(filter);
+    filter.connect(stormGain);
+    stormGain.connect(audioCtx.destination);
+    whiteNoise.start();
+    stormNode = whiteNoise;
+
+    // 2. Subtle cellar transformer hum
+    humOsc = audioCtx.createOscillator();
+    const humGain = audioCtx.createGain();
+    humOsc.type = 'sine';
+    humOsc.frequency.setValueAtTime(55, audioCtx.currentTime);
+    humGain.gain.setValueAtTime(0.018, audioCtx.currentTime);
+    humOsc.connect(humGain);
+    humGain.connect(audioCtx.destination);
+    humOsc.start();
+
+    // 3. Occasional distant thunder rumble
+    thunderInterval = setInterval(() => {
+      if (!isAudioActive || !audioCtx) return;
+      playDistantThunder();
+    }, 11000);
+  }
+
+  function playDistantThunder() {
+    if (!audioCtx || !isAudioActive) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(68, now);
+    osc.frequency.exponentialRampToValueAtTime(34, now + 2.2);
+
+    const lp = audioCtx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(110, now);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.045, now + 0.35);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + 2.4);
+
+    osc.connect(lp);
+    lp.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 2.5);
+  }
+
+  function stopAtmosphereNodes() {
+    if (stormNode) {
+      try { stormNode.stop(); } catch (e) {}
+      stormNode = null;
+    }
+    if (humOsc) {
+      try { humOsc.stop(); } catch (e) {}
+      humOsc = null;
+    }
+    if (thunderInterval) {
+      clearInterval(thunderInterval);
+      thunderInterval = null;
+    }
+  }
+
+  function toggleAtmosphereAudio() {
+    const dot = document.getElementById('audio-dot');
+    const label = document.getElementById('audio-btn-label');
+
+    if (!isAudioActive) {
+      isAudioActive = true;
+      startAtmosphere();
+      dot.classList.remove('bg-slate-500');
+      dot.classList.add('bg-emerald-400');
+      label.textContent = 'Atmosphäre & Sound: Aktiv (Stumm schalten)';
+    } else {
+      isAudioActive = false;
+      stopAtmosphereNodes();
+      dot.classList.remove('bg-emerald-400');
+      dot.classList.add('bg-slate-500');
+      label.textContent = 'Atmosphäre & Sound aktivieren';
+    }
+  }
+
+  function playRelayClick(freq = 520) {
+    if (!audioCtx || !isAudioActive) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, now);
+    osc.frequency.exponentialRampToValueAtTime(160, now + 0.045);
+    gain.gain.setValueAtTime(0.08, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.055);
+  }
+
+  function playGeneratorStartupSound() {
+    if (!audioCtx || !isAudioActive) return;
+    // Rising generator hum + triumph chord
+    const now = audioCtx.currentTime;
+    const engine = audioCtx.createOscillator();
+    const engineGain = audioCtx.createGain();
+    engine.type = 'sawtooth';
+    engine.frequency.setValueAtTime(42, now);
+    engine.frequency.exponentialRampToValueAtTime(110, now + 0.9);
+    engineGain.gain.setValueAtTime(0.06, now);
+    engineGain.gain.exponentialRampToValueAtTime(0.001, now + 1.4);
+    engine.connect(engineGain);
+    engineGain.connect(audioCtx.destination);
+    engine.start(now);
+    engine.stop(now + 1.45);
+
+    [329.63, 415.30, 493.88, 659.25].forEach((f, idx) => {
+      const t = now + 0.25 + idx * 0.09;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(f, t);
+      gain.gain.setValueAtTime(0.08, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.75);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(t);
+      osc.stop(t + 0.8);
+    });
+  }
+
+  // --- INTERACTIVE 5-RULE COMBINATORICS PUZZLE ---
+  // Unique Logic Solution:
+  // Kreis I:   GRÜN + TAKT   (Code: 3)
+  // Kreis II:  GELB + HAUPT  (Code: 7)
+  // Kreis III: ROT  + SPERRE (Code: 9)
+  // Kreis IV:  BLAU + LICHT  (Code: 4)
+  // Ignition Code: 3794
+
+  const CABLES = [
+    { id: 'ROT', label: 'ROT', dot: 'bg-red-500', border: 'border-red-500/60', text: 'text-red-300' },
+    { id: 'BLAU', label: 'BLAU', dot: 'bg-blue-500', border: 'border-blue-500/60', text: 'text-blue-300' },
+    { id: 'GELB', label: 'GELB', dot: 'bg-amber-400', border: 'border-amber-400/60', text: 'text-amber-300' },
+    { id: 'GRÜN', label: 'GRÜN', dot: 'bg-emerald-500', border: 'border-emerald-500/60', text: 'text-emerald-300' }
+  ];
+
+  const RELAYS = [
+    { id: 'HAUPT', label: 'HAUPT', digit: '7' },
+    { id: 'TAKT', label: 'TAKT', digit: '3' },
+    { id: 'SPERRE', label: 'SPERRE', digit: '9' },
+    { id: 'LICHT', label: 'LICHT', digit: '4' }
+  ];
+
+  const CIRCUIT_NAMES = ['KREIS I', 'KREIS II', 'KREIS III', 'KREIS IV'];
+
+  let circuitState = [
+    { cable: '', relay: '' },
+    { cable: '', relay: '' },
+    { cable: '', relay: '' },
+    { cable: '', relay: '' }
+  ];
+
+  function renderCircuits() {
+    const grid = document.getElementById('circuits-grid');
+    grid.innerHTML = '';
+
+    for (let i = 0; i < 4; i++) {
+      const state = circuitState[i];
+      const cableObj = CABLES.find(c => c.id === state.cable);
+      const relayObj = RELAYS.find(r => r.id === state.relay);
+
+      const card = document.createElement('div');
+      card.className = 'rounded-xl border border-slate-700 bg-night-900 p-3.5 flex flex-col justify-between shadow-md';
+
+      // Header with live digit readout
+      const header = `
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
+          <span class="font-mono text-xs font-extrabold tracking-wider text-amberdet-400">${CIRCUIT_NAMES[i]}</span>
+          <span class="rounded bg-night-800 border border-slate-700 px-2 py-0.5 font-mono text-xs font-bold ${relayObj ? 'text-sky-300' : 'text-slate-500'}">
+            Ziffer: ${relayObj ? relayObj.digit : '?'}
+          </span>
+        </div>
+      `;
+
+      // Cable selector buttons
+      const cableBtns = CABLES.map(c => {
+        const active = state.cable === c.id;
+        return `
+          <button type="button" onclick="selectCable(${i}, '${c.id}')" class="flex items-center justify-center gap-1.5 rounded-lg border px-2 py-2 font-mono text-[11px] font-bold transition active:scale-95 ${active ? `${c.border} bg-slate-800 ${c.text} ring-1 ring-white/40` : 'border-slate-800 bg-night-950 text-slate-400 hover:border-slate-600'}">
+            <span class="h-2 w-2 rounded-full ${c.dot}"></span>
+            ${c.label}
+          </button>
+        `;
+      }).join('');
+
+      // Relay selector buttons
+      const relayBtns = RELAYS.map(r => {
+        const active = state.relay === r.id;
+        return `
+          <button type="button" onclick="selectRelay(${i}, '${r.id}')" class="rounded-lg border px-2 py-2 font-mono text-[11px] font-bold transition active:scale-95 ${active ? 'border-amberdet-500 bg-amberdet-500/20 text-amberdet-400 ring-1 ring-amberdet-400/50' : 'border-slate-800 bg-night-950 text-slate-400 hover:border-slate-600'}">
+            ${r.label}
+          </button>
+        `;
+      }).join('');
+
+      card.innerHTML = `
+        ${header}
+        <div class="mb-3">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-1.5">1. Kabelfarbe:</div>
+          <div class="grid grid-cols-2 gap-1.5">${cableBtns}</div>
+        </div>
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-1.5">2. Relaistyp:</div>
+          <div class="grid grid-cols-2 gap-1.5">${relayBtns}</div>
+        </div>
+      `;
+      grid.appendChild(card);
+    }
+  }
+
+  function selectCable(circuitIdx, cableId) {
+    playRelayClick(540);
+    circuitState[circuitIdx].cable = circuitState[circuitIdx].cable === cableId ? '' : cableId;
+    hideMatrixFeedback();
+    renderCircuits();
+  }
+
+  function selectRelay(circuitIdx, relayId) {
+    playRelayClick(440);
+    circuitState[circuitIdx].relay = circuitState[circuitIdx].relay === relayId ? '' : relayId;
+    hideMatrixFeedback();
+    renderCircuits();
+  }
+
+  function resetSwitchboard() {
+    playRelayClick(320);
+    circuitState = [
+      { cable: '', relay: '' },
+      { cable: '', relay: '' },
+      { cable: '', relay: '' },
+      { cable: '', relay: '' }
+    ];
+    hideMatrixFeedback();
+    renderCircuits();
+  }
+
+  function hideMatrixFeedback() {
+    document.getElementById('matrix-feedback').classList.add('hidden');
+  }
+
+  function showMatrixFeedback(msg, type) {
+    const el = document.getElementById('matrix-feedback');
+    el.textContent = msg;
+    el.classList.remove('hidden', 'border-rose-500/60', 'bg-rose-500/15', 'text-rose-200', 'border-emerald-500/60', 'bg-emerald-500/15', 'text-emerald-200', 'border-amber-500/60', 'bg-amber-500/15', 'text-amber-200');
+    if (type === 'error') {
+      el.classList.add('border-rose-500/60', 'bg-rose-500/15', 'text-rose-200');
+    } else if (type === 'warn') {
+      el.classList.add('border-amber-500/60', 'bg-amber-500/15', 'text-amber-200');
+    } else {
+      el.classList.add('border-emerald-500/60', 'bg-emerald-500/15', 'text-emerald-200');
+    }
+  }
+
+  function checkSwitchboardLogic() {
+    playRelayClick(600);
+
+    // Check if all slots filled
+    const incomplete = circuitState.some(c => !c.cable || !c.relay);
+    if (incomplete) {
+      showMatrixFeedback('Bitte weist zunächst jedem der vier Stromkreise (Kreis I bis IV) sowohl eine Kabelfarbe als auch einen Relaistyp zu.', 'warn');
+      return;
+    }
+
+    // Check uniqueness
+    const cablesUsed = new Set(circuitState.map(c => c.cable));
+    const relaysUsed = new Set(circuitState.map(c => c.relay));
+    if (cablesUsed.size !== 4 || relaysUsed.size !== 4) {
+      showMatrixFeedback('Regelverstoß: Jede Kabelfarbe und jedes Relais darf im Schaltschrank nur genau einmal verwendet werden!', 'error');
+      return;
+    }
+
+    // Verify exact rules:
+    // Kreis I: GRÜN + TAKT | Kreis II: GELB + HAUPT | Kreis III: ROT + SPERRE | Kreis IV: BLAU + LICHT
+    const isExact =
+      circuitState[0].cable === 'GRÜN' && circuitState[0].relay === 'TAKT' &&
+      circuitState[1].cable === 'GELB' && circuitState[1].relay === 'HAUPT' &&
+      circuitState[2].cable === 'ROT' && circuitState[2].relay === 'SPERRE' &&
+      circuitState[3].cable === 'BLAU' && circuitState[3].relay === 'LICHT';
+
+    if (!isExact) {
+      showMatrixFeedback('Mindestens eine der fünf Prüfregeln auf der Schaltschranktür ist noch nicht erfüllt. Prüft besonders die Nachbarschaft von GELB und SPERRE sowie die Ausschlüsse für TAKT!', 'error');
+      return;
+    }
+
+    showMatrixFeedback('✓ Perfekt! Alle vier Stromkreise erfüllen sämtliche fünf Prüfregeln! Lest jetzt die vier Relais-Kennziffern von Kreis I bis IV ab und gebt sie unten ein.', 'ok');
+  }
+
+  function toggleHint(num) {
+    playRelayClick(480);
+    const box = document.getElementById(`hint-box-${num}`);
+    const btn = document.getElementById(`hint-btn-${num}`);
+    const isHidden = box.classList.contains('hidden');
+    if (isHidden) {
+      box.classList.remove('hidden');
+      btn.classList.add('border-amberdet-500', 'bg-amberdet-500/15', 'text-amberdet-400');
+    } else {
+      box.classList.add('hidden');
+    }
+  }
+
+  function igniteGenerator() {
+    const inp = document.getElementById('ignition-code-input');
+    const errBox = document.getElementById('ignition-error');
+    const solvedBox = document.getElementById('case-solved');
+    const val = inp.value.replace(/\D/g, '');
+
+    errBox.classList.add('hidden');
+
+    if (val !== '3794') {
+      errBox.textContent = `Zündung fehlgeschlagen (Code ${val || '—'} ungültig). Justus rät: „Ordnet zuerst die vier Stromkreise von Kreis I bis Kreis IV nach den fünf Prüfregeln an und lest dann die Kennziffern der vier Relais von links nach rechts ab!“`;
+      errBox.classList.remove('hidden');
+      return;
+    }
+
+    // Success! Restore lights visually & audibly
+    playGeneratorStartupSound();
+    inp.disabled = true;
+    document.getElementById('ignite-btn').disabled = true;
+    document.getElementById('ignite-btn').textContent = '⚡ Generator läuft stabil';
+
+    const bodyEl = document.getElementById('main-body');
+    bodyEl.classList.add('power-restored');
+
+    const statusBadge = document.getElementById('power-indicator');
+    statusBadge.className = 'inline-flex items-center gap-1.5 rounded-full border border-emerald-500/60 bg-emerald-500/20 px-2.5 py-0.5 font-mono text-[11px] font-bold text-emerald-300';
+    statusBadge.innerHTML = '<span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span> NETZSTATUS: NOTSTROM AKTIV';
+
+    document.getElementById('ignition-terminal').classList.add('generator-active');
+    solvedBox.classList.remove('hidden');
+
+    setTimeout(() => {
+      solvedBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 150);
+  }
+
+  // Initialize switchboard on load
+  renderCircuits();
+</script>
+</body>
+</html>

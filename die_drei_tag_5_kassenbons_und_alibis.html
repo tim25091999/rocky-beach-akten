@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Die drei ??? • Tag 5: Kassenbons und Alibis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Grundlegende Farb- und Design-Variablen im klassischen "Die drei ???" Design */
+        :root {
+            --bg-navy: #0F172A;
+            --card-navy: #162033;
+            --paper-warm: #F6F0E4;
+            --paper-shade: #EAE0CC;
+            --ink-dark: #1E1C19;
+            --ddd-white: #FFFFFF;
+            --ddd-red: #E74C3C;
+            --ddd-blue: #3498DB;
+            --gold-accent: #D4AF37;
+            --gold-bright: #E8C652;
+            --crt-green: #2ECC71;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-navy);
+            color: #F1F5F9;
+        }
+
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            background-color: var(--bg-navy);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-ui {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .font-mono-tech {
+            font-family: "Courier New", Courier, monospace;
+        }
+
+        /* Start-Overlay */
+        #start-overlay {
+            background: radial-gradient(circle at center, #18253E 0%, #070B14 100%);
+            transition: opacity 0.55s ease, visibility 0.55s ease;
+        }
+        #start-overlay.hidden-overlay {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Buchseiten-Optik für das lange Kapitel */
+        .book-page {
+            background: linear-gradient(180deg, #F8F3E8 0%, #EFE6D5 100%);
+            color: var(--ink-dark);
+            border: 1px solid #D5C8B0;
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+        }
+
+        .story-prose p {
+            font-size: 1.08rem;
+            line-height: 1.85;
+            margin-bottom: 1.32rem;
+            color: #1F1C18;
+            text-align: left;
+        }
+
+        .story-prose p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Thermopapier-Kassenbon */
+        .receipt-paper {
+            background: radial-gradient(circle at 30% 20%, #FFFDF9 0%, #F7F1E3 68%, #EAE0C9 100%);
+            color: #1A1917;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), inset 0 0 18px rgba(130, 110, 80, 0.15);
+            border-top: 4px dotted #9E937E;
+            border-bottom: 4px dotted #9E937E;
+            transform: rotate(-0.7deg);
+        }
+
+        .clue-marker {
+            background-color: #FEF08A;
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-weight: 800;
+            color: #111827;
+        }
+
+        @keyframes shakeBox {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .shake {
+            animation: shakeBox 0.38s ease-in-out;
+        }
+
+        @keyframes revealDossier {
+            from { opacity: 0; transform: translateY(16px) scale(0.98); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .reveal-dossier {
+            animation: revealDossier 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- 1. SPOILERFREIES START-OVERLAY -->
+    <div id="start-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-5 text-center">
+        <div class="max-w-md w-full bg-[#131C2E]/95 border border-[#D4AF37]/40 rounded-3xl p-7 sm:p-8 shadow-2xl">
+            <div class="flex justify-center gap-4 text-5xl font-black mb-5 font-ui tracking-wider">
+                <span class="text-white drop-shadow">?</span>
+                <span class="text-[#E74C3C] drop-shadow">?</span>
+                <span class="text-[#3498DB] drop-shadow">?</span>
+            </div>
+            <div class="inline-block px-3.5 py-1 rounded-full bg-white/10 text-[#E8C652] text-xs font-ui font-bold tracking-widest uppercase mb-3">
+                DIE DREI ??? • ADVENTSKALENDER • TAG 5 | 5. DEZEMBER
+            </div>
+            <h1 class="font-ui text-xl sm:text-2xl font-extrabold text-white mb-3 leading-snug">
+                Kapitel 5: Kassenbons und Alibis
+            </h1>
+            <p class="font-ui text-sm text-slate-300 mb-7 leading-relaxed">
+                Nach der nächtlichen Begegnung mit dem Phantom werten Justus, Peter und Bob ihre Spuren in der Zentrale und der Starlight Roller Rink aus. Aktiviere die Ermittlungs-Atmosphäre, um die Akte zu öffnen.
+            </p>
+            <button id="btn-start-experience" type="button" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-[#E74C3C] via-[#B83227] to-[#2980B9] text-white font-ui font-extrabold text-sm sm:text-base tracking-wider uppercase shadow-lg shadow-black/60 active:scale-95 transition-transform cursor-pointer">
+                FALLAKTE #05 ÖFFNEN &amp; TON AKTIVIEREN
+            </button>
+            <button id="btn-start-silent" type="button" class="mt-4 text-xs font-ui text-slate-400 underline hover:text-white cursor-pointer">
+                Ohne Hintergrundmusik öffnen
+            </button>
+        </div>
+    </div>
+
+    <!-- 2. SCHWEBENDE AUDIO- UND SZENENLEISTE -->
+    <header class="sticky top-0 z-40 bg-[#0F172A]/95 backdrop-blur-md border-b border-white/10 px-3 py-2.5 shadow-lg">
+        <div class="max-w-2xl mx-auto flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="flex items-center gap-0.5 font-ui font-black text-lg shrink-0 bg-white/5 px-2.5 py-1 rounded-lg border border-white/10">
+                    <span class="text-white">?</span>
+                    <span class="text-[#E74C3C]">?</span>
+                    <span class="text-[#3498DB]">?</span>
+                </div>
+                <div class="min-w-0">
+                    <div class="font-ui text-[10px] uppercase tracking-wider text-slate-400 font-bold">
+                        Tag 5 • 5. Dezember
+                    </div>
+                    <div id="scene-indicator" class="font-ui text-xs sm:text-sm font-bold text-[#E8C652] truncate">
+                        Szene 1: Zentrale &amp; Ermittlung
+                    </div>
+                </div>
+            </div>
+
+            <!-- Audio-Steuerung oben rechts -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="btn-toggle-audio" type="button" class="font-ui text-xs font-bold px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 flex items-center gap-1.5 cursor-pointer" aria-label="Hintergrundmusik ein- oder ausschalten">
+                    <span id="audio-icon">▶</span>
+                    <span id="audio-label">Ton an</span>
+                </button>
+                <label for="volume-slider" class="sr-only">Lautstärke</label>
+                <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.7" class="w-16 sm:w-20 accent-[#3498DB] cursor-pointer" title="Lautstärke">
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. HAUPTBEREICH: KAPITEL 5 & INTERAKTIVES ALIBI-TERMINAL -->
+    <main class="max-w-2xl mx-auto px-4 pt-6 pb-20 space-y-8">
+
+        <!-- KAPITEL-KOPF -->
+        <section class="text-center space-y-2.5 pt-1">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/5 border border-white/10 font-ui text-xs font-bold tracking-widest text-slate-300 uppercase">
+                <span>DIE DREI ???</span>
+                <span class="text-[#D4AF37]">•</span>
+                <span>ADVENTSKALENDER</span>
+                <span class="text-[#D4AF37]">•</span>
+                <span>TAG 5 | 5. DEZEMBER</span>
+            </div>
+            <h1 class="font-ui text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-snug">
+                Kapitel 5: Kassenbons und Alibis
+            </h1>
+            <p class="font-ui text-xs sm:text-sm text-[#3498DB] font-semibold">
+                Ort: Zentrale auf dem Schrottplatz und Starlight Roller Rink, Rocky Beach
+            </p>
+        </section>
+
+        <!-- SZENE 1: DIE ZENTRALE AUF DEM SCHROTTPLATZ -->
+        <article id="story-part-1" class="book-page rounded-3xl p-6 sm:p-9 relative overflow-hidden">
+            <div class="flex items-center justify-between border-b border-[#C9B99F] pb-3 mb-5 font-ui">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-[#9B2C22]">Abschnitt I • Die Zentrale</span>
+                <span class="text-xs font-semibold text-[#685E4F]">Vormittags auf dem Schrottplatz</span>
+            </div>
+
+            <div class="story-prose">
+                <p>Der Morgen des fünften Dezembers begann in Rocky Beach mit einem strahlend blauen Winterhimmel, der den frisch gefallenen Schnee auf den fernen Gipfeln der Santa Monica Mountains in ein gleißendes Weiß tauchte. Unten an der Küste glitzerte der Pazifik in der klaren Morgensonne, während eine frische Brise den letzten Raureif von den Palmenblättern schüttelte. Doch in der geheimen Zentrale der drei Fragezeichen, dem alten Wohnwagen unter dem Schrottberg auf dem Gelände des Gebrauchtwarencenters T. Jonas, herrschte alles andere als feiertägliche Ruhe.</p>
+
+                <p>Justus Jonas saß auf seinem tiefen Drehstuhl hinter dem Schreibtisch, die Fingerspitzen konzentriert aneinandergelegt, während vor ihm das zerknitterte Pergament und die kleine Messingscheibe aus der vergangenen Nacht lagen. An der magnetischen Pinnwand dahinter hatte Bob Andrews bereits sämtliche bisherigen Erkenntnisse des Falles säuberlich mit roten Fäden verbunden: die Sonderausgabe der <em>Rocky Beach Today</em> vom ersten Dezember mit dem versteckten Hinweis auf den Uhrwerker, Hausmeister Grumbles geheimnisvollen Faltbrief, den Auszug aus der historischen Patentakte von Elias Vance und nun die entschlüsselte Botschaft des Phantoms.</p>
+
+                <p>„Das Geheimnis liegt im Herzen der Bahn“, murmelte Peter Shaw, der auf dem alten Sofa saß und sich noch immer leicht das geprellte rechte Knie rieb, das ihm bei seiner unfreiwilligen Rutschpartie auf dem spiegelglatten Eichenparkett eine unsanfte Landung beschert hatte. „Klingt ja höchst poetisch, Justus. Aber bringt uns das bei der Frage weiter, wer unter diesem schwarzen Umhang gesteckt hat?“</p>
+
+                <p>„Mehr als du denkst, Zweiter“, erwiderte Justus ruhig und zog einen gelben Notizblock zu sich heran. „Überlegen wir einmal ganz systematisch, was wir über unseren nächtlichen Besucher wissen. Erstens bewegt sich diese Person auf Rollschuhen mit einer Eleganz und Sicherheit, die man nicht in wenigen Wochen erlernt. Das schränkt den Kreis der Verdächtigen bereits erheblich ein. Zweitens besaß das Phantom einen ungehinderten Zugang zur Halle, ohne dass auch nur eine einzige der Außentüren aufgebrochen worden wäre.“</p>
+
+                <p>Bob blickte von seinem Rechercheordner auf und rückte seine Brille zurecht. „Und drittens wusste der Täter genau, dass es unter dem Parkett zwölf Druckpunkte gibt, die wie das Zifferblatt einer großen Turmuhr angeordnet sind. Als wir ihn beobachtet haben, ist er ja gezielt bestimmte Bahnen und Kurven abgelaufen, während er im Fahren auf einen Zettel geschaut hat.“</p>
+
+                <p>„Ganz genau, Dritter“, bestätigte Justus nickend. „Unser Phantom sucht nach der exakten Reihenfolge und Kantenbelastung der zwölf Druckplatten, um das geheime Fach im Herzen der Bahn zu entriegeln. Und da die große Weihnachtskür bereits in wenigen Wochen stattfindet, steht der Täter unter erheblichem Zeitdruck. Deshalb hat er auch vor drei Tagen Lauras Spind aufgebrochen und den ersten Teil der originalen Choreografie gestohlen.“</p>
+
+                <p>Peter setzte sich ruckartig auf, sodass die alten Sprungfedern des Sofas leise ächzten. „Moment mal! Wenn es jemand sein muss, der perfekt Rollschuh läuft und Zugang zur Halle hat... dann kommen doch eigentlich nur Leute infrage, die regelmäßig in der <em>Starlight Roller Rink</em> trainieren oder dort arbeiten!“</p>
+
+                <p>„Eine absolut schlüssige Folgerung“, lobte Justus. „Deshalb fahren wir jetzt sofort zur Rollschuhbahn, bevor der reguläre Nachmittagsbetrieb beginnt. Bob, du nimmst dir in der Kassenloge die Meldeliste für die Weihnachtskür sowie sämtliche Schlüsselprotokolle und Zahlungsbelege der letzten Tage vor. Peter und ich sehen uns noch einmal gründlich im Bereich der Umkleidekabinen und des Notausgangs um. Vielleicht hat unser Phantom bei seiner überstürzten Flucht noch eine weitere Spur hinterlassen.“</p>
+            </div>
+        </article>
+
+        <!-- SZENE 2: SPURENSICHERUNG IN DER STARLIGHT ROLLER RINK -->
+        <article id="story-part-2" class="book-page rounded-3xl p-6 sm:p-9 relative overflow-hidden">
+            <div class="flex items-center justify-between border-b border-[#C9B99F] pb-3 mb-5 font-ui">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-[#1B5E91]">Abschnitt II • Spurensicherung</span>
+                <span class="text-xs font-semibold text-[#685E4F]">Starlight Roller Rink</span>
+            </div>
+
+            <div class="story-prose">
+                <p>Zwanzig Minuten später hielt Peters roter Sportwagen auf dem frisch geräumten Parkplatz der <em>Starlight Roller Rink</em>. Im Inneren der Halle war die unheimliche, schattenhafte Atmosphäre der Nacht wie weggewischt. Warmes Licht fiel durch die hohen Bogenfenster auf das spiegelnd polierte Eichenholz, und aus den Lautsprechern über der Bahn erklang leise, beschwingte Musik, während eine Handvoll Läufer bereits ihre ersten Aufwärmrunden drehte.</p>
+
+                <p>Am Rand der Bahn entdeckten die drei Detektive sofort Laura, die gerade konzentriert eine elegante Rückwärtsspirale übte, sowie einen hochgewachsenen jungen Mann in einer dunkelblauen Trainingsjacke, der mit mürrischem Gesichtsausdruck an der Bande lehnte und mit einer Stoppuhr hantierte. Neben ihm stand eine junge Frau mit blondem Pferdeschwanz, die ihre Rollschuhe schnürte und Laura mit unverhohlenem Missfallen beobachtete.</p>
+
+                <p>„Das da drüben sind Julian Vance und seine Tanzpartnerin Chloe Baker“, flüsterte Bob seinen Freunden zu, nachdem er einen kurzen Blick auf die ausgehängte Teilnehmerliste am schwarzen Brett geworfen hatte. „Julian ist der Großneffe von Elias Vance, dem Erbauer der Bahn. Laut Meldeliste gelten er und Chloe als die größten Konkurrenten von Laura für den Hauptpreis der Weihnachtskür.“</p>
+
+                <p>Justus nickte bedächtig. „Höchst interessant. Ein direkter Nachfahre von Elias Vance hätte durchaus ein starkes Motiv, nach einem verborgenen Familienerbe unter dem Parkett zu suchen. Aber wir dürfen auch Hausmeister Grumble nicht außer Acht lassen, der sämtliche Generalschlüssel besitzt, und ebenso wenig Notar Sterling, der das Grundstück unbedingt verkaufen möchte.“</p>
+
+                <p>Während Bob sich unauffällig mit dem Klemmbrett in die Nähe der Kassenloge zurückzog, um die Trainingszeiten, Startgebührenbelege und Schlüsselprotokolle der letzten vierundzwanzig Stunden zu prüfen, schlenderten Justus und Peter durch die Schwingtür in den langen Korridor zu den Umkleideräumen und dem Notausgang.</p>
+
+                <p>Hier, hinter der schweren Stahltür zum Seiteneingang, war der Boden noch leicht feucht vom geschmolzenen Schnee der vergangenen Nacht. Peter bückte sich, leuchtete mit seiner kleinen Taschenlampe unter eine der hölzernen Sitzbänke nahe des Ausgangs und stieß plötzlich einen leisen Pfiff aus.</p>
+
+                <p>„He, Justus! Sieh dir das mal an!“, rief Peter und zog mit spitzen Fingern einen leicht zerknitterten, schmalen Papierstreifen aus einer Ritze zwischen der Bank und der Fußleiste hervor. „Das lag genau auf dem Fluchtweg des Phantoms!“</p>
+
+                <p>Justus nahm den Fund entgegen und betrachtete ihn aufmerksam durch seine kleine Lupe. Es war ein Kassenbon aus thermischem Papier, auf dem trotz der Feuchtigkeit noch deutlich eine Uhrzeit, ein Datum vom späten Abend des vierten Dezembers, mehrere eingekaufte Artikel sowie die letzten vier Ziffern einer Bankkarte zu erkennen waren.</p>
+
+                <p>„Ein Kassenbon aus dem Rocky Beach Night Market an der Küstenstraße!“, stellte Justus mit leuchtenden Augen fest. „Ausgestellt gestern Abend um dreiundzwanzig Uhr vierzehn, also genau sechsundvierzig Minuten bevor unser Phantom hier auf der Bahn erschien! Und seht euch an, was darauf steht, Kollegen: Eine kleine Stirnleselampe, schwarzes Isolierband und ein Becher heißer Pfefferminztee.“</p>
+
+                <p>„Na großartig!“, seufzte Peter. „Aber darauf steht doch kein voller Name! Wie sollen wir herausfinden, wem dieser Kassenbon gehört?“</p>
+
+                <p>„Indem wir ihn mit den Aussagen, den Trainingsakten und den Alibis unserer vier Hauptverdächtigen abgleichen, Zweiter!“, entgegnete Justus triumphierend. „Denn Bob hat in der Kassenloge auch die Quittungen für die Startgebühren der Weihnachtskür kopiert. Und jeder, der sich zur Tatzeit angeblich ganz woanders aufgehalten hat, wird sich bei genauer Betrachtung in Widersprüche verstricken. Gehen wir hinüber in den Aufenthaltsraum und prüfen wir jedes einzelne Alibi auf Herz und Nieren!“</p>
+            </div>
+
+            <!-- ERMITTLUNGSAUFTRAG -->
+            <div class="mt-7 bg-[#E7DEC9] border-l-4 border-[#9B2C22] rounded-r-2xl p-5 font-ui">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-[#9B2C22] mb-2">
+                    Euer Auftrag für Tag 5
+                </div>
+                <ol class="list-decimal list-inside space-y-2 text-sm text-[#24201B] leading-relaxed">
+                    <li>Untersucht unten in der <strong>Beweisaufnahme</strong> den Kassenbon aus dem <em>Rocky Beach Night Market</em> genau auf Uhrzeit, Artikel und Kartenendung.</li>
+                    <li>Klappt alle vier <strong>Verdächtigen-Akten</strong> auf, entlarvt den Lügner und gebt dessen Namen sowie die vierstellige Uhrzeit des Kassenbons in das <strong>Detektivterminal</strong> ein!</li>
+                </ol>
+            </div>
+        </article>
+
+        <!-- 4. INTERAKTIVER RÄTSELBEREICH: BEWEISAUFNAHME & ALIBI-CHECK -->
+        <section id="investigation-section" class="bg-[#162033] border-2 border-[#D4AF37]/50 rounded-3xl p-5 sm:p-7 shadow-2xl space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3 font-mono-tech">
+                <div class="flex items-center gap-2">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#3498DB] animate-pulse"></span>
+                    <span class="text-xs sm:text-sm font-bold text-[#E8C652] tracking-wider uppercase">
+                        BEWEISAUFNAHME • ASSERVAT #05
+                    </span>
+                </div>
+                <span class="text-[11px] text-slate-300 bg-black/40 border border-white/15 px-2.5 py-0.5 rounded">
+                    FUNDORT: Umkleide-Korridor
+                </span>
+            </div>
+
+            <div class="font-ui text-sm text-slate-300 leading-relaxed">
+                Vergleicht jedes Detail auf dem sichergestellten Thermopapier-Kassenbon mit den Verhörprotokollen und Bobs Recherchen aus der Kassenloge.
+            </div>
+
+            <!-- THERMOPAPIER-KASSENBON -->
+            <div class="flex justify-center py-2">
+                <div class="receipt-paper w-full max-w-xs p-5 font-mono-tech rounded-sm">
+                    <div class="text-center border-b border-dashed border-stone-500 pb-2.5 mb-2.5">
+                        <div class="font-extrabold text-sm sm:text-base tracking-wider">ROCKY BEACH NIGHT MARKET</div>
+                        <div class="text-[11px] text-stone-600">24h Coastal Highway 101 • Rocky Beach</div>
+                    </div>
+
+                    <div class="text-xs border-b border-dashed border-stone-500 pb-2 mb-2.5 space-y-0.5">
+                        <div>DATUM: <strong>04.12.</strong> &nbsp;|&nbsp; ZEIT: <span class="clue-marker">23:14 UHR</span></div>
+                        <div>BON-NR.: #0412-883 &nbsp;|&nbsp; KASSE: 02</div>
+                    </div>
+
+                    <div class="space-y-1.5 text-xs sm:text-sm">
+                        <div class="flex justify-between">
+                            <span>1x LED-Stirnleselampe</span>
+                            <span>$ 12.90</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>1x Isolierband Schwarz</span>
+                            <span>$ 3.50</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>1x Pfefferminztee ToGo</span>
+                            <span>$ 2.80</span>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-dashed border-stone-500 mt-2.5 pt-2 flex justify-between font-extrabold text-sm">
+                        <span>GESAMT (USD)</span>
+                        <span>$ 19.20</span>
+                    </div>
+
+                    <div class="mt-3 bg-stone-900/10 rounded p-2.5 text-[11.5px] leading-snug">
+                        <div>ZAHLUNG: DEBIT CARD</div>
+                        <div>KARTE: <span class="clue-marker">XXXX-XXXX-XXXX-8472</span></div>
+                        <div>AUTORISIERUNG: GENEHMIGT</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIER AUFKLAPPBARE VERDÄCHTIGEN-AKTEN -->
+            <div class="space-y-3">
+                <div class="font-ui text-xs font-extrabold uppercase tracking-wider text-[#E8C652]">
+                    Verhörprotokolle &amp; Akten-Notizen (Antippen zum Öffnen)
+                </div>
+
+                <!-- Verdächtiger 1: Mr. Grumble -->
+                <div class="bg-[#0F172A]/90 border border-white/15 rounded-2xl overflow-hidden">
+                    <button type="button" data-suspect="s1" class="suspect-toggle w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 hover:bg-white/5 transition-colors cursor-pointer">
+                        <div>
+                            <div class="font-ui font-bold text-sm sm:text-base text-white">1. Mr. Grumble</div>
+                            <div class="font-ui text-xs text-slate-400">Hausmeister der Starlight Roller Rink</div>
+                        </div>
+                        <span class="suspect-arrow font-mono-tech text-[#D4AF37] text-sm font-bold">▼</span>
+                    </button>
+                    <div id="s1" class="hidden px-4 pb-4 pt-2 border-t border-white/10 bg-black/25 font-ui text-xs sm:text-sm text-slate-300 space-y-2 leading-relaxed">
+                        <p><strong class="text-white">Alibi (04.12., 23:00–00:30 Uhr):</strong> Lag ab 21:30 Uhr in seiner Dienstwohnung direkt neben dem Heizungskeller. Der städtische Nachtwächter Miller bestätigte bei seiner Runde um 23:45 Uhr unüberhörbares Schnarchen aus dem Fenster.</p>
+                        <p><strong class="text-[#E8C652]">Bobs Akten-Notiz:</strong> Mr. Grumble besitzt grundsätzlich keine Bankkarte und zahlt alle Einkäufe stets bar. Zudem läuft er wegen seines Rheumas seit zehn Jahren nicht mehr auf Rollschuhen.</p>
+                    </div>
+                </div>
+
+                <!-- Verdächtiger 2: Notar Arthur Sterling -->
+                <div class="bg-[#0F172A]/90 border border-white/15 rounded-2xl overflow-hidden">
+                    <button type="button" data-suspect="s2" class="suspect-toggle w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 hover:bg-white/5 transition-colors cursor-pointer">
+                        <div>
+                            <div class="font-ui font-bold text-sm sm:text-base text-white">2. Notar Arthur Sterling</div>
+                            <div class="font-ui text-xs text-slate-400">Rechtsanwalt &amp; Kaufinteressent des Grundstücks</div>
+                        </div>
+                        <span class="suspect-arrow font-mono-tech text-[#D4AF37] text-sm font-bold">▼</span>
+                    </button>
+                    <div id="s2" class="hidden px-4 pb-4 pt-2 border-t border-white/10 bg-black/25 font-ui text-xs sm:text-sm text-slate-300 space-y-2 leading-relaxed">
+                        <p><strong class="text-white">Alibi (04.12., 23:00–00:30 Uhr):</strong> War laut offiziellem Gästebuch bis 00:30 Uhr Ehrengast beim Wohltätigkeitsbankett im Rocky Beach Yacht Club, wo er um 23:30 Uhr die Festrede hielt.</p>
+                        <p><strong class="text-[#E8C652]">Bobs Akten-Notiz:</strong> Sterling leidet unter einer starken Pfefferminzallergie und betritt niemals ohne Lackschuhe eine Sportanlage.</p>
+                    </div>
+                </div>
+
+                <!-- Verdächtiger 3: Julian Vance -->
+                <div class="bg-[#0F172A]/90 border border-white/15 rounded-2xl overflow-hidden">
+                    <button type="button" data-suspect="s3" class="suspect-toggle w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 hover:bg-white/5 transition-colors cursor-pointer">
+                        <div>
+                            <div class="font-ui font-bold text-sm sm:text-base text-white">3. Julian Vance</div>
+                            <div class="font-ui text-xs text-slate-400">Großneffe von Elias Vance &amp; Rollkunstläufer</div>
+                        </div>
+                        <span class="suspect-arrow font-mono-tech text-[#D4AF37] text-sm font-bold">▼</span>
+                    </button>
+                    <div id="s3" class="hidden px-4 pb-4 pt-2 border-t border-white/10 bg-black/25 font-ui text-xs sm:text-sm text-slate-300 space-y-2 leading-relaxed">
+                        <p><strong class="text-white">Alibi (04.12., 23:00–00:30 Uhr):</strong> Behauptet gegenüber den Detektiven, er habe bereits ab 22:00 Uhr in seinem Apartment in Santa Monica geschlafen und sei gestern Abend überhaupt nicht in der Nähe der Küstenstraße in Rocky Beach gewesen.</p>
+                        <p><strong class="text-[#E8C652]">Bobs Akten-Notiz:</strong> Auf der Startgebühr-Quittung für die Weihnachtskür vom 1. Dezember steht Julians Unterschrift – bezahlt mit Debit Card Endung <strong>8472</strong>! Außerdem trinkt er vor jedem Training heißen Pfefferminztee.</p>
+                    </div>
+                </div>
+
+                <!-- Verdächtiger 4: Chloe Baker -->
+                <div class="bg-[#0F172A]/90 border border-white/15 rounded-2xl overflow-hidden">
+                    <button type="button" data-suspect="s4" class="suspect-toggle w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 hover:bg-white/5 transition-colors cursor-pointer">
+                        <div>
+                            <div class="font-ui font-bold text-sm sm:text-base text-white">4. Chloe Baker</div>
+                            <div class="font-ui text-xs text-slate-400">Tanzpartnerin von Julian Vance</div>
+                        </div>
+                        <span class="suspect-arrow font-mono-tech text-[#D4AF37] text-sm font-bold">▼</span>
+                    </button>
+                    <div id="s4" class="hidden px-4 pb-4 pt-2 border-t border-white/10 bg-black/25 font-ui text-xs sm:text-sm text-slate-300 space-y-2 leading-relaxed">
+                        <p><strong class="text-white">Alibi (04.12., 23:00–00:30 Uhr):</strong> Lag mit starker Erkältung bei ihren Eltern in Malibu. Ihre Mutter sowie ein Videoanruf um 23:20 Uhr belegen eindeutig ihren Aufenthalt zu Hause.</p>
+                        <p><strong class="text-[#E8C652]">Bobs Akten-Notiz:</strong> Ihre Startgebühr wurde per Überweisung vom Konto ihres Vaters (Endung 1109) beglichen.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DETEKTIV-TERMINAL: ALIBI-ABGLEICH -->
+            <div id="terminal-box" class="bg-[#0F172A] border-2 border-[#3498DB]/60 rounded-2xl p-5 space-y-4">
+                <div class="font-mono-tech text-xs sm:text-sm font-extrabold text-[#E8C652] tracking-wider uppercase border-b border-white/10 pb-2.5">
+                    DETEKTIVTERMINAL • ALIBI-ABGLEICH TAG 5
+                </div>
+
+                <form id="alibi-form" class="space-y-4" novalidate>
+                    <div>
+                        <label for="suspect-select" class="block font-ui text-xs sm:text-sm font-bold text-slate-200 mb-1.5">
+                            1. Wessen Alibi wurde durch den Kassenbon widerlegt?
+                        </label>
+                        <select id="suspect-select" class="w-full px-3.5 py-3 rounded-xl bg-[#162033] border border-white/20 text-white font-ui text-sm focus:border-[#D4AF37] focus:outline-none">
+                            <option value="">-- Bitte Verdächtigen auswählen --</option>
+                            <option value="grumble">Mr. Grumble (Hausmeister)</option>
+                            <option value="sterling">Notar Arthur Sterling</option>
+                            <option value="julian">Julian Vance</option>
+                            <option value="chloe">Chloe Baker</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="time-input" class="block font-ui text-xs sm:text-sm font-bold text-slate-200 mb-1.5">
+                            2. Vierstellige Uhrzeit des Kassenbons eingeben (Format HHMM):
+                        </label>
+                        <input id="time-input" type="text" maxlength="4" inputmode="numeric" placeholder="z. B. 1930" class="w-full px-3.5 py-3 rounded-xl bg-[#162033] border border-white/20 text-white font-mono-tech text-base font-bold tracking-widest focus:border-[#D4AF37] focus:outline-none">
+                    </div>
+
+                    <button type="submit" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-b from-[#E8C652] to-[#D4AF37] hover:brightness-105 active:scale-[0.985] text-[#0F172A] font-ui font-black text-sm sm:text-base tracking-wider uppercase shadow-lg shadow-black/40 cursor-pointer transition-transform">
+                        ALIBI PRÜFEN &amp; FALLAKTE #05 ÖFFNEN
+                    </button>
+
+                    <!-- Fehlermeldung -->
+                    <div id="feedback-error" class="hidden rounded-xl bg-[#E74C3C]/15 border border-[#E74C3C] p-3.5 font-ui text-xs sm:text-sm text-[#FECACA] leading-relaxed" role="alert"></div>
+                </form>
+            </div>
+
+            <!-- 5. FREIGESCHALTETE FALLAKTE #05 -->
+            <div id="dossier-card" class="hidden bg-gradient-to-b from-[#142B22] to-[#0D1E18] border-2 border-[#2ECC71] rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4" aria-live="polite">
+                <div class="inline-block px-3 py-1 rounded-full bg-[#2ECC71]/20 border border-[#2ECC71]/50 font-mono-tech text-xs font-extrabold text-[#2ECC71] uppercase tracking-wider">
+                    ✓ ALIBI WIDERLEGT • FALLAKTE #05 FREIGESCHALTET
+                </div>
+
+                <div class="font-ui text-sm sm:text-base text-slate-200 space-y-3 leading-relaxed">
+                    <p>
+                        <strong class="text-white">Volltreffer!</strong> Die Kartenendung <strong class="text-[#E8C652]">8472</strong> auf dem Kassenbon vom 04.12. um <strong class="text-[#E8C652]">23:14 Uhr</strong> gehört eindeutig <strong class="text-white">Julian Vance</strong>! Damit ist bewiesen, dass er kurz vor Mitternacht an der Küstenstraße war – genau sechsundvierzig Minuten bevor das Phantom auf Rollen über das Parkett glitt.
+                    </p>
+                    <p class="font-bold text-white">Justus zupft sich nachdenklich an der Unterlippe:</p>
+                    <blockquote class="pl-3.5 border-l-4 border-[#D4AF37] italic text-[#F6F0E4]">
+                        „Ausgezeichnete Arbeit, Kollegen! Julian Vance hat uns glatt belogen. Doch eine Sache gibt mir zu denken: Als wir das Phantom gestern Nacht sahen, wirkte die Gestalt fast noch etwas größer und trug einen schweren alten Mantel. Steckt Julian allein dahinter – oder arbeitet er im Auftrag eines noch geheimnisvolleren Hintermanns? Morgen, am Nikolaustag, stellen wir ihn zur Rede!“
+                    </blockquote>
+                </div>
+
+                <div class="pt-3 border-t border-[#2ECC71]/30 flex items-center justify-between font-mono-tech text-xs font-bold text-[#2ECC71]">
+                    <span>TAG 5 ABGESCHLOSSEN</span>
+                    <span>WEITER AM 6. DEZEMBER</span>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center font-mono-tech text-xs text-slate-400">
+            Die drei ??? Adventskalender • Spezialfall: Das Phantom der Starlight-Halle
+        </footer>
+
+    </main>
+
+    <script>
+        (function () {
+            /* =========================================================================
+               1. FILM-NOIR SOUNDTRACK & BEWEISAUFNAHME-TICKEN (WEB AUDIO API)
+               ========================================================================= */
+            let audioCtx = null;
+            let masterGain = null;
+            let padFilter = null;
+            let padGain = null;
+
+            let isPlaying = false;
+            let sceneMode = "story"; // "story" oder "investigation"
+            let chordTimer = null;
+            let tickTimer = null;
+            let chordIndex = 0;
+
+            const startOverlay = document.getElementById("start-overlay");
+            const btnStartExp = document.getElementById("btn-start-experience");
+            const btnStartSilent = document.getElementById("btn-start-silent");
+            const btnToggleAudio = document.getElementById("btn-toggle-audio");
+            const audioIcon = document.getElementById("audio-icon");
+            const audioLabel = document.getElementById("audio-label");
+            const volumeSlider = document.getElementById("volume-slider");
+            const sceneIndicator = document.getElementById("scene-indicator");
+
+            // Ruhige, tiefe D-Moll Film-Noir-Akkorde
+            const NOIR_CHORDS = [
+                { bass: 73.42, notes: [146.83, 174.61, 220.00, 261.63] }, // Dm7
+                { bass: 58.27, notes: [116.54, 174.61, 220.00, 261.63] }, // Bbmaj7/F
+                { bass: 49.00, notes: [146.83, 196.00, 233.08, 293.66] }, // Gm7
+                { bass: 55.00, notes: [130.81, 164.81, 220.00, 277.18] }  // A7sus4 -> A7
+            ];
+
+            function initAudioEngine() {
+                if (audioCtx) return;
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+
+                masterGain = audioCtx.createGain();
+                masterGain.gain.value = parseFloat(volumeSlider.value);
+                masterGain.connect(audioCtx.destination);
+
+                padFilter = audioCtx.createBiquadFilter();
+                padFilter.type = "lowpass";
+                padFilter.frequency.value = 330;
+                padFilter.Q.value = 1.2;
+
+                padGain = audioCtx.createGain();
+                padGain.gain.value = 0.22;
+
+                padFilter.connect(padGain);
+                padGain.connect(masterGain);
+
+                // Sanftes Raumrauschen
+                const bufferSize = audioCtx.sampleRate * 3;
+                const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = noiseBuffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * 0.4;
+                }
+                const noiseSrc = audioCtx.createBufferSource();
+                noiseSrc.buffer = noiseBuffer;
+                noiseSrc.loop = true;
+
+                const noiseFilter = audioCtx.createBiquadFilter();
+                noiseFilter.type = "lowpass";
+                noiseFilter.frequency.value = 190;
+
+                const noiseGain = audioCtx.createGain();
+                noiseGain.gain.value = 0.02;
+
+                noiseSrc.connect(noiseFilter);
+                noiseFilter.connect(noiseGain);
+                noiseGain.connect(masterGain);
+                noiseSrc.start();
+            }
+
+            function playNoirChord(chord) {
+                if (!audioCtx || !isPlaying) return;
+                const now = audioCtx.currentTime;
+                const duration = 5.4;
+
+                const subOsc = audioCtx.createOscillator();
+                const subFilter = audioCtx.createBiquadFilter();
+                const subGain = audioCtx.createGain();
+
+                subOsc.type = "sawtooth";
+                subOsc.frequency.setValueAtTime(chord.bass, now);
+                subFilter.type = "lowpass";
+                subFilter.frequency.setValueAtTime(160, now);
+
+                subGain.gain.setValueAtTime(0.0001, now);
+                subGain.gain.linearRampToValueAtTime(0.17, now + 1.4);
+                subGain.gain.setValueAtTime(0.15, now + 3.6);
+                subGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                subOsc.connect(subFilter);
+                subFilter.connect(subGain);
+                subGain.connect(masterGain);
+                subOsc.start(now);
+                subOsc.stop(now + duration + 0.1);
+
+                chord.notes.forEach((freq, idx) => {
+                    const osc1 = audioCtx.createOscillator();
+                    const osc2 = audioCtx.createOscillator();
+                    const vGain = audioCtx.createGain();
+
+                    osc1.type = "triangle";
+                    osc2.type = "sine";
+                    osc1.frequency.setValueAtTime(freq, now);
+                    osc2.frequency.setValueAtTime(freq * 1.003, now);
+
+                    const peak = idx === 0 ? 0.085 : 0.06;
+                    vGain.gain.setValueAtTime(0.0001, now);
+                    vGain.gain.linearRampToValueAtTime(peak, now + 1.5);
+                    vGain.gain.setValueAtTime(peak * 0.9, now + 3.5);
+                    vGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                    osc1.connect(vGain);
+                    osc2.connect(vGain);
+                    vGain.connect(padFilter);
+
+                    osc1.start(now);
+                    osc2.start(now);
+                    osc1.stop(now + duration + 0.1);
+                    osc2.stop(now + duration + 0.1);
+                });
+            }
+
+            // Spannendes Uhrwerk-Ticken im Beweisaufnahme-Bereich
+            function playInvestigationTick(isAccent) {
+                if (!audioCtx || !isPlaying || sceneMode !== "investigation") return;
+                const now = audioCtx.currentTime;
+
+                const osc = audioCtx.createOscillator();
+                const filter = audioCtx.createBiquadFilter();
+                const gain = audioCtx.createGain();
+
+                osc.type = "triangle";
+                osc.frequency.setValueAtTime(isAccent ? 330 : 275, now);
+                osc.frequency.exponentialRampToValueAtTime(95, now + 0.035);
+
+                filter.type = "lowpass";
+                filter.frequency.value = 460;
+
+                gain.gain.setValueAtTime(isAccent ? 0.055 : 0.038, now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.042);
+
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(masterGain);
+                osc.start(now);
+                osc.stop(now + 0.048);
+            }
+
+            function startSoundtrackLoops() {
+                if (chordTimer) clearInterval(chordTimer);
+                if (tickTimer) clearInterval(tickTimer);
+
+                playNoirChord(NOIR_CHORDS[chordIndex % NOIR_CHORDS.length]);
+                chordIndex++;
+
+                chordTimer = setInterval(() => {
+                    if (!isPlaying || !audioCtx) return;
+                    playNoirChord(NOIR_CHORDS[chordIndex % NOIR_CHORDS.length]);
+                    chordIndex++;
+                }, 4800);
+
+                let tickStep = 0;
+                tickTimer = setInterval(() => {
+                    if (!isPlaying || !audioCtx) return;
+                    if (sceneMode === "investigation") {
+                        playInvestigationTick(tickStep % 2 === 0);
+                        tickStep++;
+                    }
+                }, 950);
+            }
+
+            function setAudioState(active) {
+                initAudioEngine();
+                if (audioCtx.state === "suspended") {
+                    audioCtx.resume();
+                }
+                isPlaying = active;
+                if (isPlaying) {
+                    masterGain.gain.setTargetAtTime(parseFloat(volumeSlider.value), audioCtx.currentTime, 0.25);
+                    audioIcon.textContent = "⏸";
+                    audioLabel.textContent = "Pause";
+                    startSoundtrackLoops();
+                } else {
+                    masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.2);
+                    audioIcon.textContent = "▶";
+                    audioLabel.textContent = "Ton an";
+                }
+            }
+
+            function playPaperClick(freq = 440) {
+                if (!audioCtx) return;
+                if (audioCtx.state === "suspended") audioCtx.resume();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const g = audioCtx.createGain();
+                osc.type = "triangle";
+                osc.frequency.setValueAtTime(freq, now);
+                osc.frequency.exponentialRampToValueAtTime(140, now + 0.04);
+                g.gain.setValueAtTime(0.07, now);
+                g.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+                osc.connect(g);
+                g.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.05);
+            }
+
+            function playErrorBuzz() {
+                if (!audioCtx) initAudioEngine();
+                if (audioCtx.state === "suspended") audioCtx.resume();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const g = audioCtx.createGain();
+                osc.type = "sawtooth";
+                osc.frequency.setValueAtTime(115, now);
+                osc.frequency.linearRampToValueAtTime(85, now + 0.28);
+                g.gain.setValueAtTime(0.11, now);
+                g.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                osc.connect(g);
+                g.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.32);
+            }
+
+            function playSuccessChord() {
+                if (!audioCtx) initAudioEngine();
+                if (audioCtx.state === "suspended") audioCtx.resume();
+                const chord = [293.66, 369.99, 440.00, 587.33];
+                chord.forEach((freq, idx) => {
+                    const now = audioCtx.currentTime + idx * 0.11;
+                    const osc = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    osc.type = "triangle";
+                    osc.frequency.setValueAtTime(freq, now);
+                    g.gain.setValueAtTime(0.001, now);
+                    g.gain.exponentialRampToValueAtTime(0.12, now + 0.06);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + 1.15);
+                    osc.connect(g);
+                    g.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 1.2);
+                });
+            }
+
+            btnStartExp.addEventListener("click", () => {
+                startOverlay.classList.add("hidden-overlay");
+                setAudioState(true);
+            });
+
+            btnStartSilent.addEventListener("click", () => {
+                startOverlay.classList.add("hidden-overlay");
+                initAudioEngine();
+            });
+
+            btnToggleAudio.addEventListener("click", () => {
+                setAudioState(!isPlaying);
+            });
+
+            volumeSlider.addEventListener("input", () => {
+                if (masterGain && audioCtx && isPlaying) {
+                    masterGain.gain.setTargetAtTime(parseFloat(volumeSlider.value), audioCtx.currentTime, 0.08);
+                }
+            });
+
+            // Automatischer Szenen- und Soundwechsel beim Scrollen in die Beweisaufnahme
+            const invSection = document.getElementById("investigation-section");
+            window.addEventListener("scroll", () => {
+                if (!invSection) return;
+                const rect = invSection.getBoundingClientRect();
+                const nextMode = rect.top < window.innerHeight * 0.65 ? "investigation" : "story";
+                if (nextMode !== sceneMode) {
+                    sceneMode = nextMode;
+                    if (sceneMode === "story") {
+                        sceneIndicator.textContent = "Szene 1: Zentrale & Ermittlung";
+                        sceneIndicator.className = "font-ui text-xs sm:text-sm font-bold text-[#E8C652] truncate";
+                        if (audioCtx && padFilter) {
+                            padFilter.frequency.setTargetAtTime(330, audioCtx.currentTime, 0.5);
+                        }
+                    } else {
+                        sceneIndicator.textContent = "Szene 2: Beweisaufnahme & Alibis";
+                        sceneIndicator.className = "font-ui text-xs sm:text-sm font-bold text-[#7CC4FA] truncate";
+                        if (audioCtx && padFilter) {
+                            padFilter.frequency.setTargetAtTime(240, audioCtx.currentTime, 0.5);
+                        }
+                    }
+                }
+            }, { passive: true });
+
+            /* =========================================================================
+               2. VERDÄCHTIGEN-AKTEN & ALIBI-PRÜFUNG
+               ========================================================================= */
+            document.querySelectorAll(".suspect-toggle").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    playPaperClick(460);
+                    const targetId = btn.getAttribute("data-suspect");
+                    const contentEl = document.getElementById(targetId);
+                    const arrowEl = btn.querySelector(".suspect-arrow");
+                    const isHidden = contentEl.classList.contains("hidden");
+
+                    if (isHidden) {
+                        contentEl.classList.remove("hidden");
+                        arrowEl.textContent = "▲";
+                    } else {
+                        contentEl.classList.add("hidden");
+                        arrowEl.textContent = "▼";
+                    }
+                });
+            });
+
+            const alibiForm = document.getElementById("alibi-form");
+            const suspectSelect = document.getElementById("suspect-select");
+            const timeInput = document.getElementById("time-input");
+            const feedbackError = document.getElementById("feedback-error");
+            const dossierCard = document.getElementById("dossier-card");
+            const terminalBox = document.getElementById("terminal-box");
+
+            timeInput.addEventListener("input", () => {
+                timeInput.value = timeInput.value.replace(/[^0-9]/g, "");
+            });
+
+            function showFormError(msg) {
+                playErrorBuzz();
+                feedbackError.innerHTML = msg;
+                feedbackError.classList.remove("hidden");
+                terminalBox.classList.remove("shake");
+                void terminalBox.offsetWidth;
+                terminalBox.classList.add("shake");
+            }
+
+            alibiForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                feedbackError.classList.add("hidden");
+
+                const suspect = suspectSelect.value;
+                const timeVal = timeInput.value.trim();
+
+                if (!suspect) {
+                    showFormError(`<strong>ZUGRIFF VERWEIGERT!</strong> Justus schüttelt den Kopf: <em>„Wähle zuerst aus, welchen Verdächtigen der Kassenbon überführt!“</em>`);
+                    return;
+                }
+
+                if (suspect !== "julian") {
+                    showFormError(`<strong>ALIBI NICHT WIDERLEGT!</strong> Bob blickt in seine Akten: <em>„Nicht ganz! Vergleiche die Kartenendung <strong>8472</strong> auf dem Kassenbon noch einmal mit den Quittungen der vier Verdächtigen.“</em>`);
+                    return;
+                }
+
+                if (timeVal !== "2314") {
+                    showFormError(`<strong>UHRZEIT STIMMT NOCH NICHT!</strong> Peter runzelt die Stirn: <em>„Der Verdächtige stimmt schon mal – aber schau noch einmal genau auf die vierstellige Uhrzeit oben auf dem Kassenbon (ohne Doppelpunkt)!“</em>`);
+                    return;
+                }
+
+                // Lösung korrekt!
+                playSuccessChord();
+                suspectSelect.disabled = true;
+                timeInput.disabled = true;
+                dossierCard.classList.remove("hidden");
+                dossierCard.classList.add("reveal-dossier");
+                setTimeout(() => {
+                    dossierCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                }, 120);
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Die drei ??? – Akte Tag 14: Die geheimnisvolle Kassette</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          midnight: {
+            950: '#070b14',
+            900: '#0b111e',
+            850: '#101829',
+            800: '#162136',
+            700: '#233352',
+          },
+          gold: {
+            400: '#f0d473',
+            500: '#d4af37',
+            600: '#b08d22',
+          },
+          detective: {
+            red: '#e74c3c',
+            blue: '#3498db',
+          }
+        },
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          serif: ['Lora', 'Georgia', 'serif'],
+          mono: ['JetBrains Mono', 'monospace'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background-color: #0b111e;
+    color: #f1f5f9;
+  }
+  @keyframes reelSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .reel-spinning {
+    animation: reelSpin 2.2s linear infinite;
+  }
+  .cassette-shell {
+    background: linear-gradient(145deg, #27303f 0%, #161c26 60%, #0f131a 100%);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.14), 0 14px 32px rgba(0, 0, 0, 0.65);
+  }
+  .cassette-label {
+    background: linear-gradient(180deg, #f5eedc 0%, #e7dcc2 100%);
+  }
+</style>
+</head>
+<body class="bg-midnight-900 text-slate-100 antialiased selection:bg-gold-500 selection:text-midnight-950">
+
+  <!-- Sticky Top Audio & Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-midnight-700/80 bg-midnight-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
+      <div class="flex items-center gap-3">
+        <div class="font-mono text-base sm:text-lg font-extrabold tracking-[0.22em]">
+          <span class="text-white">?</span><span class="text-detective-red">?</span><span class="text-detective-blue">?</span>
+        </div>
+        <span class="h-4 w-px bg-midnight-700"></span>
+        <span class="font-mono text-xs font-bold uppercase tracking-wider text-gold-400">
+          Tag 14 • 14. Dez
+        </span>
+      </div>
+
+      <button type="button" id="audio-toggle-btn" onclick="toggleAtmosphereAudio()" class="flex items-center gap-2 rounded-xl border border-gold-500/50 bg-midnight-800 px-3.5 py-2 font-sans text-xs font-bold text-gold-400 shadow-sm transition hover:bg-midnight-700 active:scale-95">
+        <span id="audio-dot" class="inline-block h-2 w-2 rounded-full bg-slate-500"></span>
+        <span id="audio-btn-label">Band &amp; Uhrwerk Ton aktivieren</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="mx-auto max-w-3xl px-4 sm:px-6 pt-6 pb-24">
+
+    <!-- Chapter Header Card -->
+    <section class="mb-8 rounded-2xl border border-gold-500/45 border-l-4 border-l-detective-blue bg-gradient-to-br from-midnight-800 to-midnight-950 p-5 sm:p-7 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-gold-400">
+          TAG 14 | 14. DEZEMBER
+        </span>
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/45 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[11px] font-bold text-emerald-300">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+          NOTSTROMAGGREGAT AKTIV
+        </span>
+      </div>
+      <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-white leading-snug mb-2">
+        Kapitel 14: Die geheimnisvolle Kassette
+      </h1>
+      <p class="font-serif italic text-sm text-slate-300">
+        Ort: Musikloge und Geräteraum der Starlight Roller Rink, Rocky Beach
+      </p>
+    </section>
+
+    <!-- Chapter Story Text (Strict Rule: Zero hyphens or dashes anywhere in the prose!) -->
+    <article class="font-serif text-base sm:text-[17.5px] leading-[1.82] text-slate-200 space-y-5">
+      <p>
+        Ein fahles, silbriges Morgenlicht schimmerte am vierzehnten Dezember durch die vereisten Bogenfenster der Starlight Roller Rink und warf lange Schatten über das glänzende Eichenparkett. Der heftige Wintersturm der vergangenen Nacht hatte sich zwar zu einem stetigen, feinen Schneegestöber abgeschwächt, doch an der gesamten Küstenstraße waren noch immer mehrere Strommasten umgeknickt, sodass die alte Rollschuhbahn weiterhin allein vom tiefen, gleichmäßigen Brummen des historischen Notstromaggregats aus dem Keller mit Elektrizität versorgt wurde.
+      </p>
+
+      <p>
+        Justus Jonas, Peter Shaw und Bob Andrews hatten sich bereits kurz nach acht Uhr morgens zusammen mit Laura in der hölzernen Musikloge oberhalb der Bahn eingefunden. Auf dem schmalen Arbeitstisch vor dem Mischpult lag ein unscheinbares, dunkelgraues Plastikgehäuse: eine alte Kompaktkassette aus den siebziger Jahren, deren aufgeklebtes Papieretikett längst vergilbt und unleserlich geworden war. Lediglich in der rechten oberen Ecke des Gehäuses war mit einem feinen Stichel das bekannte Wappen eines Zahnrads samt den Buchstaben E, V und der Zahl vierundsiebzig eingeritzt.
+      </p>
+
+      <p>
+        „Es besteht kein Zweifel, Kollegen“, sagte Justus mit gedämpfter, aber höchst konzentrierter Stimme und betrachtete das kleine Magnetband durch seine Lupe. „Als gestern Abend während des Stromausfalls plötzlich die Lichter ausgingen, hat Walter Vance die Dunkelheit genutzt, um durch den Wartungsschacht auf das Parkett zu gleiten und genau diese Kassette hier in das Tonbanddeck einzulegen.“
+      </p>
+
+      <p>
+        Laura strich sich nachdenklich eine Haarsträhne hinter das Ohr und blickte auf die gläserne Scheibe des Kassettendecks. „Aber warum hat er uns die Kassette nicht einfach zusammen mit dem dritten Schnipsel meines Kürplans in das Werkzeugfach im Keller gelegt, Justus?“
+      </p>
+
+      <p>
+        „Weil diese Aufnahme offenbar ein akustisches Sicherheitsmerkmal enthält, das nur über die ursprüngliche Tonkopfelektronik der Halle sauber wiedergegeben werden kann“, vermutete der Erste Detektiv und deutete auf den massiven Röhrenverstärker unter dem Mischpult. „Elias Vance hat Ende der siebziger Jahre dieses gesamte Soundsystem eigenhändig verdrahtet. Vielleicht hat er auf diesem Band eine persönliche Nachricht oder einen entscheidenden Hinweis zur Konstruktion des Zifferblatts hinterlassen, bevor er sich mit seinen damaligen Geschäftspartnern zerstritt.“
+      </p>
+
+      <p>
+        Peter blickte unruhig durch die Glasscheibe der Loge hinunter auf den Haupteingang der Halle. „Dann sollten wir keine Zeit verlieren, Erster! Arthur Higgins wollte heute Vormittag noch einmal nach den städtischen Reparaturtrupps an der Küstenstraße sehen, und Mr. Grumble räumt draußen vor dem Nebeneingang den Schnee weg. Niemand beobachtet uns gerade.“
+      </p>
+
+      <p>
+        Bob hatte bereits seine Kopfhörer an das Mischpult angeschlossen und schob die alte Kassette behutsam in den Metallschacht des Abspielgeräts. „Ich habe die vier Einzelspuren des alten Mehrspurdecks auf unsere Kontrollkanäle gelegt, Justus. Mal hören, was Elias Vance vor fast fünfzig Jahren auf dieses Band gesprochen hat!“
+      </p>
+
+      <div class="py-3 text-center font-mono text-lg font-bold tracking-[0.6em] text-gold-500">
+        • • •
+      </div>
+
+      <p>
+        Bob drückte die breite, mechanische Wiedergabetaste. Mit einem satten Klicken rastete der Tonkopf ein, das Band setzte sich surrend in Bewegung, und aus den Kontrolllautsprechern drang zunächst ein warmes, nostalgisches Bandrauschen, unterlegt vom ruhigen, präzisen Ticken einer schweren Standuhr.
+      </p>
+
+      <p>
+        Doch statt einer menschlichen Stimme erklangen nacheinander vier völlig unterschiedliche, wiederkehrende Klangfolgen auf den vier Tonspuren des Mischpults: ein tiefer, hallender Glockenschlag, das scharfe Klicken eines hölzernen Metronoms, das dumpfe Nebelhorn eines Küstendampfers und das rhythmische Rollen von Stahlkugellagern auf Eichenholz.
+      </p>
+
+      <p>
+        Nach knapp dreißig Sekunden unterbrach ein leises elektronisches Relaisklicken die Aufnahme, und eine ruhige, würdevolle ältere Männerstimme erklang durch das Rauschen: „Wer auch immer dieses Band auf dem alten Deck meiner Starlight Roller Rink abspielt, muss zunächst beweisen, dass er wie ein echter Uhrmacher zuhören und kombinieren kann. Die vier Tonspuren tragen die vier Ziffern meines Archivschlüssels. Erst wenn die vier Kanäle in der richtigen logischen Reihenfolge geschaltet sind, gibt das Relais die eigentliche Botschaft frei.“
+      </p>
+
+      <p>
+        Mit einem metallischen Schnappen sprang die Wiedergabetaste wieder heraus.
+      </p>
+
+      <p>
+        „Ein akustisches Logikschloss!“, rief Bob begeistert aus und griff sofort nach seinem Notizbuch und seinem Bleistift. „Elias Vance hat die vier Tonspuren so miteinander verknüpft, dass man die Ziffernfolge nicht einfach nur durch bloßes Abzählen der Töne erraten kann!“
+      </p>
+
+      <p>
+        Justus lächelte anerkennend und stützte beide Hände auf die Kante des Mischpults. „Eine glänzende Sicherheitsvorkehrung des alten Meisteruhrmachers, Kollegen! Seht euch die beschriftete Prüfskala an der Vorderseite des Mehrspurdecks an. Dort sind fünf präzise Bedingungen eingraviert, nach denen die vier Tonspuren geordnet werden müssen. Wenn wir jede Spur einzeln abhören, ihre Impulsanzahl bestimmen und die fünf Regeln logisch miteinander verknüpfen, finden wir die vierstellige Indexnummer sofort heraus!“
+      </p>
+    </article>
+
+    <!-- Interactive Multi-Track Cassette Deck & Logic Puzzle Section -->
+    <section id="puzzle-section" class="mt-12 border-t-2 border-dashed border-gold-500/45 pt-8 font-sans">
+      <div class="inline-flex items-center gap-2 rounded-md border border-gold-500/45 bg-gold-500/15 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-gold-400 mb-3">
+        Musikloge • Akustik-Analyse &amp; Kombinatorik
+      </div>
+      <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white mb-2">
+        Mehrspur-Tonbanddeck &amp; Akustik-Logikschloss
+      </h2>
+      <p class="text-sm text-slate-300 mb-6 leading-relaxed">
+        Hört euch alle <strong class="text-white">vier Tonspuren</strong> der Kompaktkassette <strong class="text-gold-400">EV 74</strong> einzeln an, zählt die jeweiligen Klangimpulse und ordnet die Spuren anschließend mithilfe der <strong class="text-sky-300">fünf Prüfregeln</strong> den Relais-Plätzen I bis IV zu.
+      </p>
+
+      <!-- Visual Cassette Deck + 4 Audio Track Players -->
+      <div class="mb-6 rounded-2xl border border-slate-700 bg-gradient-to-b from-midnight-800 to-midnight-950 p-4 sm:p-6 shadow-2xl">
+        
+        <!-- Retro Cassette Visual -->
+        <div class="cassette-shell mx-auto mb-6 max-w-md rounded-2xl border-2 border-slate-600 p-3.5 sm:p-4">
+          <div class="cassette-label rounded-xl border border-stone-400 p-3 text-stone-900">
+            <div class="flex items-center justify-between border-b border-stone-400 pb-1.5 mb-2.5 font-mono text-[11px] font-bold">
+              <span class="text-red-800">UHRMACHER-GRAVUR: EV 74</span>
+              <span class="rounded bg-stone-800 px-1.5 py-0.5 text-[10px] text-amber-300">4-SPUR MASTER</span>
+            </div>
+
+            <!-- Two Spinning Tape Reels -->
+            <div class="my-2 flex items-center justify-around rounded-lg bg-stone-900 py-2.5 px-4 border border-stone-700">
+              <div class="flex flex-col items-center">
+                <div id="reel-left" class="flex h-11 w-11 items-center justify-center rounded-full border-4 border-stone-400 bg-stone-800 text-stone-300 font-mono text-xs font-bold">
+                  ✦
+                </div>
+                <span class="mt-1 font-mono text-[9px] text-stone-400">SPULE L</span>
+              </div>
+
+              <div class="flex-1 mx-3 text-center">
+                <div class="h-5 rounded border border-stone-600 bg-amber-950/80 flex items-center justify-center font-mono text-[10px] font-bold text-amber-300 tracking-wider" id="deck-status-display">
+                  BEREIT • SPUR WÄHLEN
+                </div>
+              </div>
+
+              <div class="flex flex-col items-center">
+                <div id="reel-right" class="flex h-11 w-11 items-center justify-center rounded-full border-4 border-stone-400 bg-stone-800 text-stone-300 font-mono text-xs font-bold">
+                  ✦
+                </div>
+                <span class="mt-1 font-mono text-[9px] text-stone-400">SPULE R</span>
+              </div>
+            </div>
+
+            <div class="mt-2 text-center font-serif italic text-[11px] text-stone-700">
+              „Starlight Roller Rink • Mechanisches Archivband“
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Track Playback Buttons -->
+        <div class="mb-2 flex items-center justify-between">
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-gold-400">
+            1. Einzelspuren abhören &amp; Impulse zählen:
+          </span>
+          <button type="button" onclick="stopTrackPlayback()" class="rounded-lg border border-slate-700 bg-midnight-900 px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-300 hover:border-rose-500/60 active:scale-95">
+            ■ Stopp
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Track A: Kirchenglocke (5) -->
+          <button type="button" id="track-btn-A" onclick="playCassetteTrack('A')" class="flex items-center justify-between rounded-xl border border-slate-700 bg-midnight-900 p-3.5 text-left transition hover:border-gold-500/60 active:scale-[0.99]">
+            <div>
+              <div class="font-mono text-xs font-extrabold text-amber-300">SPUR A • KIRCHENGLOCKE</div>
+              <div class="text-xs text-slate-400 mt-0.5">Tiefe, hallende Glockenschläge</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="pulse-badge-A" class="rounded-md bg-midnight-800 border border-slate-700 px-2 py-1 font-mono text-xs font-bold text-slate-300">
+                ▶ Abspielen
+              </span>
+            </div>
+          </button>
+
+          <!-- Track B: Uhr-Metronom (8) -->
+          <button type="button" id="track-btn-B" onclick="playCassetteTrack('B')" class="flex items-center justify-between rounded-xl border border-slate-700 bg-midnight-900 p-3.5 text-left transition hover:border-gold-500/60 active:scale-[0.99]">
+            <div>
+              <div class="font-mono text-xs font-extrabold text-sky-300">SPUR B • UHR-METRONOM</div>
+              <div class="text-xs text-slate-400 mt-0.5">Präzise mechanische Klicks</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="pulse-badge-B" class="rounded-md bg-midnight-800 border border-slate-700 px-2 py-1 font-mono text-xs font-bold text-slate-300">
+                ▶ Abspielen
+              </span>
+            </div>
+          </button>
+
+          <!-- Track C: Nebelhorn (3) -->
+          <button type="button" id="track-btn-C" onclick="playCassetteTrack('C')" class="flex items-center justify-between rounded-xl border border-slate-700 bg-midnight-900 p-3.5 text-left transition hover:border-gold-500/60 active:scale-[0.99]">
+            <div>
+              <div class="font-mono text-xs font-extrabold text-emerald-300">SPUR C • NEBELHORN</div>
+              <div class="text-xs text-slate-400 mt-0.5">Dumpfe Küstendampfer-Stöße</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="pulse-badge-C" class="rounded-md bg-midnight-800 border border-slate-700 px-2 py-1 font-mono text-xs font-bold text-slate-300">
+                ▶ Abspielen
+              </span>
+            </div>
+          </button>
+
+          <!-- Track D: Rollschuh-Rollen (6) -->
+          <button type="button" id="track-btn-D" onclick="playCassetteTrack('D')" class="flex items-center justify-between rounded-xl border border-slate-700 bg-midnight-900 p-3.5 text-left transition hover:border-gold-500/60 active:scale-[0.99]">
+            <div>
+              <div class="font-mono text-xs font-extrabold text-rose-300">SPUR D • ROLLSCHUH-ROLLEN</div>
+              <div class="text-xs text-slate-400 mt-0.5">Rhythmische Kugellager-Impulse</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="pulse-badge-D" class="rounded-md bg-midnight-800 border border-slate-700 px-2 py-1 font-mono text-xs font-bold text-slate-300">
+                ▶ Abspielen
+              </span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Visual Pulse Counter Bar for Accessibility / Silent Mode -->
+        <div class="mt-4 rounded-xl border border-slate-800 bg-midnight-950 p-3 flex flex-wrap items-center justify-between gap-2">
+          <span class="font-mono text-[11px] text-slate-400">OPTISCHER PEGEL-INDIKATOR:</span>
+          <div id="visual-pulse-dots" class="flex items-center gap-1.5 min-h-[20px]">
+            <span class="font-mono text-xs text-slate-500">Wähle oben eine Tonspur zum Abspielen...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Logic Rules Parchment Card -->
+      <div class="mb-6 rounded-2xl border-2 border-[#c7b897] bg-[#faf6eb] p-5 sm:p-6 text-slate-900 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-slate-800 pb-2.5 mb-4 font-mono">
+          <strong class="text-xs sm:text-sm uppercase tracking-wider text-slate-900">
+            📋 Prüfskala am Mehrspurdeck (5 Logik-Regeln)
+          </strong>
+          <span class="rounded bg-red-800 px-2 py-0.5 text-[11px] font-bold text-white">
+            RELAIS I – IV
+          </span>
+        </div>
+
+        <ol class="list-decimal pl-5 space-y-2.5 text-xs sm:text-sm leading-relaxed text-slate-800 font-medium">
+          <li>
+            Die Tonspur mit den <strong>wenigsten Klangimpulsen</strong> liegt ganz links auf <strong>Relais-Platz I</strong>.
+          </li>
+          <li>
+            Die <strong>Kirchenglocke</strong> liegt auf <strong>Relais-Platz IV</strong> ganz rechts außen.
+          </li>
+          <li>
+            Das <strong>Uhr-Metronom</strong> liegt direkt links neben der Kirchenglocke, aber <em>nicht</em> auf <strong>Relais-Platz II</strong>.
+          </li>
+          <li>
+            Die <strong>Rollschuh-Spur</strong> liegt zwischen dem <strong>Nebelhorn</strong> und dem <strong>Uhr-Metronom</strong>.
+          </li>
+          <li>
+            Der <strong>4-stellige Band-Indexcode</strong> ergibt sich direkt aus den <strong>Impulsanzahlen</strong> der vier zugeordneten Tonspuren auf den Relais-Plätzen <strong>I – II – III – IV</strong> von links nach rechts.
+          </li>
+        </ol>
+      </div>
+
+      <!-- Interactive Relay Assignment Board (Platz I to IV) -->
+      <div class="mb-6 rounded-2xl border border-slate-700 bg-gradient-to-b from-midnight-800 to-midnight-950 p-4 sm:p-6 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/80 pb-3 mb-4">
+          <div class="font-mono text-xs sm:text-sm font-bold text-gold-400">
+            2. RELAIS-ZUORDNUNG (PLATZ I BIS IV)
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="checkRelayBoard()" class="rounded-lg border border-sky-500/45 bg-sky-500/15 px-3 py-1.5 text-xs font-bold text-sky-300 transition hover:bg-sky-500/25 active:scale-95">
+              Zuordnung prüfen
+            </button>
+            <button type="button" onclick="resetRelayBoard()" class="rounded-lg border border-slate-700 bg-midnight-900 px-3 py-1.5 text-xs font-semibold text-slate-300 transition hover:border-slate-500 active:scale-95">
+              Zurücksetzen
+            </button>
+          </div>
+        </div>
+
+        <div id="relay-slots-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+        <div id="relay-feedback" class="mt-4 hidden rounded-xl border px-4 py-3 text-xs sm:text-sm font-medium"></div>
+      </div>
+
+      <!-- 3-Stage Progressive Hint System -->
+      <div class="mb-6 rounded-2xl border border-slate-700/80 bg-midnight-800/80 p-4 sm:p-5">
+        <div class="text-xs sm:text-sm font-bold text-gold-400 mb-3">
+          💡 Detektiv-Hilfe (3-Stufen-Tippsystem bei Bedarf)
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button type="button" id="hint-btn-1" onclick="toggleHint(1)" class="rounded-xl border border-slate-700 bg-midnight-900 px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-gold-500/60 active:scale-95">
+            Tipp 1: Bobs Impulszahlen
+          </button>
+          <button type="button" id="hint-btn-2" onclick="toggleHint(2)" class="rounded-xl border border-slate-700 bg-midnight-900 px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-gold-500/60 active:scale-95">
+            Tipp 2: Peters Reihenfolge
+          </button>
+          <button type="button" id="hint-btn-3" onclick="toggleHint(3)" class="rounded-xl border border-slate-700 bg-midnight-900 px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-gold-500/60 active:scale-95">
+            Tipp 3: Justus' Indexcode
+          </button>
+        </div>
+
+        <div id="hint-box-1" class="mt-3 hidden rounded-xl border-l-4 border-gold-500 bg-midnight-950/90 p-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+          <strong class="text-gold-400">Tipp 1 (Bob Andrews):</strong> Wenn du alle vier Tonspuren abhörst (oder die leuchtenden Pegel-Punkte mitzählst), erhältst du folgende Impulsanzahlen:<br>
+          • <strong>Spur A (Kirchenglocke):</strong> 5 Schläge<br>
+          • <strong>Spur B (Uhr-Metronom):</strong> 8 Klicks<br>
+          • <strong>Spur C (Nebelhorn):</strong> 3 Stöße<br>
+          • <strong>Spur D (Rollschuh-Rollen):</strong> 6 Impulse
+        </div>
+
+        <div id="hint-box-2" class="mt-3 hidden rounded-xl border-l-4 border-gold-500 bg-midnight-950/90 p-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+          <strong class="text-gold-400">Tipp 2 (Peter Shaw):</strong> Nach <strong>Regel 1</strong> kommt das Nebelhorn (wenigste Impulse = 3) ganz links auf <strong>Platz I</strong>. Nach <strong>Regel 2</strong> steht die Kirchenglocke (5) ganz rechts auf <strong>Platz IV</strong>. Nach <strong>Regel 3</strong> sitzt das Metronom (8) direkt links neben der Glocke auf <strong>Platz III</strong>, und nach <strong>Regel 4</strong> liegt die Rollschuh-Spur (6) dazwischen auf <strong>Platz II</strong>!
+        </div>
+
+        <div id="hint-box-3" class="mt-3 hidden rounded-xl border-l-4 border-gold-500 bg-midnight-950/90 p-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+          <strong class="text-gold-400">Tipp 3 (Justus Jonas):</strong> Lies die Impulszahlen der Reihe nach von Platz I bis Platz IV ab:<br>
+          <strong>Nebelhorn (3) – Rollschuh (6) – Metronom (8) – Kirchenglocke (5)</strong> $\rightarrow$ Band-Indexcode: <strong>3685</strong>!
+        </div>
+      </div>
+
+      <!-- Tape Index Code Terminal -->
+      <div class="rounded-2xl border-2 border-gold-500/50 bg-gradient-to-br from-midnight-950 to-midnight-800 p-5 sm:p-6 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="font-mono text-sm font-bold text-gold-400">
+            3. RELAIS-FREIGABE • BAND-INDEXCODE
+          </div>
+          <span class="font-mono text-xs text-slate-400">PLATZ I → II → III → IV</span>
+        </div>
+
+        <label for="tape-code-input" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-2">
+          Gib den 4-stelligen Band-Indexcode ein, um Elias Vances geschützte Sprachspur zu entsperren:
+        </label>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input type="text" id="tape-code-input" maxlength="4" inputmode="numeric" placeholder="• • • •" autocomplete="off" class="w-full sm:w-48 rounded-xl border-2 border-slate-700 bg-midnight-900 px-4 py-3.5 text-center font-mono text-2xl font-extrabold tracking-[0.3em] text-white outline-none focus:border-gold-500" />
+          <button type="button" id="unlock-tape-btn" onclick="verifyTag14()" class="flex-1 rounded-xl bg-gradient-to-r from-gold-600 via-gold-500 to-gold-400 px-5 py-3.5 font-sans text-sm sm:text-base font-extrabold uppercase tracking-wider text-midnight-950 shadow-lg shadow-gold-500/25 transition active:scale-[0.99]">
+            🔓 Band-Relais entsperren &amp; Fallakte #14 öffnen
+          </button>
+        </div>
+
+        <div id="code-error" class="mt-4 hidden rounded-xl border border-detective-red/70 bg-detective-red/15 p-3.5 text-xs sm:text-sm text-rose-200"></div>
+
+        <!-- Solved Case File #14 -->
+        <div id="case-solved" class="mt-6 hidden rounded-2xl border-2 border-emerald-500 bg-gradient-to-b from-emerald-950/90 to-midnight-950 p-5 sm:p-6 text-emerald-50 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="font-mono text-sm sm:text-base font-extrabold text-emerald-400">
+              ✓ FALLAKTE #14 FREIGESCHALTET – SPUR B ENTSPERRT!
+            </span>
+            <span class="rounded bg-emerald-500/20 border border-emerald-400/40 px-2.5 py-0.5 font-mono text-xs font-bold text-emerald-300">
+              INDEX: 3685
+            </span>
+          </div>
+
+          <!-- Play Secret Voice Recording Button -->
+          <div class="mb-4 rounded-xl border border-gold-500/50 bg-midnight-900 p-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <div>
+                <div class="font-mono text-xs font-bold text-gold-400">GESCHÜTZTE TONBANDAUFNAHME • 1974</div>
+                <div class="text-xs text-slate-400">Sprecher: Elias Vance (Meisteruhrmacher)</div>
+              </div>
+              <button type="button" id="play-voice-btn" onclick="playSecretVoiceMessage()" class="rounded-xl bg-gradient-to-r from-amber-600 to-gold-500 px-4 py-2.5 font-sans text-xs font-extrabold text-midnight-950 shadow transition active:scale-95">
+                🔊 Geheime Sprachaufnahme von Elias Vance abspielen
+              </button>
+            </div>
+
+            <!-- Transcript Box -->
+            <div class="rounded-lg border border-slate-700 bg-midnight-950 p-3.5 font-serif italic text-xs sm:text-sm leading-relaxed text-amber-100">
+              „Hier spricht Elias Vance. Sollte jemals jemand versuchen, die Starlight Roller Rink abzureißen oder das mechanische Zifferblatt unter dem Parkett zu zerstören, so findet ihr die vollständige Bauanleitung und die Eigentumsurkunde der Stiftung in meinem alten <strong>ledernen Werkstatttagebuch</strong>. Ich habe es im <strong>Geräteraum hinter dem großen Spindregal</strong> in einer verborgenen Wandnische eingemauert. Nur wer das richtige Schlüsselwort kennt, wird es öffnen können.“
+            </div>
+          </div>
+
+          <!-- Preview for Tag 15 -->
+          <div class="rounded-xl border border-slate-700 bg-midnight-900/90 p-3.5 font-mono text-xs leading-relaxed text-sky-200">
+            <strong class="text-gold-400">JUSTUS' FAZIT &amp; VORSCHAU AUF TAG 15:</strong><br>
+            „Hört ihr das, Kollegen? Die Eigentumsurkunde der Stiftung und das ledere Werkstatttagebuch von Elias Vance liegen direkt hier in der Halle – im <strong>Geräteraum hinter dem großen Spindregal</strong>! Morgen früh öffnen wir die Wandnische in <em>Kapitel 15: Das verborgene Tagebuch im Geräteraum</em>!“
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<script>
+  // --- WEB AUDIO API ENGINE (AMBIENT TAPE HISS, CLOCK TICK & 4 DISTINCT TRACK SOUNDS) ---
+  let audioCtx = null;
+  let isAtmosphereOn = false;
+  let hissNode = null;
+  let clockTimer = null;
+  let activeTrackTimers = [];
+  let isPlayingTrack = false;
+
+  function initAudioContext() {
+    if (!audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContext();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function startAtmosphere() {
+    initAudioContext();
+    stopAtmosphereNodes();
+
+    // Subtle warm tape hiss
+    const bufferSize = audioCtx.sampleRate * 2;
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * 0.25;
+    }
+
+    const noise = audioCtx.createBufferSource();
+    noise.buffer = buffer;
+    noise.loop = true;
+
+    const bandpass = audioCtx.createBiquadFilter();
+    bandpass.type = 'bandpass';
+    bandpass.frequency.setValueAtTime(1400, audioCtx.currentTime);
+    bandpass.Q.setValueAtTime(0.8, audioCtx.currentTime);
+
+    const hissGain = audioCtx.createGain();
+    hissGain.gain.setValueAtTime(0.015, audioCtx.currentTime);
+
+    noise.connect(bandpass);
+    bandpass.connect(hissGain);
+    hissGain.connect(audioCtx.destination);
+    noise.start();
+    hissNode = noise;
+
+    // Grandfather clock steady tick-tock every 1 second
+    let tickToggle = false;
+    clockTimer = setInterval(() => {
+      if (!isAtmosphereOn || !audioCtx || isPlayingTrack) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(tickToggle ? 920 : 760, now);
+      gain.gain.setValueAtTime(0.022, now);
+      gain.gain.exponentialRampToValueAtTime(0.0005, now + 0.035);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.04);
+      tickToggle = !tickToggle;
+    }, 1000);
+  }
+
+  function stopAtmosphereNodes() {
+    if (hissNode) {
+      try { hissNode.stop(); } catch (e) {}
+      hissNode = null;
+    }
+    if (clockTimer) {
+      clearInterval(clockTimer);
+      clockTimer = null;
+    }
+  }
+
+  function toggleAtmosphereAudio() {
+    const dot = document.getElementById('audio-dot');
+    const label = document.getElementById('audio-btn-label');
+    if (!isAtmosphereOn) {
+      isAtmosphereOn = true;
+      startAtmosphere();
+      dot.classList.remove('bg-slate-500');
+      dot.classList.add('bg-emerald-400');
+      label.textContent = 'Band & Uhrwerk Ton: Aktiv';
+    } else {
+      isAtmosphereOn = false;
+      stopAtmosphereNodes();
+      dot.classList.remove('bg-emerald-400');
+      dot.classList.add('bg-slate-500');
+      label.textContent = 'Band & Uhrwerk Ton aktivieren';
+    }
+  }
+
+  function playUiClick(freq = 520) {
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.04, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.045);
+  }
+
+  // --- TRACK SYNTHESIZERS ---
+  const TRACKS = {
+    A: { name: 'SPUR A: KIRCHENGLOCKE', count: 5, interval: 680, color: 'bg-amber-400' },
+    B: { name: 'SPUR B: UHR-METRONOM', count: 8, interval: 420, color: 'bg-sky-400' },
+    C: { name: 'SPUR C: NEBELHORN', count: 3, interval: 900, color: 'bg-emerald-400' },
+    D: { name: 'SPUR D: ROLLSCHUH-ROLLEN', count: 6, interval: 520, color: 'bg-rose-400' }
+  };
+
+  function triggerSingleTrackImpulse(trackId) {
+    initAudioContext();
+    const now = audioCtx.currentTime;
+
+    if (trackId === 'A') {
+      // Deep Church Bell (fundamental + harmonic chime)
+      [220, 440, 659.25].forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = idx === 0 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(f, now);
+        gain.gain.setValueAtTime(idx === 0 ? 0.16 : 0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.62);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.65);
+      });
+    } else if (trackId === 'B') {
+      // Sharp Wooden Metronome Click
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(1180, now);
+      osc.frequency.exponentialRampToValueAtTime(420, now + 0.045);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.06);
+    } else if (trackId === 'C') {
+      // Low Foghorn Blast
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const lp = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+      osc1.type = 'sawtooth';
+      osc2.type = 'sawtooth';
+      osc1.frequency.setValueAtTime(98, now);
+      osc2.frequency.setValueAtTime(146.83, now);
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(280, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.14, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+      osc1.connect(lp);
+      osc2.connect(lp);
+      lp.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + 0.75);
+      osc2.stop(now + 0.75);
+    } else if (trackId === 'D') {
+      // Roller Skate Wheel Roll Burst (filtered noise + low wooden thud)
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(160, now);
+      osc.frequency.exponentialRampToValueAtTime(75, now + 0.25);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.3);
+    }
+  }
+
+  function stopTrackPlayback() {
+    activeTrackTimers.forEach(t => clearTimeout(t));
+    activeTrackTimers = [];
+    isPlayingTrack = false;
+    document.getElementById('reel-left').classList.remove('reel-spinning');
+    document.getElementById('reel-right').classList.remove('reel-spinning');
+    document.getElementById('deck-status-display').textContent = 'BEREIT • SPUR WÄHLEN';
+    ['A', 'B', 'C', 'D'].forEach(id => {
+      document.getElementById(`pulse-badge-${id}`).textContent = '▶ Abspielen';
+    });
+  }
+
+  function playCassetteTrack(trackId) {
+    initAudioContext();
+    stopTrackPlayback();
+    isPlayingTrack = true;
+
+    const track = TRACKS[trackId];
+    document.getElementById('reel-left').classList.add('reel-spinning');
+    document.getElementById('reel-right').classList.add('reel-spinning');
+    document.getElementById('deck-status-display').textContent = `PLAY: ${track.name}`;
+    document.getElementById(`pulse-badge-${trackId}`).textContent = '🔊 Läuft...';
+
+    const dotsContainer = document.getElementById('visual-pulse-dots');
+    dotsContainer.innerHTML = '';
+
+    for (let i = 0; i < track.count; i++) {
+      const timerId = setTimeout(() => {
+        triggerSingleTrackImpulse(trackId);
+        const dot = document.createElement('span');
+        dot.className = `inline-flex h-5 w-5 items-center justify-center rounded-full ${track.color} font-mono text-[11px] font-extrabold text-midnight-950 shadow`;
+        dot.textContent = i + 1;
+        dotsContainer.appendChild(dot);
+      }, i * track.interval + 120);
+      activeTrackTimers.push(timerId);
+    }
+
+    const endTimer = setTimeout(() => {
+      stopTrackPlayback();
+      document.getElementById('deck-status-display').textContent = `FERTIG: ${track.count} IMPULSE`;
+    }, track.count * track.interval + 550);
+    activeTrackTimers.push(endTimer);
+  }
+
+  // --- INTERACTIVE RELAY ASSIGNMENT BOARD (PLATZ I TO IV) ---
+  // Solution:
+  // Platz I:   C (Nebelhorn = 3)
+  // Platz II:  D (Rollschuh = 6)
+  // Platz III: B (Metronom = 8)
+  // Platz IV:  A (Kirchenglocke = 5)
+  // Code: 3685
+
+  const TRACK_OPTIONS = [
+    { id: 'A', label: 'Spur A: Kirchenglocke', impulses: '5' },
+    { id: 'B', label: 'Spur B: Uhr-Metronom', impulses: '8' },
+    { id: 'C', label: 'Spur C: Nebelhorn', impulses: '3' },
+    { id: 'D', label: 'Spur D: Rollschuh-Rollen', impulses: '6' }
+  ];
+
+  const SLOT_NAMES = ['RELAIS-PLATZ I', 'RELAIS-PLATZ II', 'RELAIS-PLATZ III', 'RELAIS-PLATZ IV'];
+  let slotAssignments = ['', '', '', ''];
+
+  function renderRelayBoard() {
+    const grid = document.getElementById('relay-slots-grid');
+    grid.innerHTML = '';
+
+    for (let i = 0; i < 4; i++) {
+      const chosenId = slotAssignments[i];
+      const chosenObj = TRACK_OPTIONS.find(t => t.id === chosenId);
+
+      const card = document.createElement('div');
+      card.className = 'rounded-xl border border-slate-700 bg-midnight-900 p-3.5 flex flex-col justify-between shadow-md';
+
+      const optionsHtml = TRACK_OPTIONS.map(opt => {
+        const selected = chosenId === opt.id ? 'selected' : '';
+        return `<option value="${opt.id}" ${selected}>${opt.label}</option>`;
+      }).join('');
+
+      card.innerHTML = `
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
+          <span class="font-mono text-xs font-extrabold text-gold-400">${SLOT_NAMES[i]}</span>
+          <span class="rounded bg-midnight-800 border border-slate-700 px-2 py-0.5 font-mono text-xs font-bold ${chosenObj ? 'text-emerald-300' : 'text-slate-500'}">
+            Impulse: ${chosenObj ? chosenObj.impulses : '?'}
+          </span>
+        </div>
+        <label for="slot-sel-${i}" class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-1.5">
+          Zugeordnete Tonspur:
+        </label>
+        <select id="slot-sel-${i}" onchange="onSlotChange(${i}, this.value)" class="w-full rounded-lg border border-slate-700 bg-midnight-950 px-2.5 py-2.5 text-xs font-semibold text-slate-100 outline-none focus:border-gold-500">
+          <option value="">-- Tonspur wählen --</option>
+          ${optionsHtml}
+        </select>
+      `;
+      grid.appendChild(card);
+    }
+  }
+
+  function onSlotChange(idx, val) {
+    initAudioContext();
+    playUiClick(560);
+    slotAssignments[idx] = val;
+    document.getElementById('relay-feedback').classList.add('hidden');
+    renderRelayBoard();
+  }
+
+  function resetRelayBoard() {
+    initAudioContext();
+    playUiClick(360);
+    slotAssignments = ['', '', '', ''];
+    document.getElementById('relay-feedback').classList.add('hidden');
+    renderRelayBoard();
+  }
+
+  function showRelayFeedback(msg, type) {
+    const el = document.getElementById('relay-feedback');
+    el.textContent = msg;
+    el.classList.remove('hidden', 'border-rose-500/60', 'bg-rose-500/15', 'text-rose-200', 'border-emerald-500/60', 'bg-emerald-500/15', 'text-emerald-200', 'border-amber-500/60', 'bg-amber-500/15', 'text-amber-200');
+    if (type === 'error') {
+      el.classList.add('border-rose-500/60', 'bg-rose-500/15', 'text-rose-200');
+    } else if (type === 'warn') {
+      el.classList.add('border-amber-500/60', 'bg-amber-500/15', 'text-amber-200');
+    } else {
+      el.classList.add('border-emerald-500/60', 'bg-emerald-500/15', 'text-emerald-200');
+    }
+  }
+
+  function checkRelayBoard() {
+    initAudioContext();
+    playUiClick(600);
+
+    if (slotAssignments.some(v => !v)) {
+      showRelayFeedback('Bitte ordnet zunächst jedem der vier Relais-Plätze (I bis IV) eine der vier Tonspuren zu.', 'warn');
+      return;
+    }
+
+    if (new Set(slotAssignments).size !== 4) {
+      showRelayFeedback('Regelverstoß: Jede der vier Tonspuren darf nur genau einmal auf den Relais-Plätzen I bis IV belegt werden!', 'error');
+      return;
+    }
+
+    const isCorrect =
+      slotAssignments[0] === 'C' &&
+      slotAssignments[1] === 'D' &&
+      slotAssignments[2] === 'B' &&
+      slotAssignments[3] === 'A';
+
+    if (!isCorrect) {
+      showRelayFeedback('Noch nicht ganz richtig! Prüft noch einmal Regel 1 bis Regel 4: Welche Spur hat die wenigsten Impulse, und welche liegt direkt links neben der Kirchenglocke?', 'error');
+      return;
+    }
+
+    showRelayFeedback('✓ Perfekt! Die Reihenfolge Nebelhorn (3) – Rollschuh (6) – Metronom (8) – Kirchenglocke (5) erfüllt alle fünf Prüfregeln! Gebt jetzt unten den 4-stelligen Indexcode ein.', 'ok');
+  }
+
+  function toggleHint(num) {
+    initAudioContext();
+    playUiClick(480);
+    const box = document.getElementById(`hint-box-${num}`);
+    const btn = document.getElementById(`hint-btn-${num}`);
+    const isHidden = box.classList.contains('hidden');
+    if (isHidden) {
+      box.classList.remove('hidden');
+      btn.classList.add('border-gold-500', 'bg-gold-500/15', 'text-gold-400');
+    } else {
+      box.classList.add('hidden');
+    }
+  }
+
+  function playUnlockChime() {
+    initAudioContext();
+    [329.63, 415.30, 493.88, 659.25].forEach((f, idx) => {
+      const now = audioCtx.currentTime + idx * 0.09;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(f, now);
+      gain.gain.setValueAtTime(0.09, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.75);
+    });
+  }
+
+  function playSecretVoiceMessage() {
+    initAudioContext();
+    const btn = document.getElementById('play-voice-btn');
+    btn.textContent = '🔊 Aufnahme läuft...';
+
+    // Procedural vintage tape relay & morse cadence + optional speechSynthesis fallback
+    const notes = [293.66, 329.63, 392.0, 440.0, 392.0, 329.63, 293.66, 220.0];
+    notes.forEach((freq, i) => {
+      const t = audioCtx.currentTime + i * 0.24;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.06, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(t);
+      osc.stop(t + 0.22);
+    });
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(
+        'Hier spricht Elias Vance. Ihr findet mein ledernes Werkstatttagebuch im Geräteraum hinter dem großen Spindregal.'
+      );
+      utter.lang = 'de-DE';
+      utter.rate = 0.92;
+      utter.pitch = 0.85;
+      utter.onend = () => {
+        btn.textContent = '🔊 Aufnahme erneut abspielen';
+      };
+      window.speechSynthesis.speak(utter);
+    } else {
+      setTimeout(() => {
+        btn.textContent = '🔊 Aufnahme erneut abspielen';
+      }, 2200);
+    }
+  }
+
+  function verifyTag14() {
+    const inp = document.getElementById('tape-code-input');
+    const errBox = document.getElementById('code-error');
+    const solvedBox = document.getElementById('case-solved');
+    const val = inp.value.replace(/\D/g, '');
+
+    errBox.classList.add('hidden');
+
+    if (val !== '3685') {
+      errBox.textContent = `Relais-Sperre aktiv (Index ${val || '—'} ungültig). Justus rät: „Ordnet die vier Tonspuren auf den Relais-Plätzen I bis IV nach den fünf Prüfregeln an und lest ihre Impulsanzahlen von links nach rechts ab!“`;
+      errBox.classList.remove('hidden');
+      return;
+    }
+
+    stopTrackPlayback();
+    playUnlockChime();
+    inp.disabled = true;
+    document.getElementById('unlock-tape-btn').disabled = true;
+    document.getElementById('unlock-tape-btn').textContent = '✓ Relais entsperrt (Index 3685)';
+    solvedBox.classList.remove('hidden');
+
+    setTimeout(() => {
+      solvedBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 150);
+  }
+
+  // Initialize Relay Board on load
+  renderRelayBoard();
+</script>
+</body>
+</html>

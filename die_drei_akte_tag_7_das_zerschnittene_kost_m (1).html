@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Die drei ??? – Akte Tag 7: Das zerschnittene Kostüm</title>
+<style>
+  :root {
+    --bg: #131c28;
+    --panel: #192536;
+    --panel-light: #1e2d42;
+    --border: #2c3f59;
+    --text: #eef3f8;
+    --muted: #9eb0c4;
+    --gold: #d4af37;
+    --gold-bright: #e8c652;
+    --accent-red: #e74c3c;
+    --accent-blue: #3498db;
+    --success: #2ecc71;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  /* Audio Start Overlay */
+  #audio-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 17, 26, 0.96);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+  }
+  .dots {
+    font-family: 'Courier New', monospace;
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 8px;
+    margin-bottom: 12px;
+  }
+  .dot-white { color: #ffffff; }
+  .dot-red { color: var(--accent-red); }
+  .dot-blue { color: var(--accent-blue); }
+  #audio-overlay h1 {
+    font-size: 22px;
+    margin: 6px 0 10px 0;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  #audio-overlay p {
+    color: var(--muted);
+    max-width: 400px;
+    font-size: 15px;
+    margin-bottom: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .btn-start {
+    background: linear-gradient(135deg, #c0392b, #e74c3c);
+    color: #fff;
+    border: none;
+    padding: 15px 28px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: 0.5px;
+  }
+  .btn-silent {
+    margin-top: 14px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 9px 18px;
+    font-size: 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  /* Floating Audio Bar */
+  .audio-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(19, 28, 40, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .audio-status {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    display: inline-block;
+  }
+  .pulse-dot.muted { background: #7f8c8d; }
+  .btn-audio-toggle {
+    background: var(--panel-light);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  /* Container */
+  .container {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 20px 18px 60px 18px;
+  }
+  /* Header Card */
+  .chapter-header {
+    background: linear-gradient(145deg, #162232, #1f3047);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-left: 5px solid var(--accent-blue);
+    border-radius: 12px;
+    padding: 22px 20px;
+    margin-bottom: 26px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+  }
+  .tag-line {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .chapter-header h1 {
+    margin: 0 0 6px 0;
+    font-size: 26px;
+    color: #ffffff;
+    line-height: 1.25;
+  }
+  .location-line {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  /* Story Text */
+  .story-body p {
+    margin: 0 0 16px 0;
+    font-size: 17px;
+    color: #e6ecf2;
+    text-align: left;
+  }
+  .scene-break {
+    text-align: center;
+    letter-spacing: 10px;
+    color: var(--gold);
+    margin: 26px 0;
+    font-weight: bold;
+    font-size: 18px;
+  }
+  /* Stencil Puzzle Section */
+  .investigation-zone {
+    margin-top: 38px;
+    padding-top: 28px;
+    border-top: 2px dashed rgba(212, 175, 55, 0.45);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .zone-badge {
+    display: inline-block;
+    background: rgba(52, 152, 219, 0.16);
+    color: #74b9ff;
+    border: 1px solid rgba(52, 152, 219, 0.45);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .investigation-zone h2 {
+    margin: 4px 0 8px 0;
+    font-size: 22px;
+    font-family: Georgia, serif;
+    color: #fff;
+  }
+  .investigation-zone > p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+  /* Interactive Desk Card */
+  .desk-card {
+    background: linear-gradient(180deg, #1b283b 0%, #121b27 100%);
+    border: 1.5px solid rgba(212, 175, 55, 0.5);
+    border-radius: 16px;
+    padding: 16px 14px 20px 14px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    margin-bottom: 22px;
+  }
+  .desk-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .desk-title {
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--gold-bright);
+  }
+  .align-status {
+    font-family: 'Courier New', monospace;
+    font-size: 11.5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #0e1620;
+    border: 1px solid #354963;
+    color: var(--muted);
+  }
+  .align-status.locked-in {
+    background: rgba(46, 204, 113, 0.16);
+    border-color: var(--success);
+    color: var(--success);
+    font-weight: bold;
+  }
+  .canvas-frame {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto 14px auto;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #3a4f6b;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.6);
+    background: #231912;
+  }
+  #stencil-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    touch-action: none;
+    cursor: grab;
+  }
+  #stencil-canvas:active {
+    cursor: grabbing;
+  }
+  .desk-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+  .btn-desk {
+    background: #223349;
+    color: #fff;
+    border: 1.5px solid rgba(212, 175, 55, 0.5);
+    border-radius: 10px;
+    padding: 12px 8px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .btn-desk:active {
+    transform: scale(0.97);
+  }
+  .desk-tip {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+  /* Terminal Box */
+  .terminal-box {
+    background: linear-gradient(145deg, #131d2b, #1a283b);
+    border: 1.5px solid rgba(212, 175, 55, 0.45);
+    border-radius: 14px;
+    padding: 20px 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  }
+  .terminal-box h3 {
+    margin: 0 0 8px 0;
+    font-size: 15px;
+    color: var(--gold-bright);
+    font-family: 'Courier New', monospace;
+  }
+  .terminal-box label {
+    display: block;
+    font-size: 13.5px;
+    color: var(--text);
+    margin: 12px 0 8px 0;
+    font-weight: 600;
+  }
+  .terminal-box input {
+    width: 100%;
+    padding: 13px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: #0c131d;
+    color: #fff;
+    font-size: 18px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .btn-verify {
+    margin-top: 16px;
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 100%);
+    color: #131c28;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+  }
+  .feedback-msg {
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback-error {
+    background: rgba(231, 76, 60, 0.16);
+    border: 1px solid var(--accent-red);
+    color: #ffb3ab;
+  }
+  .case-solved {
+    display: none;
+    margin-top: 20px;
+    background: linear-gradient(180deg, #182b24 0%, #12211b 100%);
+    border: 2px solid var(--success);
+    border-radius: 12px;
+    padding: 18px;
+    color: #eafaf1;
+  }
+  .case-solved h4 {
+    margin: 0 0 8px 0;
+    color: var(--success);
+    font-family: 'Courier New', monospace;
+    font-size: 16px;
+  }
+  .snippet-card {
+    margin-top: 16px;
+    background: #faf3e0;
+    color: #1c1915;
+    border: 2px dashed #8b261d;
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+  }
+  .snippet-card h5 {
+    margin: 0 0 8px 0;
+    font-family: 'Courier New', monospace;
+    color: #8b261d;
+    font-size: 13px;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<div id="audio-overlay">
+  <div class="dots">
+    <span class="dot-white">?</span><span class="dot-red">?</span><span class="dot-blue">?</span>
+  </div>
+  <h1>Ermittlungsakte Tag 7</h1>
+  <p>7. Dezember • Kapitel 7: Das zerschnittene Kostüm<br>Zentrale Rocky Beach • Schablonen-Analyse</p>
+  <button type="button" class="btn-start" onclick="startExperience(true)">Akte mit Ton öffnen</button>
+  <button type="button" class="btn-silent" onclick="startExperience(false)">Lautlos fortfahren</button>
+</div>
+
+<div class="audio-bar">
+  <div class="audio-status">
+    <span id="pulse-dot" class="pulse-dot muted"></span>
+    <span id="audio-label">Ton: Ausgeschaltet</span>
+  </div>
+  <button type="button" id="toggle-audio-btn" class="btn-audio-toggle" onclick="toggleAudio()">Ton einschalten</button>
+</div>
+
+<div class="container">
+  <div class="chapter-header">
+    <div class="tag-line">Die drei ??? • Adventskalender • Tag 7 | 7. Dezember</div>
+    <h1>Kapitel 7: Das zerschnittene Kostüm</h1>
+    <div class="location-line">Ort: Starlight Roller Rink und Zentrale auf dem Schrottplatz, Rocky Beach</div>
+  </div>
+
+  <div class="story-body">
+    <p>Ein eisiger Küstenwind fegte am Morgen des siebten Dezembers über die verschneiten Dächer von Rocky Beach und wirbelte feine Schneekristalle über den Asphalt der Küstenstraße. Trotz der frühen Stunde herrschte im Inneren der Starlight Roller Rink bereits helle Aufregung, als Justus Jonas, Peter Shaw und Bob Andrews durch die gläserne Eingangstür in das Foyer traten.</p>
+
+    <p>Schon von Weitem hörten die drei Detektive aufgeregte Stimmen aus dem langen Korridor, der zu den Umkleidekabinen hinüberführte. Arthur Higgins stand mit schreckensbleichem Gesicht vor der halb geöffneten Tür des Damenbereichs und rang ratlos die Hände, während Notar Arthur Sterling in seinem makellosen dunkelgrauen Wintermantel neben ihm stand und beschwichtigend auf den Hallenbesitzer einredete.</p>
+
+    <p>„Guten Morgen, meine jungen Freunde!“, rief Mr. Higgins erleichtert, als er die drei Fragezeichen erblickte. „Ein Glück, dass ihr schon da seid! Es ist etwas Furchtbares geschehen. Jemand ist heute Nacht oder im Morgengrauen in die Umkleide eingedrungen und hat Lauras wertvolles Kürkleid ruiniert!“</p>
+
+    <p>Justus warf Bob und Peter einen raschen, vielsagenden Blick zu. Ihre Befürchtung vom Vorabend, nachdem sie den abgefangenen Morsefunkspruch mit dem einzigen Wort Warnung entschlüsselt hatten, hatte sich schneller bewahrheitet, als ihnen lieb war.</p>
+
+    <p>„Führen Sie uns sofort hinein, Mr. Higgins“, bat Justus mit ruhiger, aber bestimmender Stimme. „Und bitte achten Sie darauf, dass niemand sonst den Raum betritt, bevor wir alle Spuren gesichert haben.“</p>
+
+    <p>Im Inneren der hell erleuchteten Umkleidekabine saß Laura auf einer der langen hölzernen Bänke. Auf ihrem Schoß lag ein schweres, tiefblaues Samtkleid, das mit feinen silbernen Schneeflocken bestickt war. Doch der prächtige Rock des Kostüms war an mehreren Stellen durchtrennt worden, und einzelne Stoffstücke lagen verstreut auf dem Linoleumboden.</p>
+
+    <p>„Es ist vollkommen ruiniert“, sagte Laura mit belegter Stimme und strich vorsichtig über den dunklen Samt. „Meine Großmutter hat monatelang an diesem Kleid genäht, damit ich es an Heiligabend bei der großen Gala tragen kann. Warum tut jemand so etwas?“</p>
+
+    <p>Peter ballte wütend die Fäuste und sah sich suchend im Raum um. „Bestimmt war das wieder diese Chloe Baker oder Julian Vance! Sie wollen dich kurz vor der Weihnachtskür ausschalten, weil sie genau wissen, dass sie gegen dich keine Chance haben!“</p>
+
+    <p>„Nicht so voreilig, Zweiter“, mahnte Justus, während er sich bereits auf ein Knie niederließ und eine kleine Lupe aus seiner Jackentasche zog. „Sehen wir uns den Tatort zunächst einmal ganz genau an, bevor wir voreilige Schlüsse ziehen.“</p>
+
+    <p>Mit äußerster Sorgfalt untersuchte der Erste Detektiv zuerst das Schloss der Umkleidetür. Es wies keinerlei Kratzer oder Hebelspuren auf. „Die Tür wurde mit einem regulären Schlüssel geöffnet und wieder verschlossen“, stellte Justus fest. „Das bedeutet, der Täter hatte entweder Zugang zum Schlüsselkasten in der Kassenloge oder besitzt einen eigenen Nachschlüssel.“</p>
+
+    <p>Während Bob sich um den Boden rund um die Umkleidebänke kümmerte, trat Justus behutsam an Laura heran. „Darf ich mir das Kleid einmal aus der Nähe ansehen, Laura? Vielleicht verrät uns die Art der Beschädigung mehr über den Täter, als wir im ersten Moment vermuten.“</p>
+
+    <p>Laura nickte stumm und reichte dem Ersten Detektiv das schwere Kostüm. Justus breitete den tiefblauen Samtstoff flach auf dem großen Holztisch in der Mitte des Raumes aus, glättete die Falten und runzelte plötzlich nachdenklich die Stirn. Er zupfte sich an der Unterlippe und betrachtete die Ränder der Einschnitte durch seine Lupe.</p>
+
+    <p>„Höchst merkwürdig“, murmelte Justus. „Kollegen, kommt einmal her und seht euch das an! Würdet ihr das hier für einen Akt blinder Zerstörungswut halten?“</p>
+
+    <p>Bob und Peter beugten sich über den Tisch. Tatsächlich sah der Stoff bei genauerem Hinsehen alles andere als zerfetzt aus. Es gab keine wütenden, unregelmäßigen Risse. Stattdessen waren exakt sechs geometrische Formen sauber aus dem Stoff herausgeschnitten worden: ein kleines Dreieck am Saum, zwei kreisrunde Löcher in der Mitte und drei schmale Rechtecke weiter oben. Noch erstaunlicher war jedoch die genaue Lage dieser Ausschnitte: Jede einzelne Form lag exakt entlang der inneren Stoffbahnen und Ziernähte, ohne eine einzige der aufwendig gestickten silbernen Schneeflocken zu beschädigen.</p>
+
+    <p>„Das ergibt doch überhaupt keinen Sinn!“, rief Peter verblüfft. „Warum sollte das Phantom sich die Mühe machen, feine geometrische Muster so vorsichtig zwischen den Stickereien herauszutrennen, anstatt das Kleid einfach zu zerschneiden?“</p>
+
+    <p>„Weil es hier gar nicht darum ging, das Kleid dauerhaft zu zerstören, Zweiter“, erwiderte Justus, während seine dunklen Augen aufleuchteten. „Für Außenstehende sollte es auf den ersten Blick wie ein Sabotageakt aussehen, damit niemand Verdacht schöpft. Doch in Wahrheit brauchte unser geheimnisvoller Helfer ein dunkles Stück Stoff als Schablone – und hat dabei so sorgfältig gearbeitet, dass deine Großmutter die sechs Stellen wieder unsichtbar flicken kann, Laura!“</p>
+
+    <p>„Eine Kardangitter Schablone!“, rief Bob begeistert und griff in seine Umhängetasche. „Wenn man den tiefblauen Samtstoff genau über ein eng beschriebenes Dokument legt, verdeckt er alle unwichtigen Wörter, und nur die entscheidende Botschaft bleibt durch die sechs ausgeschnittenen Fenster sichtbar!“</p>
+
+    <p>In diesem Augenblick rief Peter aus der hintersten Ecke der Umkleidekabine: „He, Justus! Bob! Seht mal, was unter dem offenen Spind Nummer sieben auf dem Boden liegt!“</p>
+
+    <p>Der Zweite Detektiv bückte sich und hob zwei Dinge auf: Zum einen einen kleinen, unregelmäßig abgerissenen Papierfetzen, auf dem mit blauer Tinte eine elegante Rückwärtsacht und ein geschwungener Bogen eingezeichnet waren. Es war unverkennbar der zweite Teil von Lauras gestohlenem Kürplan. Und direkt daneben lag ein eng beschriebenes, vergilbtes Blatt Papier mit der Überschrift: Hallenordnung und Wartungsprotokoll der Starlight Roller Rink.</p>
+
+    <p>„Das ist die Vorlage!“, triumphierte Justus. „Das Phantom hat den Stoff als Schablone benutzt, um uns eine weitere Botschaft zu hinterlassen, ohne dass ein Unbefugter das Wartungsprotokoll auf den ersten Blick durchschauen kann! Und gleichzeitig hat es uns den zweiten Teil von Lauras Kür zurückgebracht.“</p>
+
+    <div class="scene-break">• • •</div>
+
+    <p>Bevor die drei Detektive das Stoffstück und das Dokument näher untersuchen konnten, erschien Chloe Baker mit hochrotem Gesicht in der Tür der Umkleidekabine. Sie trug ihre Trainingskleidung und warf einen erschrockenen Blick auf das zerschnittene blaue Samtkleid auf dem Tisch.</p>
+
+    <p>„Was ist hier denn passiert?“, fragte sie atemlos und blickte zwischen Laura und den drei Fragezeichen hin und her. „Mr. Higgins hat mir gerade im Foyer erzählt, dass Lauras Kostüm ruiniert wurde!“</p>
+
+    <p>Bob rückte seine Brille zurecht und musterte die junge Läuferin aufmerksam. „Guten Morgen, Chloe. Ich dachte, du liegst mit einer schweren Erkältung zu Hause in Malibu im Bett? Wann bist du heute Morgen hier in Rocky Beach angekommen?“</p>
+
+    <p>Chloe zuckte leicht zusammen und strich sich verlegen über den Ärmel ihrer Jacke. „Mir ging es heute Morgen wieder viel besser, und da ich gestern das Training verpasst habe, bin ich schon mit dem ersten Bus hergefahren. Aber ich war noch gar nicht in der Umkleide! Ich habe die ganze Zeit drüben im Aufenthaltsraum meine Rollschuhrollen gereinigt und geölt. Das kann euch Notar Sterling bestätigen, er saß dort nämlich und hat mit Mr. Higgins Kaffee getrunken.“</p>
+
+    <p>Justus nickte bedächtig. „Vielen Dank für die Auskunft, Chloe. Wir werden jede Spur sorgfältig prüfen.“</p>
+
+    <p>Als Chloe sich eilig in Richtung der Rollschuhbahn verabschiedete, wandte sich Justus wieder an Laura, die mittlerweile nicht mehr ganz so verzweifelt wirkte. Im Gegenteil: Als sie den zweiten Schnipsel ihrer Kür betrachtete und hörte, wie behutsam die Nähte behandelt worden waren, glänzten ihre Augen vor Entschlossenheit.</p>
+
+    <p>„Meine Großmutter hat tatsächlich noch eine ganze Rolle von genau diesem tiefblauen Samtstoff zu Hause, Justus“, sagte Laura erleichtert. „Weil keine einzige Schneeflockenstickerei verletzt wurde, kann sie die sechs Einsätze bis Heiligabend völlig unsichtbar einnähen! Aber zuerst will ich wissen, was das Phantom uns mit diesem Muster sagen will!“</p>
+
+    <p>„Ein vorzüglicher Vorschlag“, stimmte Justus zu und verstaute sowohl das Stoffteil als auch das vergilbte Wartungsprotokoll und den zweiten Kürschnipsel sicher in seiner Aktentasche. „Fahren wir sofort zurück in unsere Zentrale auf dem Schrottplatz. Dort legen wir die Stoffschablone exakt über das Dokument und finden heraus, welches Geheimnis sich dahinter verbirgt!“</p>
+
+    <div class="scene-break">• • •</div>
+
+    <p>Zwanzig Minuten später saßen die drei Fragezeichen wieder im gemütlichen Wohnwagen auf dem Schrottplatz von Titus Jonas. Draußen rieselte erneut feiner Schnee auf die alten Autowracks und Möbelstücke herab, während im Inneren der Zentrale die Schreibtischlampe hell über dem Ausbreitungstisch leuchtete.</p>
+
+    <p>Justus legte das vergilbte Wartungsprotokoll flach unter die Lampe und nahm das tiefblaue Samtteil mit den sechs geometrischen Öffnungen in beide Hände.</p>
+
+    <p>„Achtet auf die Passmarken an den Ecken, Kollegen“, erklärte der Erste Detektiv und deutete auf zwei kleine goldene Kreidestriche am Rand des Stoffes, die genau mit den Linien des Papierbogens übereinstimmten. „Wenn wir den Stoff exakt bündig auf das Blatt legen und ihn einmal an den Seiten ausrichten, müssen die sechs herausgeschnittenen Fenster genau sechs Wörter freigeben.“</p>
+
+    <p>Peter beugte sich gespannt über die Schulter seines Freundes, während Bob bereits seinen gespitzten Bleistift über sein Notizbuch hielt. „Na los, Erster! Leg die Schablone auf! Mal sehen, wohin uns das Phantom diesmal führt!“</p>
+  </div>
+
+  <!-- INTERACTIVE STENCIL PUZZLE -->
+  <div id="investigation-section" class="investigation-zone">
+    <div class="zone-badge">Beweislabor • Kardangitter-Schablone</div>
+    <h2>Die Geheimschrift im Samtstoff</h2>
+    <p>Zieht die tiefblaue Stoffschablone mit dem Finger (oder der Maus) über das vergilbte Wartungsprotokoll und dreht sie bei Bedarf, bis die goldenen Passmarken an den Ecken übereinstimmen.</p>
+
+    <div class="desk-card">
+      <div class="desk-header">
+        <div class="desk-title">ASSERVAT #07 • SAMT-SCHABLONE</div>
+        <div id="align-status" class="align-status">Ausrichtung: Offen</div>
+      </div>
+
+      <div class="canvas-frame">
+        <canvas id="stencil-canvas" width="340" height="440"></canvas>
+      </div>
+
+      <div class="desk-controls">
+        <button type="button" class="btn-desk" onclick="rotateStencil(-90)">↺ Um 90° drehen</button>
+        <button type="button" class="btn-desk" onclick="rotateStencil(90)">↻ Um 90° drehen</button>
+      </div>
+      <div class="desk-tip">Tipp: Achte auf das goldene Dreieck in der Ecke (muss oben links liegen) und ziehe den Stoff bündig auf das Blatt.</div>
+    </div>
+
+    <div class="terminal-box">
+      <h3>DETEKTIV-TERMINAL • AUSWERTUNG TAG 7</h3>
+      <label for="target-word">Welches 5-buchstabige Zielwort (Ort für morgen) ergibt sich aus den 6 Fenstern?</label>
+      <input type="text" id="target-word" maxlength="5" placeholder="• • • • •" autocomplete="off" />
+
+      <button type="button" class="btn-verify" onclick="verifyTag7()">
+        🔓 Botschaft bestätigen &amp; Fallakte #07 öffnen
+      </button>
+
+      <div id="feedback-error" class="feedback-msg feedback-error"></div>
+
+      <div id="case-solved" class="case-solved">
+        <h4>FALLAKTE #07 FREIGESCHALTET – BOTSCHAFT ENTSCHLÜSSELT!</h4>
+        <p style="margin: 0 0 10px 0; font-size: 14.5px; color: #e8c652; font-family: 'Courier New', monospace; font-weight: bold;">
+          GEHEIMER HINWEIS: „SCHAU MORGEN IN VANCES BUERO NACH“
+        </p>
+        <p style="margin: 0 0 10px 0; font-size: 14px;">
+          <strong>Justus klopft zufrieden auf den Schreibtisch:</strong> „In Victor Vances Büro nachsehen! Das Phantom weiß offenbar, dass der Immobilienhai etwas verbirgt – oder es will uns auf seine Fährte locken! Morgen Abend, wenn der Schneesturm die Straßen leer fegt, statten wir Vances Maklerbüro einen Besuch ab.“
+        </p>
+
+        <div class="snippet-card">
+          <h5>📄 Beweisstück gesichert: Kür-Schnipsel (Teil 2 von 4)</h5>
+          <svg width="240" height="110" viewBox="0 0 240 110" style="background:#fffdf7; border:1px solid #cbb994; border-radius:6px;">
+            <path d="M 30 85 C 60 20, 110 20, 110 55 C 110 85, 65 85, 95 45 C 125 10, 175 25, 205 75" fill="none" stroke="#1c1915" stroke-width="2.5" stroke-dasharray="6,4" />
+            <circle cx="110" cy="55" r="5" fill="#8b261d" />
+            <text x="120" y="58" font-family="Courier New, monospace" font-size="11" fill="#8b261d" font-weight="bold">Rückwärts-Acht</text>
+            <text x="15" y="20" font-family="Courier New, monospace" font-size="10" fill="#5a4d3c">KÜR-PLAN • TEIL 2/4</text>
+          </svg>
+          <p style="margin: 6px 0 0 0; font-size: 12px; color: #4a3e2e;">
+            Gut merken oder Screenshot speichern – zusammen mit Teil 1/4 habt ihr jetzt die Hälfte von Lauras Kür!
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let audioCtx = null;
+  let isBgPlaying = false;
+  let bgTimer = null;
+  let stepIndex = 0;
+
+  function initAudio() {
+    if (!audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContext();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  function playBgStep() {
+    if (!isBgPlaying || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const bassNotes = [98.0, 87.31, 82.41, 73.42, 98.0, 110.0, 82.41, 73.42];
+    const chimeNotes = [392.0, 440.0, 493.88, 392.0, 523.25, 493.88, 440.0, 392.0];
+    const idx = stepIndex % bassNotes.length;
+
+    const bass = audioCtx.createOscillator();
+    const bassGain = audioCtx.createGain();
+    bass.type = 'sine';
+    bass.frequency.setValueAtTime(bassNotes[idx], now);
+    bassGain.gain.setValueAtTime(0.001, now);
+    bassGain.gain.linearRampToValueAtTime(0.045, now + 0.3);
+    bassGain.gain.exponentialRampToValueAtTime(0.001, now + 2.2);
+    bass.connect(bassGain);
+    bassGain.connect(audioCtx.destination);
+    bass.start(now);
+    bass.stop(now + 2.3);
+
+    if (stepIndex % 2 === 1) {
+      const chime = audioCtx.createOscillator();
+      const chimeGain = audioCtx.createGain();
+      chime.type = 'triangle';
+      chime.frequency.setValueAtTime(chimeNotes[idx], now);
+      chimeGain.gain.setValueAtTime(0.001, now);
+      chimeGain.gain.linearRampToValueAtTime(0.015, now + 0.08);
+      chimeGain.gain.exponentialRampToValueAtTime(0.0005, now + 1.8);
+      chime.connect(chimeGain);
+      chimeGain.connect(audioCtx.destination);
+      chime.start(now);
+      chime.stop(now + 1.9);
+    }
+    stepIndex++;
+  }
+
+  function playSnapSound() {
+    if (!audioCtx || !isBgPlaying) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(523.25, now);
+    osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
+    gain.gain.setValueAtTime(0.08, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.26);
+  }
+
+  function startBgMusic() {
+    if (bgTimer) clearInterval(bgTimer);
+    playBgStep();
+    bgTimer = setInterval(playBgStep, 2300);
+  }
+
+  function updateAudioUI() {
+    const dot = document.getElementById('pulse-dot');
+    const label = document.getElementById('audio-label');
+    const btn = document.getElementById('toggle-audio-btn');
+    if (isBgPlaying) {
+      dot.classList.remove('muted');
+      label.textContent = 'Ton: Zentrale Rocky Beach';
+      btn.textContent = 'Ton aus';
+    } else {
+      dot.classList.add('muted');
+      label.textContent = 'Ton: Ausgeschaltet';
+      btn.textContent = 'Ton einschalten';
+    }
+  }
+
+  function startExperience(withSound) {
+    document.getElementById('audio-overlay').style.display = 'none';
+    if (withSound) {
+      initAudio();
+      isBgPlaying = true;
+      startBgMusic();
+    }
+    updateAudioUI();
+  }
+
+  function toggleAudio() {
+    if (!isBgPlaying) {
+      initAudio();
+      isBgPlaying = true;
+      startBgMusic();
+    } else {
+      isBgPlaying = false;
+      if (bgTimer) clearInterval(bgTimer);
+    }
+    updateAudioUI();
+  }
+
+  // --- INTERACTIVE STENCIL CANVAS ---
+  const canvas = document.getElementById('stencil-canvas');
+  const ctx = canvas.getContext('2d');
+
+  // Dokument-Koordinaten auf dem 340x440 Tisch
+  const DOC = { x: 25, y: 25, w: 290, h: 390 };
+
+  // Samt-Schablone startet leicht versetzt und um 90° gedreht
+  let stencil = {
+    x: 42,
+    y: 55,
+    w: 290,
+    h: 390,
+    angle: 90 // muss 0 sein
+  };
+
+  // Die 6 Zielwörter & exakten Fenster-Koordinaten relativ zum Dokument (0..290, 0..390)
+  // Satz: SCHAU / MORGEN / IN / VANCES / BUERO / NACH
+  const HOLES = [
+    { word: "SCHAU",  type: "rect", cx: 88,  cy: 92,  w: 68, h: 24 },
+    { word: "MORGEN", type: "rect", cx: 205, cy: 142, w: 76, h: 24 },
+    { word: "IN",     type: "circ", cx: 112, cy: 192, r: 18 },
+    { word: "VANCES", type: "rect", cx: 202, cy: 242, w: 76, h: 24 },
+    { word: "BUERO",  type: "circ", cx: 108, cy: 292, r: 29 },
+    { word: "NACH",   type: "tri",  cx: 196, cy: 344, size: 32 }
+  ];
+
+  const FILLER_LINES = [
+    "WARTUNGSPROTOKOLL • STARLIGHT RINK",
+    "1. Die Heizungsrohre im Keller sind",
+    "SCHAU bitte regelmäßig nach dem Druck",
+    "der alten Kesselanlage am Nordeingang.",
+    "2. Am frühen MORGEN vor der Öffnung",
+    "wird das Eichenparkett frisch gewachst.",
+    "3. Alle Reservekabel IN der Musikloge",
+    "müssen nach Betriebsschluss trocken",
+    "gelagert werden. 4. VANCES Baupläne",
+    "liegen noch im alten Aktenschrank.",
+    "5. Das Haupt- BUERO bleibt abends",
+    "verschlossen. 6. NACH Mitternacht",
+    "patrouilliert der Wachdienst am Pier.",
+    "Gezeichnet: Hausmeister A. Grumble"
+  ];
+
+  let isAligned = false;
+
+  function drawDocument() {
+    // Holztisch Hintergrund
+    ctx.fillStyle = "#261b14";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Vergilbtes Papierblatt
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,0.5)";
+    ctx.shadowBlur = 10;
+    ctx.fillStyle = "#f4ebd3";
+    ctx.fillRect(DOC.x, DOC.y, DOC.w, DOC.h);
+    ctx.restore();
+
+    ctx.strokeStyle = "#b5a37e";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(DOC.x, DOC.y, DOC.w, DOC.h);
+
+    // Goldene Passmarke oben links auf dem Papier
+    ctx.fillStyle = "#d4af37";
+    ctx.beginPath();
+    ctx.moveTo(DOC.x, DOC.y);
+    ctx.lineTo(DOC.x + 20, DOC.y);
+    ctx.lineTo(DOC.x, DOC.y + 20);
+    ctx.closePath();
+    ctx.fill();
+
+    // Textlinien auf dem Dokument zeichnen
+    ctx.fillStyle = "#3a3228";
+    ctx.font = "bold 11.5px Courier New, monospace";
+    ctx.fillText(FILLER_LINES[0], DOC.x + 22, DOC.y + 26);
+
+    ctx.font = "11.5px Courier New, monospace";
+    for (let i = 1; i < FILLER_LINES.length; i++) {
+      ctx.fillText(FILLER_LINES[i], DOC.x + 14, DOC.y + 32 + i * 25);
+    }
+
+    // Die 6 Geheimwörter exakt an den Loch-Positionen gestochen scharf zeichnen
+    HOLES.forEach(h => {
+      const absX = DOC.x + h.cx;
+      const absY = DOC.y + h.cy;
+      ctx.fillStyle = "#f4ebd3";
+      ctx.fillRect(absX - 36, absY - 11, 72, 22);
+
+      ctx.fillStyle = "#8b1e16";
+      ctx.font = "bold 14px Courier New, monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(h.word, absX, absY);
+    });
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+  }
+
+  function drawStencil() {
+    ctx.save();
+    const centerX = stencil.x + stencil.w / 2;
+    const centerY = stencil.y + stencil.h / 2;
+    ctx.translate(centerX, centerY);
+    ctx.rotate((stencil.angle * Math.PI) / 180);
+    ctx.translate(-stencil.w / 2, -stencil.h / 2);
+
+    // Tiefblaues Samttuch mit ausgestanzten Fenstern (evenodd Pfad)
+    ctx.beginPath();
+    ctx.rect(0, 0, stencil.w, stencil.h);
+
+    HOLES.forEach(h => {
+      if (h.type === "rect") {
+        ctx.rect(h.cx - h.w / 2, h.cy - h.h / 2, h.w, h.h);
+      } else if (h.type === "circ") {
+        ctx.moveTo(h.cx + h.r, h.cy);
+        ctx.arc(h.cx, h.cy, h.r, 0, Math.PI * 2, true);
+      } else if (h.type === "tri") {
+        ctx.moveTo(h.cx, h.cy - h.size * 0.65);
+        ctx.lineTo(h.cx - h.size * 0.85, h.cy + h.size * 0.55);
+        ctx.lineTo(h.cx + h.size * 0.85, h.cy + h.size * 0.55);
+        ctx.closePath();
+      }
+    });
+
+    ctx.fillStyle = "rgba(18, 34, 64, 0.96)";
+    ctx.fill("evenodd");
+
+    // Goldener Saum & Passmarke oben links
+    ctx.strokeStyle = isAligned ? "#2ecc71" : "#d4af37";
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(0, 0, stencil.w, stencil.h);
+
+    ctx.fillStyle = isAligned ? "#2ecc71" : "#d4af37";
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(22, 0);
+    ctx.lineTo(0, 22);
+    ctx.closePath();
+    ctx.fill();
+
+    // Schnittkanten-Umrandung der Fenster
+    ctx.strokeStyle = "rgba(232, 198, 82, 0.75)";
+    ctx.lineWidth = 1.5;
+    HOLES.forEach(h => {
+      ctx.beginPath();
+      if (h.type === "rect") {
+        ctx.rect(h.cx - h.w / 2, h.cy - h.h / 2, h.w, h.h);
+      } else if (h.type === "circ") {
+        ctx.arc(h.cx, h.cy, h.r, 0, Math.PI * 2);
+      } else if (h.type === "tri") {
+        ctx.moveTo(h.cx, h.cy - h.size * 0.65);
+        ctx.lineTo(h.cx - h.size * 0.85, h.cy + h.size * 0.55);
+        ctx.lineTo(h.cx + h.size * 0.85, h.cy + h.size * 0.55);
+        ctx.closePath();
+      }
+      ctx.stroke();
+    });
+
+    ctx.restore();
+  }
+
+  function renderDesk() {
+    drawDocument();
+    drawStencil();
+  }
+
+  function checkSnap() {
+    const normAngle = ((stencil.angle % 360) + 360) % 360;
+    const dx = Math.abs(stencil.x - DOC.x);
+    const dy = Math.abs(stencil.y - DOC.y);
+
+    const statusEl = document.getElementById('align-status');
+
+    if (normAngle === 0 && dx < 16 && dy < 16) {
+      stencil.x = DOC.x;
+      stencil.y = DOC.y;
+      if (!isAligned) {
+        isAligned = true;
+        playSnapSound();
+      }
+      statusEl.textContent = "✓ Schablone eingerastet!";
+      statusEl.classList.add('locked-in');
+    } else {
+      isAligned = false;
+      statusEl.textContent = `Winkel: ${normAngle}°`;
+      statusEl.classList.remove('locked-in');
+    }
+    renderDesk();
+  }
+
+  function rotateStencil(deg) {
+    stencil.angle = (stencil.angle + deg + 360) % 360;
+    checkSnap();
+  }
+
+  let dragActive = false;
+  let dragOffsetX = 0;
+  let dragOffsetY = 0;
+
+  function getCanvasPos(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    return {
+      x: (clientX - rect.left) * scaleX,
+      y: (clientY - rect.top) * scaleY
+    };
+  }
+
+  canvas.addEventListener('mousedown', (e) => {
+    const pos = getCanvasPos(e.clientX, e.clientY);
+    dragActive = true;
+    dragOffsetX = pos.x - stencil.x;
+    dragOffsetY = pos.y - stencil.y;
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!dragActive) return;
+    const pos = getCanvasPos(e.clientX, e.clientY);
+    stencil.x = Math.max(-40, Math.min(canvas.width - 100, pos.x - dragOffsetX));
+    stencil.y = Math.max(-40, Math.min(canvas.height - 100, pos.y - dragOffsetY));
+    checkSnap();
+  });
+
+  window.addEventListener('mouseup', () => {
+    dragActive = false;
+  });
+
+  canvas.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 1) {
+      e.preventDefault();
+      const pos = getCanvasPos(e.touches[0].clientX, e.touches[0].clientY);
+      dragActive = true;
+      dragOffsetX = pos.x - stencil.x;
+      dragOffsetY = pos.y - stencil.y;
+    }
+  }, { passive: false });
+
+  window.addEventListener('touchmove', (e) => {
+    if (!dragActive || e.touches.length !== 1) return;
+    const pos = getCanvasPos(e.touches[0].clientX, e.touches[0].clientY);
+    stencil.x = Math.max(-40, Math.min(canvas.width - 100, pos.x - dragOffsetX));
+    stencil.y = Math.max(-40, Math.min(canvas.height - 100, pos.y - dragOffsetY));
+    checkSnap();
+  }, { passive: true });
+
+  window.addEventListener('touchend', () => {
+    dragActive = false;
+  });
+
+  function verifyTag7() {
+    const inp = document.getElementById('target-word');
+    const errBox = document.getElementById('feedback-error');
+    const solvedBox = document.getElementById('case-solved');
+    const val = inp.value.trim().toUpperCase().replace("Ü", "UE");
+
+    errBox.style.display = 'none';
+
+    if (!val) {
+      errBox.textContent = 'Bob hält seinen Block bereit: „Tragt zuerst das 5-buchstabige Zielwort (Ort für morgen) aus den 6 Fenstern der Schablone ein!“';
+      errBox.style.display = 'block';
+      return;
+    }
+
+    if (val !== "BUERO") {
+      errBox.textContent = 'Justus schüttelt den Kopf: „Noch nicht ganz richtig! Dreht die blaue Samtschablone so, dass das goldene Dreieck oben links liegt, und schiebt sie bündig auf das Blatt: SCHAU MORGEN IN VANCES _____ NACH.“';
+      errBox.style.display = 'block';
+      return;
+    }
+
+    playSnapSound();
+    inp.disabled = true;
+    solvedBox.style.display = 'block';
+    setTimeout(() => {
+      solvedBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 120);
+  }
+
+  checkSnap();
+</script>
+</body>
+</html>

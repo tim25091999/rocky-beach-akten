@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Die drei ??? – Akte Tag 6: Sabotage bei der Probe</title>
+<style>
+  :root {
+    --bg: #131c28;
+    --panel: #192536;
+    --panel-light: #1e2d42;
+    --border: #2c3f59;
+    --text: #eef3f8;
+    --muted: #9eb0c4;
+    --gold: #d4af37;
+    --gold-bright: #e8c652;
+    --accent-red: #e74c3c;
+    --accent-blue: #3498db;
+    --success: #2ecc71;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.65;
+  }
+  /* Audio Start Overlay */
+  #audio-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 17, 26, 0.96);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+  }
+  .dots {
+    font-family: 'Courier New', monospace;
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 8px;
+    margin-bottom: 12px;
+  }
+  .dot-white { color: #ffffff; }
+  .dot-red { color: var(--accent-red); }
+  .dot-blue { color: var(--accent-blue); }
+  #audio-overlay h1 {
+    font-size: 22px;
+    margin: 6px 0 10px 0;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  #audio-overlay p {
+    color: var(--muted);
+    max-width: 400px;
+    font-size: 15px;
+    margin-bottom: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .btn-start {
+    background: linear-gradient(135deg, #c0392b, #e74c3c);
+    color: #fff;
+    border: none;
+    padding: 15px 28px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: 0.5px;
+  }
+  .btn-silent {
+    margin-top: 14px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 9px 18px;
+    font-size: 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  /* Floating Audio Bar */
+  .audio-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(19, 28, 40, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .audio-status {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    display: inline-block;
+  }
+  .pulse-dot.muted { background: #7f8c8d; }
+  .btn-audio-toggle {
+    background: var(--panel-light);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  /* Container */
+  .container {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 20px 18px 60px 18px;
+  }
+  /* Header Card */
+  .chapter-header {
+    background: linear-gradient(145deg, #162232, #1f3047);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-left: 5px solid var(--accent-red);
+    border-radius: 12px;
+    padding: 22px 20px;
+    margin-bottom: 26px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+  }
+  .tag-line {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .chapter-header h1 {
+    margin: 0 0 6px 0;
+    font-size: 26px;
+    color: #ffffff;
+    line-height: 1.25;
+  }
+  .location-line {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  /* Story Text */
+  .story-body p {
+    margin: 0 0 16px 0;
+    font-size: 17px;
+    color: #e6ecf2;
+    text-align: left;
+  }
+  .scene-break {
+    text-align: center;
+    letter-spacing: 10px;
+    color: var(--gold);
+    margin: 26px 0;
+    font-weight: bold;
+    font-size: 18px;
+  }
+  /* Morse Decoder Section */
+  .investigation-zone {
+    margin-top: 38px;
+    padding-top: 28px;
+    border-top: 2px dashed rgba(212, 175, 55, 0.45);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .zone-badge {
+    display: inline-block;
+    background: rgba(212, 175, 55, 0.14);
+    color: var(--gold-bright);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .investigation-zone h2 {
+    margin: 4px 0 8px 0;
+    font-size: 22px;
+    font-family: Georgia, serif;
+    color: #fff;
+  }
+  .investigation-zone > p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  /* Radio Module Card */
+  .radio-card {
+    background: linear-gradient(180deg, #1b283b 0%, #121b27 100%);
+    border: 1.5px solid rgba(212, 175, 55, 0.5);
+    border-radius: 16px;
+    padding: 20px 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    margin-bottom: 22px;
+  }
+  .radio-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  .radio-title {
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--gold-bright);
+    letter-spacing: 0.8px;
+  }
+  .signal-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .signal-led {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #3b2222;
+    border: 1.5px solid #6b3b3b;
+    transition: all 0.05s ease;
+  }
+  .signal-led.active {
+    background: #ff4d4d;
+    border-color: #ffb3b3;
+    box-shadow: 0 0 14px #ff4d4d, 0 0 24px rgba(231, 76, 60, 0.8);
+  }
+  .visual-tape {
+    background: #0b1119;
+    border: 1px solid #2b3e57;
+    border-radius: 10px;
+    padding: 14px 12px;
+    text-align: center;
+    margin-bottom: 16px;
+    min-height: 54px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .visual-morse-stream {
+    font-family: 'Courier New', monospace;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: var(--gold-bright);
+    word-break: break-all;
+  }
+  .visual-hint {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .radio-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .btn-radio {
+    padding: 13px 10px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: bold;
+    cursor: pointer;
+    border: 1.5px solid rgba(212, 175, 55, 0.5);
+    background: #223349;
+    color: #fff;
+    transition: transform 0.1s, background 0.15s;
+  }
+  .btn-radio.primary {
+    background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 100%);
+    color: #131c28;
+    border: none;
+  }
+  .btn-radio:active { transform: scale(0.97); }
+  .btn-stop-morse {
+    margin-top: 10px;
+    width: 100%;
+    padding: 9px;
+    background: rgba(231, 76, 60, 0.15);
+    border: 1px solid rgba(231, 76, 60, 0.45);
+    color: #ffb3ab;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: bold;
+    cursor: pointer;
+    display: none;
+  }
+  /* Morse Table Accordion */
+  .morse-table-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 22px;
+    overflow: hidden;
+  }
+  .morse-table-toggle {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+  }
+  .morse-grid {
+    display: none;
+    grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+    gap: 8px;
+    padding: 14px 16px 16px 16px;
+    border-top: 1px solid var(--border);
+    background: rgba(11, 17, 26, 0.5);
+  }
+  .morse-grid.open { display: grid; }
+  .morse-cell {
+    background: #162233;
+    border: 1px solid #293b54;
+    border-radius: 6px;
+    padding: 6px 4px;
+    text-align: center;
+    font-family: 'Courier New', monospace;
+  }
+  .morse-cell strong {
+    display: block;
+    color: var(--gold-bright);
+    font-size: 14px;
+  }
+  .morse-cell span {
+    font-size: 13px;
+    color: #fff;
+    letter-spacing: 1px;
+  }
+  /* Terminal Lock Box */
+  .terminal-box {
+    background: linear-gradient(145deg, #131d2b, #1a283b);
+    border: 1.5px solid rgba(212, 175, 55, 0.45);
+    border-radius: 14px;
+    padding: 20px 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  }
+  .terminal-box h3 {
+    margin: 0 0 8px 0;
+    font-size: 15px;
+    color: var(--gold-bright);
+    font-family: 'Courier New', monospace;
+  }
+  .terminal-box label {
+    display: block;
+    font-size: 13.5px;
+    color: var(--text);
+    margin: 12px 0 8px 0;
+    font-weight: 600;
+  }
+  .terminal-box input {
+    width: 100%;
+    padding: 13px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: #0c131d;
+    color: #fff;
+    font-size: 18px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .btn-verify {
+    margin-top: 16px;
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 100%);
+    color: #131c28;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+  }
+  .feedback-msg {
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback-error {
+    background: rgba(231, 76, 60, 0.16);
+    border: 1px solid var(--accent-red);
+    color: #ffb3ab;
+  }
+  .case-solved {
+    display: none;
+    margin-top: 20px;
+    background: linear-gradient(180deg, #182b24 0%, #12211b 100%);
+    border: 2px solid var(--success);
+    border-radius: 12px;
+    padding: 18px;
+    color: #eafaf1;
+  }
+  .case-solved h4 {
+    margin: 0 0 8px 0;
+    color: var(--success);
+    font-family: 'Courier New', monospace;
+    font-size: 16px;
+  }
+</style>
+</head>
+<body>
+
+<div id="audio-overlay">
+  <div class="dots">
+    <span class="dot-white">?</span><span class="dot-red">?</span><span class="dot-blue">?</span>
+  </div>
+  <h1>Ermittlungsakte Tag 6</h1>
+  <p>6. Dezember • Kapitel 6: Sabotage bei der Probe<br>Für das Morsecode-Rätsel bitte den Ton aktivieren.</p>
+  <button type="button" class="btn-start" onclick="startExperience(true)">Akte mit Ton öffnen</button>
+  <button type="button" class="btn-silent" onclick="startExperience(false)">Lautlos fortfahren</button>
+</div>
+
+<div class="audio-bar">
+  <div class="audio-status">
+    <span id="pulse-dot" class="pulse-dot muted"></span>
+    <span id="audio-label">Ton: Ausgeschaltet</span>
+  </div>
+  <button type="button" id="toggle-audio-btn" class="btn-audio-toggle" onclick="toggleAudio()">Ton einschalten</button>
+</div>
+
+<div class="container">
+  <div class="chapter-header">
+    <div class="tag-line">Die drei ??? • Adventskalender • Tag 6 | 6. Dezember</div>
+    <h1>Kapitel 6: Sabotage bei der Probe</h1>
+    <div class="location-line">Ort: Zentrale auf dem Schrottplatz und Starlight Roller Rink, Rocky Beach</div>
+  </div>
+
+  <div class="story-body">
+    <p>Der sechste Dezember brach über Rocky Beach mit einer glitzernden Schicht aus Raureif an, die selbst die sonst so vertrauten Schrottberge auf dem Gelände von Titus Jonas in ein märchenhaftes Winterkleid verwandelte. Die morgendliche Sonne stand noch tief über den verschneiten Gipfeln der Santa Monica Mountains, als Justus Jonas die schwere Luke der geheimen Zentrale aufschob und mit einem zufriedenen Brummen den Duft von frisch gebackenem Gebäck wahrnahm, der vom Haupthaus herüberwehte.</p>
+
+    <p>Im Inneren des alten Wohnwagens saß Peter Shaw bereits auf dem durchgesessenen Sofa und begutachtete mit leuchtenden Augen drei kleine Schokoladenfiguren in rotem Stanniolpapier, die Tante Mathilda den drei Detektiven am frühen Morgen vor die Tür gestellt hatte. Neben ihm blätterte Bob Andrews konzentriert in seinem spiralgebundenen Notizbuch, in dem er sämtliche Beweisstücke der vergangenen fünf Tage chronologisch geordnet hatte.</p>
+
+    <p>„Ein kleiner vorweihnachtlicher Gruß von Tante Mathilda zum sechsten Dezember“, verkündete Justus feierlich, während er sich hinter seinem Schreibtisch niederließ und eine der Schokoladenfiguren behutsam auswickelte. „Und eine willkommene Stärkung für unsere Gehirnzellen, Kollegen. Denn heute Vormittag steht uns eine entscheidende Unterredung bevor.“</p>
+
+    <p>Peter nickte eifrig, während er bereits das erste Stück Schokolade probierte. „Julian Vance! Nachdem wir ihm gestern mit dem Kassenbon aus dem Nachtmarkt nachgewiesen haben, dass er am Abend des vierten Dezembers um dreiundzwanzig Uhr vierzehn an der Küstenstraße war, kann er sich nicht mehr herausreden. Das muss unser Phantom auf Rollen sein!“</p>
+
+    <p>„Die Beweislage gegen ihn ist in der Tat erdrückend, Zweiter“, stimmte Justus zu und klappte seinen Notizblock zu. „Er ist ein hervorragender Rollkunstläufer, hat als Großneffe von Elias Vance ein starkes Motiv und wurde durch seine Kartenendung unmittelbar vor Mitternacht in der Nähe des Tatorts überführt. Fahren wir sofort zur Starlight Roller Rink und stellen wir ihn zur Rede!“</p>
+
+    <div class="scene-break">• • •</div>
+
+    <p>Eine halbe Stunde später rollte Peters roter Sportwagen auf den Parkplatz vor der Starlight Roller Rink. Trotz des frühen Morgens herrschte in der großen Halle bereits geschäftiges Treiben. Arthur Higgins, der gutmütige Besitzer der Rollschuhbahn, hatte aus Anlass des sechsten Dezembers eine lange Holztafel am Rand des Eichenparketts mit roten Tannenzweigen geschmückt und verteilte gerade dampfende Becher mit heißem Apfelsaft und Zimtwaffeln an die frühen Trainingsgäste.</p>
+
+    <p>„Guten Morgen, meine jungen Freunde!“, rief Mr. Higgins erfreut, als er die drei Detektive durch die Schwingtür eintreten sah. „Schön, dass ihr da seid! Laura wärmt sich drüben gerade für ihren ersten vollständigen Durchlauf der neuen Kür auf. Und wenn ihr euch aufwärmen wollt, bedient euch bitte an den Zimtwaffeln.“</p>
+
+    <p>Justus bedankte sich höflich im Namen der Detektei, doch sein aufmerksamer Blick wanderte sofort hinüber zur gegenüberliegenden Längsseite der Bahn. Dort stand Julian Vance allein an der hölzernen Bande, schnürte gerade seine weißen Rollschuhe fest und blickte immer wieder nervös zur Eingangstür. Von seiner Tanzpartnerin Chloe Baker war weit und breit nichts zu sehen.</p>
+
+    <p>„Chloe liegt noch immer mit ihrer Erkältung zu Hause in Malibu“, flüsterte Bob. „Julian ist allein. Jetzt gibt es kein Ausweichen mehr.“</p>
+
+    <p>Als die drei Fragezeichen auf ihn zukamen, zuckte Julian merklich zusammen. Sein Versuch, ein gleichgültiges Lächeln aufzusetzen, misslang gründlich, als Justus ohne Umschweife die weiße Visitenkarte der Detektei zückte und unmittelbar daneben eine Kopie des Kassenbons aus dem Nachtmarkt auf die hölzerne Bande legte.</p>
+
+    <p>„Guten Morgen, Julian“, begann Justus mit ruhiger, aber bestimmender Stimme. „Gestern hast du uns erzählt, du hättest in der Nacht vom vierten auf den fünften Dezember ab zweiundzwanzig Uhr in Santa Monica geschlafen. Warum wurde dann deine Bankkarte mit der Endung acht vier sieben zwei um dreiundzwanzig Uhr vierzehn hier in Rocky Beach eingesetzt?“</p>
+
+    <p>Julian starrte auf den Papierstreifen und versuchte zuerst, Zeit zu gewinnen. „Das... das muss ein Irrtum sein“, stammelte er und griff hastig nach seiner Sporttasche. „Vielleicht habe ich meine Karte verloren, oder jemand hat die Nummer kopiert. Ich war jedenfalls nicht hier!“</p>
+
+    <p>„Wirklich nicht?“, hakte Bob trocken nach und hielt ihm ein zweites Blatt unter die Nase. „Auf dem Kassenbon stehen eine Stirnleselampe, schwarzes Isolierband und ein Becher heißer Pfefferminztee. Genau dieselbe Teesorte, die du laut Kassenloge vor jedem Training bestellst. Und wir haben diesen Bon heute Morgen hinter der Sitzbank am Notausgang gefunden, genau auf dem Fluchtweg des Phantoms!“</p>
+
+    <p>Julian öffnete den Mund, schloss ihn wieder und warf einen raschen, ängstlichen Blick über die Schulter in Richtung des Kassenhäuschens. Dann ließ er die Schultern sinken und stieß ein langes Seufzen aus.</p>
+
+    <p>„Okay, okay! Hört auf, mich so anzustarren“, flüsterte Julian hastig und trat einen Schritt näher an die Bande heran, damit niemand sonst in der Halle ihn hören konnte. „Es stimmt. Ich habe euch gestern angelogen. Ich war in jener Nacht tatsächlich noch in Rocky Beach. Und ja, ich habe diese Stirnlampe, das Isolierband und den Tee im Nachtmarkt gekauft.“</p>
+
+    <p>Peter verschränkte triumphierend die Arme vor der Brust. „Ha! Wusste ich es doch! Dann gibst du also zu, dass du das Phantom auf Rollen bist und Lauras Spind aufgebrochen hast!“</p>
+
+    <p>„Nein! Beim besten Willen nicht!“, beteuerte Julian und hob abwehrend beide Hände. „Ich schwöre euch, ich habe mit dem Spuk, dem schwarzen Mantel und mit Lauras Spind nicht das Geringste zu tun! Hört mir doch bitte zu! Mein Großonkel Elias Vance hat diese Halle im Jahr neunzehnhundertvierundsiebzig gebaut. In unserer Familie kursiert seit Jahrzehnten das Gerücht, dass er kurz vor seinem Tod ein wertvolles Erbstück irgendwo in den alten Wartungsgängen oder unter dem Parkett versteckt hat, bevor mein Vater sich mit den damaligen Teilhabern zerstritt.“</p>
+
+    <p>Justus zog aufmerksam die Augenbrauen hoch. „Und deshalb bist du kurz vor Mitternacht heimlich in die Halle geschlichen?“</p>
+
+    <p>„Ich wollte nur nach alten Bauplänen oder versteckten Klappen suchen, bevor Notar Sterling das Grundstück endgültig an irgendeinen Investor verkauft“, gab Julian kleinlaut zu. „Ich habe mir am Nachmittag heimlich einen Abdruck von Mr. Grumbles Nebenschlüssel gemacht und bin gegen halb zwölf durch den Seiteneingang hinein. Aber ich schwöre bei allem, was mir heilig ist: Kaum stand ich im dunklen Korridor, hörte ich plötzlich draußen auf der Bahn das unheimliche Surren von Rollschuhen und sah einen riesigen schwarzen Schatten über das Parkett gleiten! Diese Gestalt war viel massiger und schwerer als ich. Mir ist das Herz in die Hose gerutscht. Ich habe meine Stirnlampe ausgeschaltet, bin durch den Notausgang geflüchtet und habe dabei wohl den Kassenbon verloren.“</p>
+
+    <p>Justus tauschte einen langen, vielsagenden Blick mit Bob und Peter. Alles an Julians hastiger Beichte, sein ehrlicher Schrecken und die Tatsache, dass er sich ausgerechnet eine Leselampe gekauft hatte, um im Dunkeln nach alten Bauplänen zu suchen, passte plötzlich zusammen. Wenn Julian tatsächlich vor dem Phantom geflüchtet war, dann trieb der wahre Täter noch immer sein Unwesen in der Halle!</p>
+
+    <p>„Wir werden deine Angaben genau überprüfen, Julian“, erklärte Justus ernst. „Aber für den Moment rate ich dir dringend, keine nächtlichen Alleingänge mehr zu unternehmen. Das könnte schneller gefährlich werden, als dir lieb ist.“</p>
+
+    <div class="scene-break">• • •</div>
+
+    <p>Kaum hatten die drei Detektive sich von Julian verabschiedet und waren zurück in die Nähe der Musikloge geschlendert, als Laura mit strahlendem Gesicht an die Bande glitt. Sie trug einen weinroten Trainingspullover und hatte sich einen kleinen Tannenzweig an das Revers gesteckt.</p>
+
+    <p>„Hallo ihr drei!“, rief Laura fröhlich und wischte sich eine Haarsträhne aus der Stirn. „Mr. Higgins spielt gleich zum ersten Mal die neue Orchestermusik für meinen zweiten Kürteil ab. Wollt ihr zusehen? Ich habe die ganze Nacht an den Übergängen gefeilt!“</p>
+
+    <p>„Sehr gerne, Laura“, antwortete Bob und lehnte sich interessiert über das Geländer nahe des großen Mischpults, an dem Arthur Higgins gerade behutsam eine frisch bespielte Musikkassette in das schwere Deck schob und den Hauptregler für die Hallenlautsprecher nach oben drückte.</p>
+
+    <p>Doch statt der erwarteten festlichen Streicherklänge erfüllte plötzlich ein ohrenbetäubendes, statisches Knistern die gesamte Starlight Roller Rink. Laura zuckte mitten in ihrer Ausgangsposition erschrocken zusammen und hielt sich die Ohren zu, während Mr. Higgins hektisch an den Drehreglern hantierte.</p>
+
+    <p>„Was ist denn hier los?“, rief der Hallenbesitzer ratlos. „Das Band ist nagelneu! Warum kommt da kein einziger Ton Musik heraus?“</p>
+
+    <p>„Lassen Sie den Regler noch einen Moment oben, Mr. Higgins!“, rief Justus plötzlich und beugte sich weit über die Brüstung des Mischpults. „Hört ihr das, Kollegen? Hinter dem Rauschen verbirgt sich ein regelmäßiges akustisches Signal!“</p>
+
+    <p>Tatsächlich drang durch das Knacken der großen Deckenlautsprecher eine glasklare, rhythmische Abfolge aus kurzen und langen elektronischen Pieptönen, die sich zweimal hintereinander wiederholte, bevor ein leises Zischen ertönte und die Anlage mit einem dumpfen Ploppen verstummte.</p>
+
+    <p>Bob war bereits hinter das hölzerne Pult geklettert und leuchtete mit seiner Taschenlampe in den engen Zwischenraum hinter dem Hauptverstärker. „Hier unten! Seht euch das an! Jemand hat ein kleines schwarzes Funkempfängermodul mit Isolierband direkt an das Lautsprecherkabel geklemmt! Das Ding hat sich in die Frequenz der Hallenanlage eingeklinkt und eine abgefangene Funkbotschaft übertragen!“</p>
+
+    <p>Justus blickte blitzschnell hinüber zu Julian Vance, der drüben an der Bande stand, doch der junge Mann wirkte ebenso verblüfft und erschrocken wie alle anderen Läufer in der Halle. Und als Bob das kleine Funkmodul vorsichtig löste, zeigte sich auf der Rückseite ein winziges eingraviertes Symbol: keine Firma aus dem Elektronikhandel, sondern das feine Wappen einer alten Uhrmacherwerkstatt.</p>
+
+    <p>„Eine Botschaft im internationalen Morsealphabet“, murmelte Justus mit glänzenden Augen, während er seinen Notizblock zückte. „Jemand hat diese Nachricht kurz vor dem Zusammenbruch des Senders ausgestrahlt – oder sie sollte genau hier in der Halle empfangen werden. Komm, Bob, wir nehmen das Modul mit in den Aufenthaltsraum, spielen die aufgezeichnete Tonspur noch einmal langsam ab und übersetzen jedes einzelne Zeichen!“</p>
+  </div>
+
+  <!-- INTERACTIVE MORSE DECODER SECTION -->
+  <div id="investigation-section" class="investigation-zone">
+    <div class="zone-badge">Funk-Labor &amp; Morse-Decoder</div>
+    <h2>Abgefangener Funkspruch vom Mischpult</h2>
+    <p>Spielt die aufgezeichnete Tonspur des schwarzen Empfängermoduls ab (wahlweise im langsamen Hilfe-Modus) und übersetzt die 7 Morse-Buchstaben mithilfe der Tabelle darunter.</p>
+
+    <div class="radio-card">
+      <div class="radio-top">
+        <div class="radio-title">EMPFAENGER #06 • FREQUENZ 19.74 MHz</div>
+        <div class="signal-indicator">
+          <span>SIGNAL</span>
+          <div id="signal-led" class="signal-led"></div>
+        </div>
+      </div>
+
+      <div class="visual-tape">
+        <div id="morse-stream" class="visual-morse-stream">BEREIT ZUM ABSPIELEN</div>
+        <div id="morse-status" class="visual-hint">Kurz = • (Dit) &nbsp;|&nbsp; Lang = — (Dah) &nbsp;|&nbsp; 7 Buchstaben</div>
+      </div>
+
+      <div class="radio-controls">
+        <button type="button" class="btn-radio primary" onclick="playMorseMessage(false)">
+          ▶ Normal abspielen
+        </button>
+        <button type="button" class="btn-radio" onclick="playMorseMessage(true)">
+          🐢 Langsam (Hilfe)
+        </button>
+      </div>
+      <button type="button" id="btn-stop-morse" class="btn-stop-morse" onclick="stopMorsePlayback()">
+        ■ Wiedergabe stoppen
+      </button>
+    </div>
+
+    <!-- Morse Alphabet Reference -->
+    <div class="morse-table-box">
+      <button type="button" class="morse-table-toggle" onclick="toggleMorseTable()">
+        <span>📖 Bobs Morsecode-Tabelle (A–Z) einblenden</span>
+        <span id="table-arrow">▼</span>
+      </button>
+      <div id="morse-grid" class="morse-grid"></div>
+    </div>
+
+    <!-- Verification Terminal -->
+    <div class="terminal-box">
+      <h3>DETEKTIV-TERMINAL • FUNKSPRUCH-AUSWERTUNG TAG 6</h3>
+      <label for="morse-input">Wie lautet das 7-buchstabige Geheimwort aus dem Funkspruch?</label>
+      <input type="text" id="morse-input" maxlength="7" placeholder="• • • • • • •" autocomplete="off" />
+
+      <button type="button" class="btn-verify" onclick="checkMorseWord()">
+        🔓 Codewort prüfen &amp; Fallakte #06 öffnen
+      </button>
+
+      <div id="feedback-error" class="feedback-msg feedback-error"></div>
+
+      <div id="case-solved" class="case-solved">
+        <h4>FALLAKTE #06 FREIGESCHALTET – WORT BESTÄTIGT!</h4>
+        <p style="margin: 0 0 10px 0; font-size: 14.5px; color: #e8c652; font-family: 'Courier New', monospace; font-weight: bold;">
+          DECODIERTER FUNKSPRUCH: „WARNUNG“
+        </p>
+        <p style="margin: 0 0 10px 0; font-size: 14px;">
+          <strong>Justus zupft sich nachdenklich an der Unterlippe:</strong> „WARNUNG! Hört ihr das, Kollegen? Das Phantom sabotiert die Musikanlage nicht aus Bosheit, sondern will uns vor einer unmittelbaren Gefahr warnen! Und Julian Vance hat die Wahrheit gesagt – hinter den Kulissen der Starlight Roller Rink spielt jemand ein ganz anderes Spiel.“
+        </p>
+        <p style="margin: 0; font-size: 14px; color: #b8e994;">
+          <strong>Bob blickt auf die Uhr:</strong> „Es wird bereits dunkel draußen. Wir sollten Laura warnen, dass sie ihre Kostüme und Unterlagen heute Nacht nicht unbeaufsichtigt in der Umkleide lässt!“
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const MORSE_MAP = {
+    'A': '.-',   'B': '-...', 'C': '-.-.', 'D': '-..',  'E': '.',
+    'F': '..-.', 'G': '--.',  'H': '....', 'I': '..',   'J': '.---',
+    'K': '-.-',  'L': '.-..', 'M': '--',   'N': '-.',   'O': '---',
+    'P': '.--.', 'Q': '--.-', 'R': '.-.',  'S': '...',  'T': '-',
+    'U': '..-',  'V': '...-', 'W': '.--',  'X': '-..-', 'Y': '-.--',
+    'Z': '--..'
+  };
+
+  // Lösungswort: WARNUNG
+  // W = .-- | A = .- | R = .-. | N = -. | U = ..- | N = -. | G = --.
+  const SECRET_WORD = "WARNUNG";
+
+  let audioCtx = null;
+  let isBgPlaying = false;
+  let bgTimer = null;
+  let stepIndex = 0;
+
+  let isMorsePlaying = false;
+  let morseTimeouts = [];
+
+  function initAudio() {
+    if (!audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContext();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function playBgStep() {
+    if (!isBgPlaying || isMorsePlaying || !audioCtx) return;
+    const now = audioCtx.currentTime;
+
+    // Ruhige winterliche Nikolaus-Detektiv-Atmosphäre
+    const bassNotes = [110.0, 98.0, 87.31, 82.41, 110.0, 98.0, 73.42, 82.41];
+    const chimeNotes = [440.0, 523.25, 493.88, 392.0, 440.0, 587.33, 523.25, 493.88];
+    const idx = stepIndex % bassNotes.length;
+
+    const bass = audioCtx.createOscillator();
+    const bassGain = audioCtx.createGain();
+    bass.type = 'sine';
+    bass.frequency.setValueAtTime(bassNotes[idx], now);
+    bassGain.gain.setValueAtTime(0.001, now);
+    bassGain.gain.linearRampToValueAtTime(0.045, now + 0.3);
+    bassGain.gain.exponentialRampToValueAtTime(0.001, now + 2.1);
+    bass.connect(bassGain);
+    bassGain.connect(audioCtx.destination);
+    bass.start(now);
+    bass.stop(now + 2.2);
+
+    if (stepIndex % 2 === 0) {
+      const chime = audioCtx.createOscillator();
+      const chimeGain = audioCtx.createGain();
+      chime.type = 'triangle';
+      chime.frequency.setValueAtTime(chimeNotes[idx], now);
+      chimeGain.gain.setValueAtTime(0.001, now);
+      chimeGain.gain.linearRampToValueAtTime(0.018, now + 0.08);
+      chimeGain.gain.exponentialRampToValueAtTime(0.0005, now + 1.8);
+      chime.connect(chimeGain);
+      chimeGain.connect(audioCtx.destination);
+      chime.start(now);
+      chime.stop(now + 1.9);
+    }
+    stepIndex++;
+  }
+
+  function startBgMusic() {
+    if (bgTimer) clearInterval(bgTimer);
+    playBgStep();
+    bgTimer = setInterval(playBgStep, 2200);
+  }
+
+  function updateAudioUI() {
+    const dot = document.getElementById('pulse-dot');
+    const label = document.getElementById('audio-label');
+    const btn = document.getElementById('toggle-audio-btn');
+    if (isMorsePlaying) {
+      dot.classList.remove('muted');
+      label.textContent = 'Ton: Morse-Funkspruch aktiv';
+      btn.textContent = 'Ton aus';
+    } else if (isBgPlaying) {
+      dot.classList.remove('muted');
+      label.textContent = 'Ton: Winter-Detektiv-Atmosphäre';
+      btn.textContent = 'Ton aus';
+    } else {
+      dot.classList.add('muted');
+      label.textContent = 'Ton: Ausgeschaltet';
+      btn.textContent = 'Ton ein';
+    }
+  }
+
+  function startExperience(withSound) {
+    document.getElementById('audio-overlay').style.display = 'none';
+    if (withSound) {
+      initAudio();
+      isBgPlaying = true;
+      startBgMusic();
+    }
+    updateAudioUI();
+  }
+
+  function toggleAudio() {
+    if (!isBgPlaying && !isMorsePlaying) {
+      initAudio();
+      isBgPlaying = true;
+      startBgMusic();
+    } else {
+      stopMorsePlayback();
+      isBgPlaying = false;
+      if (bgTimer) clearInterval(bgTimer);
+    }
+    updateAudioUI();
+  }
+
+  function playTone(durationMs) {
+    if (!audioCtx) initAudio();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(680, now);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.18, now + 0.01);
+    gain.gain.setValueAtTime(0.18, now + (durationMs / 1000) - 0.015);
+    gain.gain.linearRampToValueAtTime(0.0001, now + (durationMs / 1000));
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + (durationMs / 1000) + 0.02);
+  }
+
+  function stopMorsePlayback() {
+    morseTimeouts.forEach(t => clearTimeout(t));
+    morseTimeouts = [];
+    isMorsePlaying = false;
+    document.getElementById('signal-led').classList.remove('active');
+    document.getElementById('btn-stop-morse').style.display = 'none';
+    updateAudioUI();
+  }
+
+  function playMorseMessage(slowMode) {
+    initAudio();
+    stopMorsePlayback();
+    isMorsePlaying = true;
+    updateAudioUI();
+
+    const led = document.getElementById('signal-led');
+    const streamEl = document.getElementById('morse-stream');
+    const statusEl = document.getElementById('morse-status');
+    const stopBtn = document.getElementById('btn-stop-morse');
+
+    stopBtn.style.display = 'block';
+    streamEl.textContent = '';
+    statusEl.textContent = slowMode ? 'Wiedergabe: Langsam (Hilfe-Modus)...' : 'Wiedergabe: Originalgeschwindigkeit...';
+
+    const dotMs = slowMode ? 240 : 130;
+    const dashMs = dotMs * 3;
+    const symbolGap = dotMs;
+    const letterGap = dotMs * 4.5;
+
+    let timeOffset = 250;
+    const letters = SECRET_WORD.split('');
+
+    letters.forEach((ch, lIdx) => {
+      const code = MORSE_MAP[ch];
+      const symbols = code.split('');
+
+      symbols.forEach((sym) => {
+        const dur = sym === '.' ? dotMs : dashMs;
+        const charToDraw = sym === '.' ? '•' : '—';
+
+        const tOn = setTimeout(() => {
+          playTone(dur);
+          led.classList.add('active');
+          streamEl.textContent += charToDraw;
+        }, timeOffset);
+
+        const tOff = setTimeout(() => {
+          led.classList.remove('active');
+        }, timeOffset + dur);
+
+        morseTimeouts.push(tOn, tOff);
+        timeOffset += dur + symbolGap;
+      });
+
+      if (lIdx < letters.length - 1) {
+        const tSpace = setTimeout(() => {
+          streamEl.textContent += ' / ';
+        }, timeOffset + (letterGap / 2));
+        morseTimeouts.push(tSpace);
+        timeOffset += letterGap;
+      }
+    });
+
+    const tEnd = setTimeout(() => {
+      isMorsePlaying = false;
+      led.classList.remove('active');
+      stopBtn.style.display = 'none';
+      statusEl.textContent = 'Übertragung beendet • 7 Buchstaben getrennt durch /';
+      updateAudioUI();
+    }, timeOffset + 300);
+    morseTimeouts.push(tEnd);
+  }
+
+  function initMorseTable() {
+    const grid = document.getElementById('morse-grid');
+    Object.keys(MORSE_MAP).forEach(letter => {
+      const cell = document.createElement('div');
+      cell.className = 'morse-cell';
+      const pretty = MORSE_MAP[letter].replace(/\./g, '•').replace(/-/g, '—');
+      cell.innerHTML = `<strong>${letter}</strong><span>${pretty}</span>`;
+      grid.appendChild(cell);
+    });
+  }
+
+  function toggleMorseTable() {
+    const grid = document.getElementById('morse-grid');
+    const arrow = document.getElementById('table-arrow');
+    grid.classList.toggle('open');
+    arrow.textContent = grid.classList.contains('open') ? '▲' : '▼';
+  }
+
+  function checkMorseWord() {
+    const inp = document.getElementById('morse-input');
+    const errBox = document.getElementById('feedback-error');
+    const solvedBox = document.getElementById('case-solved');
+    const val = inp.value.replace(/[^a-zA-Z]/g, '').toUpperCase();
+
+    errBox.style.display = 'none';
+
+    if (!val) {
+      errBox.textContent = 'Bob hält seinen Block bereit: „Gib zuerst das 7-buchstabige Codewort aus dem Funkspruch ein!“';
+      errBox.style.display = 'block';
+      return;
+    }
+
+    if (val !== SECRET_WORD) {
+      errBox.textContent = 'Justus schüttelt den Kopf: „Noch nicht ganz richtig! Nutze den Button ‚Langsam (Hilfe)‘, schau auf die Striche (/) zwischen den 7 Buchstaben und vergleiche sie mit Bobs Morse-Tabelle.“';
+      errBox.style.display = 'block';
+      return;
+    }
+
+    if (audioCtx) {
+      [523.25, 659.25, 783.99].forEach((f, i) => {
+        setTimeout(() => {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        }, i * 110);
+      });
+    }
+
+    inp.disabled = true;
+    solvedBox.style.display = 'block';
+    setTimeout(() => {
+      solvedBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 120);
+  }
+
+  initMorseTable();
+</script>
+</body>
+</html>

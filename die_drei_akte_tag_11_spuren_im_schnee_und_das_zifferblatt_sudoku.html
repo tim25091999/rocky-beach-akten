@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Die drei ??? – Akte Tag 11: Spuren im Schnee und das Zifferblatt-Sudoku</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy: {
+            950: '#0b111a',
+            900: '#131c28',
+            850: '#172233',
+            800: '#1d2b40',
+            700: '#2a3d59',
+          },
+          gold: {
+            400: '#ebd070',
+            500: '#d4af37',
+            600: '#b59124',
+          },
+          detective: {
+            red: '#e74c3c',
+            blue: '#3498db',
+          }
+        },
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          serif: ['Lora', 'Georgia', 'serif'],
+          mono: ['JetBrains Mono', 'monospace'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  /* Custom refinements for Sudoku 2x3 block borders and touch responsiveness */
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background-color: #131c28;
+    color: #eef3f8;
+  }
+  .sudoku-board {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    border: 3px solid #d4af37;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #0d141e;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  }
+  .s-cell {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-right: 1px solid #2a3d59;
+    border-bottom: 1px solid #2a3d59;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s ease;
+  }
+  .s-cell:nth-child(6n) {
+    border-right: none;
+  }
+  .s-cell:nth-child(n+31) {
+    border-bottom: none;
+  }
+  /* Thick vertical divider between col 2 and col 3 (0-indexed) */
+  .s-cell.block-right {
+    border-right: 3px solid #d4af37 !important;
+  }
+  /* Thick horizontal dividers after row 1 and row 3 (0-indexed) */
+  .s-cell.block-bottom {
+    border-bottom: 3px solid #d4af37 !important;
+  }
+  .s-cell.given {
+    background-color: rgba(255, 255, 255, 0.05);
+    cursor: default;
+  }
+  .s-cell.selected {
+    background-color: rgba(52, 152, 219, 0.34) !important;
+    box-shadow: inset 0 0 0 2px #74b9ff;
+  }
+  .s-cell.conflict {
+    background-color: rgba(231, 76, 60, 0.28) !important;
+  }
+  /* Target cell subtle highlights */
+  .s-cell.target-A { background-color: rgba(231, 76, 60, 0.18); }
+  .s-cell.target-B { background-color: rgba(46, 204, 113, 0.18); }
+  .s-cell.target-C { background-color: rgba(52, 152, 219, 0.20); }
+  .s-cell.target-D { background-color: rgba(241, 196, 15, 0.20); }
+  .s-cell.target-E { background-color: rgba(155, 89, 182, 0.22); }
+
+  .cell-badge {
+    position: absolute;
+    top: 2px;
+    left: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body class="bg-navy-900 text-slate-100 antialiased selection:bg-gold-500 selection:text-navy-950">
+
+  <!-- Audio Start Overlay -->
+  <div id="audio-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-navy-950/95 px-6 text-center backdrop-blur-md">
+    <div class="font-mono text-4xl font-extrabold tracking-[0.35em] mb-3">
+      <span class="text-white">?</span><span class="text-detective-red">?</span><span class="text-detective-blue">?</span>
+    </div>
+    <div class="inline-block rounded-full border border-gold-500/40 bg-gold-500/10 px-3 py-1 font-mono text-xs font-bold uppercase tracking-widest text-gold-400 mb-3">
+      Adventskalender • 11. Dezember
+    </div>
+    <h1 class="font-sans text-2xl sm:text-3xl font-extrabold text-white mb-2">
+      Ermittlungsakte Tag 11
+    </h1>
+    <p class="font-sans text-sm sm:text-base text-slate-300 max-w-md mb-7 leading-relaxed">
+      Kapitel 11: Spuren im Schnee und das Zifferblatt-Sudoku<br>
+      <span class="text-slate-400 text-xs">Starlight Roller Rink &amp; Zentrale auf dem Schrottplatz, Rocky Beach</span>
+    </p>
+    <button type="button" onclick="startExperience(true)" class="w-full max-w-xs rounded-xl bg-gradient-to-r from-amber-600 via-gold-500 to-gold-400 px-6 py-4 font-sans text-base font-extrabold text-navy-950 shadow-lg shadow-gold-500/25 transition active:scale-95">
+      🔊 Akte mit Ton öffnen
+    </button>
+    <button type="button" onclick="startExperience(false)" class="mt-3 w-full max-w-xs rounded-xl border border-navy-700 bg-navy-850/70 px-5 py-2.5 font-sans text-xs font-semibold text-slate-300 transition hover:border-slate-500 active:scale-95">
+      Lautlos fortfahren
+    </button>
+  </div>
+
+  <!-- Sticky Top Audio & Progress Bar -->
+  <header class="sticky top-0 z-40 border-b border-navy-700/80 bg-navy-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-3xl items-center justify-between px-4 py-2.5">
+      <div class="flex items-center gap-2.5">
+        <span class="font-mono text-sm font-extrabold tracking-widest">
+          <span class="text-white">?</span><span class="text-detective-red">?</span><span class="text-detective-blue">?</span>
+        </span>
+        <span class="h-3.5 w-px bg-navy-700"></span>
+        <div class="flex items-center gap-2 text-xs text-slate-300 font-sans">
+          <span id="pulse-dot" class="inline-block h-2 w-2 rounded-full bg-slate-500"></span>
+          <span id="audio-label">Ton: Ausgeschaltet</span>
+        </div>
+      </div>
+      <button type="button" id="toggle-audio-btn" onclick="toggleAudio()" class="rounded-lg border border-navy-700 bg-navy-800 px-3 py-1.5 font-sans text-xs font-semibold text-slate-200 transition hover:border-gold-500/60 active:scale-95">
+        Ton einschalten
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="mx-auto max-w-3xl px-4 sm:px-6 pt-6 pb-20">
+
+    <!-- Chapter Header Card -->
+    <section class="mb-8 rounded-2xl border border-gold-500/40 border-l-4 border-l-detective-blue bg-gradient-to-br from-navy-850 to-navy-800 p-5 sm:p-7 shadow-2xl">
+      <div class="font-mono text-xs font-bold uppercase tracking-widest text-gold-400 mb-2">
+        TAG 11 • 11. DEZEMBER
+      </div>
+      <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-white leading-snug mb-2">
+        Kapitel 11: Spuren im Schnee und das Zifferblatt-Sudoku
+      </h1>
+      <p class="font-serif italic text-sm text-slate-300">
+        Ort: Starlight Roller Rink und Zentrale auf dem Schrottplatz, Rocky Beach
+      </p>
+    </section>
+
+    <!-- Extended Hyphen-Free Story Prose -->
+    <article class="font-serif text-base sm:text-[17.5px] leading-[1.78] text-slate-200 space-y-5">
+      <p>
+        Ein dichter, lautloser Schneefall hatte über Nacht die gesamte Küste von Rocky Beach unter einer unberührten weißen Decke begraben. Als Justus Jonas, Peter Shaw und Bob Andrews am frühen Morgen des elften Dezembers mit Bobs gelbem Volkswagen Käfer auf den verschneiten Vorplatz der Starlight Roller Rink einbogen, knirschten die Reifen tief im frisch gefallenen Pulverschnee. Noch hingen graue Winterwolken tief über den Palmen, doch vom Pazifik her schob ein kalter Morgenwind bereits die ersten hellen Lichtstreifen durch die Wolkendecke.
+      </p>
+
+      <p>
+        Noch bevor Peter die Beifahrertür vollständig geöffnet hatte, wurde die gläserne Eingangstür der Rollschuhbahn von innen aufgestoßen. Laura eilte den drei Detektiven über den verschneiten Gehweg entgegen. Sie trug ihre dicke dunkelblaue Winterjacke über dem Trainingspullover, ihr Atem bildete kleine weiße Wölkchen in der frostigen Morgenluft, und in ihren Augen lag eine Mischung aus Empörung und tiefer Besorgnis.
+      </p>
+
+      <p>
+        „Justus! Bob! Peter! Gott sei Dank seid ihr schon hier!“, rief Laura atemlos, als sie den gelben Käfer erreichte. „Jemand ist heute Nacht wieder in den Umkleidetrakt eingedrungen und hat mein Trainingsfach aufgebrochen! Diesmal wurde meine gesamte Trainingsmappe mit den rekonstruierten Laufwegen meiner Weihnachtskür gestohlen!“
+      </p>
+
+      <p>
+        Justus runzelte nachdenklich die Stirn und warf seinen beiden Kollegen einen vielsagenden Blick zu. Erst gestern hatten sie in Hollywood den Bühnenbildner Walter Vance aufgesucht, den zurückgezogen lebenden Cousin des skrupellosen Immobilienmaklers Victor Vance. Walter hatte ihnen offen gestanden, dass er selbst hinter der schattenhaften Gestalt im schwarzen Mantel steckte, um das Lebenswerk seines Großvaters Elias Vance vor Victors Abrissbaggern zu schützen. Gleichzeitig hatte Walter ihnen aber hoch und heilig versichert, dass er Lauras Kürunterlagen niemals angerührt hatte.
+      </p>
+
+      <p>
+        „Beruhige dich zuerst einmal, Laura“, sagte Justus mit ruhiger, konzentrierter Stimme. „Wann genau bist du heute Morgen an der Halle eingetroffen, und wem bist du auf dem Gelände bereits begegnet?“
+      </p>
+
+      <p>
+        „Ich bin vor kaum zehn Minuten angekommen“, berichtete Laura und strich sich eine Haarsträhne aus der Stirn. „Als ich den Korridor zu den Spinden betrat, stand die Tür zu meinem Fach sperrangelweit offen. Und das Merkwürdigste ist: Mr. Higgins kam mir kurz darauf mit einer großen Thermoskanne aus dem Hinterhof entgegen und behauptete steif und fest, seit gestern Abend habe niemand mehr das Gebäude betreten! Dabei habe ich meine Mappe gestern Nachmittag selbst noch sicher eingeschlossen!“
+      </p>
+
+      <p>
+        Peter zog aufmerksam die Augenbrauen hoch und blickte zum schmalen eisernen Seitentor hinüber, das am Ende der Backsteinmauer in den verschneiten Hinterhof führte. „Mr. Higgins kam aus dem Hinterhof? Sehen wir uns diesen Hof doch sofort einmal genauer an, Kollegen! Bei dem frischen Neuschnee von heute Nacht müsste man jeden einzelnen Schritt ganz deutlich erkennen können!“
+      </p>
+
+      <div class="py-3 text-center font-mono text-lg font-bold tracking-[0.6em] text-gold-500">
+        • • •
+      </div>
+
+      <p>
+        Gemeinsam schritten die drei Fragezeichen an der Längsseite der Starlight Roller Rink entlang bis zum schmalen eisernen Tor des Hinterhofs. Hinter dem Gebäude befanden sich der alte hölzerne Geräteschuppen, die großen hölzernen Abfallcontainer sowie mehrere ausrangierte Kassenhäuschen, die unter hohen weißen Schneehauben lagen. Kaum hatte Justus das Tor vorsichtig aufgeschoben, blieb er wie angewurzelt stehen.
+      </p>
+
+      <p>
+        „Seht euch das an!“, flüsterte der Erste Detektiv und deutete mit ausgestrecktem Zeigefinger auf die makellose weiße Schneedecke zwischen der metallenen Seitentür der Halle und den hölzernen Abfallcontainern. „Hier führt eine frische Spur aus schweren, tief profilierten Arbeitsstiefeln direkt vom Seiteneingang herüber zum alten Geräteschuppen und weiter bis hinter die großen Container!“
+      </p>
+
+      <p>
+        Bob kniete sich sofort neben den deutlichsten Abdruck in den Schnee und maß die Länge behutsam mit seinem Taschenlineal aus. „Schuhgröße dreiundvierzig, ein grobes, diagonal verlaufendes Sohlenprofil. Aber sieh mal hier daneben, Justus: Direkt hinter dem zweiten Abfallcontainer hat jemand im Schnee gekniet und an der unteren Holzverkleidung des Schuppens hantiert!“
+      </p>
+
+      <p>
+        Ohne zu zögern bückte sich Peter, schob den locker aufgeworfenen Schnee mit seinen behandschuhten Händen beiseite und tastete die verwitterten Holzbretter am Sockel des Geräteschuppens ab. Plötzlich gab eines der unteren Bretter unter seinem Druck leise knarrend nach. Dahinter kam eine schmale Nische zum Vorschein, in der eine flache, wetterfeste Stahlkassette verborgen lag.
+      </p>
+
+      <p>
+        Vorsichtig zog der Zweite Detektiv die kalte Metallkassette aus ihrem Versteck hervor. Sie war nicht verschlossen, sondern lediglich mit einem kräftigen Schnappverschluss gesichert. Als Justus den Deckel anhob, fanden die drei Detektive darin zwar nicht Lauras gesamte Trainingsmappe, wohl aber zwei höchst aufschlussreiche Beweisstücke: Zum einen ein vergilbtes, abgerissenes Eckstück einer Lieferquittung vom Gebrauchtwarencenter meines Onkels Titus Jonas aus dem vergangenen Sommer, auf dem mit rotem Stift mehrere Ersatzteile für mechanische Achsen notiert waren. Und zum anderen eine gravierte Messingplatte mit einem sechsteiligen Zahlengitter sowie eine kleine weiße Koordinatenkarte mit fünf farbig markierten Zielfeldern.
+      </p>
+
+      <p>
+        „Eine Lieferquittung vom Schrottplatz meines Onkels Titus?“, rief Justus verblüfft und betrachtete das Papierstück ungläubig. „Wie kommt ein Abrechnungsschein unseres eigenen Gebrauchtwarencenters in eine versteckte Stahlkassette hinter der Starlight Roller Rink? Und warum hat Mr. Higgins vorhin behauptet, niemand sei heute Nacht im Hinterhof gewesen, obwohl diese Stiefelspuren eindeutig aus dem Seiteneingang der Halle kommen?“
+      </p>
+
+      <p>
+        Bob schob seine Brille zurecht und leuchtete mit seiner kleinen Taschenlampe auf die gravierten Ziffern der Messingplatte. „Offenbar wollte der Dieb den genauen Lagerort oder das Versteck festhalten, wohin er die gestohlenen Unterlagen und ausgebauten Teile gebracht hat, ohne dass ein Außenstehender den Namen sofort lesen kann, Justus! Seht euch diese Koordinatenkarte an: Wenn wir das Zahlengitter auf der Messingplatte lösen, verraten uns die fünf markierten Felder sowohl eine fünfstellige Archivkennung als auch ein fünfstelliges Zielwort!“
+      </p>
+
+      <div class="py-3 text-center font-mono text-lg font-bold tracking-[0.6em] text-gold-500">
+        • • •
+      </div>
+
+      <p>
+        Um kein unnötiges Aufsehen zu erregen und weder Arthur Higgins noch Notar Sterling vorzeitig zu warnen, verstauten die drei Detektive die Stahlkassette sicher in Bobs Umhängetasche und kehrten sofort in ihre geheime Zentrale auf dem Schrottplatz zurück. Im Inneren des Wohnwagens knisterte der kleine elektrische Heizlüfter, während Justus die gravierte Messingplatte und die Koordinatenkarte nebeneinander unter die helle Schreibtischlampe legte.
+      </p>
+
+      <p>
+        „Es handelt sich um ein klassisches Zifferblatt Sudoku mit sechs mal sechs Feldern und sechs rechteckigen Teilblöcken“, erklärte Justus und zupfte sich nachdenklich an der Unterlippe. „In jeder der sechs waagerechten Zeilen, in jeder der sechs senkrechten Spalten und in jedem der sechs umrandeten Blöcke darf jede Ziffer von eins bis sechs genau einmal vorkommen.“
+      </p>
+
+      <p>
+        Peter beugte sich über den Schreibtisch und deutete auf die fünf farbig hinterlegten Zielfelder auf der Platte, die mit den Buchstaben A bis E gekennzeichnet waren. „Und sobald wir alle sechsunddreißig Felder logisch ausgefüllt haben, liefern uns die fünf markierten Ziffern in der Reihenfolge von A bis E sowohl den fünfstelligen Zahlencode als auch über die Matrixkarte das gesuchte Zielwort!“
+      </p>
+
+      <p>
+        „Ganz genau, Zweiter“, stimmte Bob zu und hielt seinen gespitzten Bleistift über seinen Spiralblock bereit. „Nehmen wir uns Zeile für Zeile und Block für Block vor. Dieses Rätsel verlangt höchste Konzentration, aber wenn wir die Messingplatte knacken, wissen wir sofort, wohin die Spur im Schnee wirklich führt!“
+      </p>
+    </article>
+
+    <!-- Interactive Puzzle Section -->
+    <section id="investigation-section" class="mt-12 border-t-2 border-dashed border-gold-500/45 pt-8 font-sans">
+      <div class="inline-flex items-center gap-2 rounded-md border border-detective-blue/45 bg-detective-blue/15 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-sky-300 mb-3">
+        Beweislabor • Zifferblatt-Sudoku &amp; Koordinaten-Matrix
+      </div>
+      <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white mb-2">
+        Die gravierte Messingplatte aus dem Hinterhof
+      </h2>
+      <p class="text-sm text-slate-300 mb-6 leading-relaxed">
+        Löst das <strong class="text-white">6×6-Zifferblatt-Sudoku</strong>: In jeder Zeile, jeder Spalte und jedem <strong class="text-white">2×3-Block</strong> müssen die Ziffern <strong class="text-gold-400">1 bis 6</strong> jeweils genau einmal vorkommen. Übertragt anschließend die Ziffern der fünf markierten Zielfelder <strong class="text-white">A, B, C, D, E</strong> in die Koordinaten-Matrix darunter.
+      </p>
+
+      <!-- Interactive 6x6 Sudoku Card -->
+      <div class="rounded-2xl border border-gold-500/45 bg-gradient-to-b from-navy-850 to-navy-950 p-4 sm:p-6 shadow-2xl mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3 mb-5">
+          <div class="font-mono text-xs sm:text-sm font-bold text-gold-400">
+            ASSERVAT #11 • 6×6-ZIFFERBLATT-GITTER
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="checkBoardConsistency()" class="rounded-lg border border-sky-500/40 bg-sky-500/15 px-3 py-1.5 text-xs font-semibold text-sky-300 transition hover:bg-sky-500/25 active:scale-95">
+              Regel-Check
+            </button>
+            <button type="button" onclick="resetUserGrid()" class="rounded-lg border border-navy-700 bg-navy-800 px-3 py-1.5 text-xs font-semibold text-slate-300 transition hover:border-slate-500 active:scale-95">
+              Zurücksetzen
+            </button>
+          </div>
+        </div>
+
+        <!-- 6x6 Grid -->
+        <div id="sudoku-board" class="sudoku-board mx-auto max-w-[360px]"></div>
+
+        <!-- Mobile-Friendly Touch Keypad -->
+        <div class="mx-auto mt-5 max-w-[360px]">
+          <div class="text-center font-mono text-[11px] text-slate-400 mb-2">
+            Tippe ein freies Feld an und wähle eine Ziffer (oder nutze die Tastatur):
+          </div>
+          <div class="grid grid-cols-7 gap-1.5">
+            <button type="button" onclick="inputDigit(1)" class="rounded-lg border border-navy-700 bg-navy-800 py-2.5 font-mono text-base font-extrabold text-white shadow transition hover:border-gold-500 active:scale-95">1</button>
+            <button type="button" onclick="inputDigit(2)" class="rounded-lg border border-navy-700 bg-navy-800 py-2.5 font-mono text-base font-extrabold text-white shadow transition hover:border-gold-500 active:scale-95">2</button>
+            <button type="button" onclick="inputDigit(3)" class="rounded-lg border border-navy-700 bg-navy-800 py-2.5 font-mono text-base font-extrabold text-white shadow transition hover:border-gold-500 active:scale-95">3</button>
+            <button type="button" onclick="inputDigit(4)" class="rounded-lg border border-navy-700 bg-navy-800 py-2.5 font-mono text-base font-extrabold text-white shadow transition hover:border-gold-500 active:scale-95">4</button>
+            <button type="button" onclick="inputDigit(5)" class="rounded-lg border border-navy-700 bg-navy-800 py-2.5 font-mono text-base font-extrabold text-white shadow transition hover:border-gold-500 active:scale-95">5</button>
+            <button type="button" onclick="inputDigit(6)" class="rounded-lg border border-navy-700 bg-navy-800 py-2.5 font-mono text-base font-extrabold text-white shadow transition hover:border-gold-500 active:scale-95">6</button>
+            <button type="button" onclick="inputDigit(0)" class="rounded-lg border border-detective-red/40 bg-detective-red/15 py-2.5 font-mono text-sm font-bold text-rose-300 shadow transition hover:bg-detective-red/25 active:scale-95" title="Feld löschen">⌫</button>
+          </div>
+        </div>
+
+        <!-- Target Legend -->
+        <div class="mt-5 flex flex-wrap justify-center gap-2 font-mono text-[11px]">
+          <span class="rounded-md border border-rose-500/40 bg-rose-500/15 px-2.5 py-1 text-rose-300">A: Zeile 1, Spalte 2</span>
+          <span class="rounded-md border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 text-emerald-300">B: Zeile 4, Spalte 5</span>
+          <span class="rounded-md border border-sky-500/40 bg-sky-500/15 px-2.5 py-1 text-sky-300">C: Zeile 3, Spalte 4</span>
+          <span class="rounded-md border border-amber-500/40 bg-amber-500/15 px-2.5 py-1 text-amber-200">D: Zeile 5, Spalte 3</span>
+          <span class="rounded-md border border-purple-500/40 bg-purple-500/15 px-2.5 py-1 text-purple-300">E: Zeile 3, Spalte 6</span>
+        </div>
+
+        <div id="grid-status-banner" class="mt-4 hidden rounded-lg border px-3 py-2 text-center text-xs font-semibold"></div>
+      </div>
+
+      <!-- Coordinate Matrix Card (Parchment Look) -->
+      <div class="mb-6 rounded-2xl border-2 border-[#b5a37e] bg-[#f4ebd3] p-4 sm:p-5 text-[#1c1915] shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#1c1915] pb-2 mb-3 font-mono">
+          <strong class="text-xs sm:text-sm uppercase tracking-wide">Koordinaten-Matrix aus der Stahlkassette</strong>
+          <span class="text-[11px] text-[#5c4e3c]">Ass. #11-B</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse bg-[#fffdf7] font-mono text-xs sm:text-sm text-center">
+            <thead>
+              <tr class="bg-[#e6d8b5] text-[#1c1915]">
+                <th class="border border-[#9c8a65] py-2 px-2">Zielfeld</th>
+                <th class="border border-[#9c8a65] py-2 px-2">Ziffer 1</th>
+                <th class="border border-[#9c8a65] py-2 px-2">Ziffer 2</th>
+                <th class="border border-[#9c8a65] py-2 px-2">Ziffer 3</th>
+                <th class="border border-[#9c8a65] py-2 px-2">Ziffer 4</th>
+                <th class="border border-[#9c8a65] py-2 px-2">Ziffer 5</th>
+                <th class="border border-[#9c8a65] py-2 px-2">Ziffer 6</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="border border-[#9c8a65] py-1.5 font-bold bg-[#f7efd9]">Feld A</td>
+                <td class="border border-[#9c8a65] py-1.5">S</td>
+                <td class="border border-[#9c8a65] py-1.5">T</td>
+                <td class="border border-[#9c8a65] py-1.5">R</td>
+                <td class="border border-[#9c8a65] py-1.5 font-bold">W</td>
+                <td class="border border-[#9c8a65] py-1.5">K</td>
+                <td class="border border-[#9c8a65] py-1.5">P</td>
+              </tr>
+              <tr>
+                <td class="border border-[#9c8a65] py-1.5 font-bold bg-[#f7efd9]">Feld B</td>
+                <td class="border border-[#9c8a65] py-1.5">O</td>
+                <td class="border border-[#9c8a65] py-1.5 font-bold">A</td>
+                <td class="border border-[#9c8a65] py-1.5">E</td>
+                <td class="border border-[#9c8a65] py-1.5">I</td>
+                <td class="border border-[#9c8a65] py-1.5">U</td>
+                <td class="border border-[#9c8a65] py-1.5">L</td>
+              </tr>
+              <tr>
+                <td class="border border-[#9c8a65] py-1.5 font-bold bg-[#f7efd9]">Feld C</td>
+                <td class="border border-[#9c8a65] py-1.5">M</td>
+                <td class="border border-[#9c8a65] py-1.5">B</td>
+                <td class="border border-[#9c8a65] py-1.5">N</td>
+                <td class="border border-[#9c8a65] py-1.5">D</td>
+                <td class="border border-[#9c8a65] py-1.5">F</td>
+                <td class="border border-[#9c8a65] py-1.5 font-bold">G</td>
+              </tr>
+              <tr>
+                <td class="border border-[#9c8a65] py-1.5 font-bold bg-[#f7efd9]">Feld D</td>
+                <td class="border border-[#9c8a65] py-1.5 font-bold">E</td>
+                <td class="border border-[#9c8a65] py-1.5">H</td>
+                <td class="border border-[#9c8a65] py-1.5">R</td>
+                <td class="border border-[#9c8a65] py-1.5">S</td>
+                <td class="border border-[#9c8a65] py-1.5">T</td>
+                <td class="border border-[#9c8a65] py-1.5">V</td>
+              </tr>
+              <tr>
+                <td class="border border-[#9c8a65] py-1.5 font-bold bg-[#f7efd9]">Feld E</td>
+                <td class="border border-[#9c8a65] py-1.5">L</td>
+                <td class="border border-[#9c8a65] py-1.5">Z</td>
+                <td class="border border-[#9c8a65] py-1.5">K</td>
+                <td class="border border-[#9c8a65] py-1.5">M</td>
+                <td class="border border-[#9c8a65] py-1.5 font-bold">N</td>
+                <td class="border border-[#9c8a65] py-1.5">P</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-3 rounded-lg border-l-4 border-[#8b1e16] bg-[#fffdf7] p-3 text-xs sm:text-sm leading-relaxed text-[#2c241b]">
+          <strong class="text-[#8b1e16]">AUSWERTUNG:</strong><br>
+          1. Der <strong>5-stellige Zahlen-Code</strong> besteht aus den Sudoku-Ziffern der Felder <strong>A – B – C – D – E</strong> in genau dieser Reihenfolge.<br>
+          2. Lies in der Matrix für jedes Feld (A bis E) den Buchstaben unter der jeweiligen Sudoku-Ziffer ab, um das <strong>5-buchstabige Zielwort</strong> zu erhalten!
+        </div>
+      </div>
+
+      <!-- 3-Stage Progressive Hint System -->
+      <div class="mb-6 rounded-2xl border border-navy-700 bg-navy-850/90 p-4 sm:p-5">
+        <div class="text-xs sm:text-sm font-bold text-gold-400 mb-3">
+          💡 Detektiv-Hilfe (3-Stufen-Tippsystem bei Bedarf)
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button type="button" id="hint-btn-1" onclick="toggleHint(1)" class="rounded-xl border border-navy-700 bg-navy-800 px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-gold-500/50 active:scale-95">
+            Tipp 1: Bobs Einstieg
+          </button>
+          <button type="button" id="hint-btn-2" onclick="toggleHint(2)" class="rounded-xl border border-navy-700 bg-navy-800 px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-gold-500/50 active:scale-95">
+            Tipp 2: Peters Zielwerte
+          </button>
+          <button type="button" id="hint-btn-3" onclick="toggleHint(3)" class="rounded-xl border border-navy-700 bg-navy-800 px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-gold-500/50 active:scale-95">
+            Tipp 3: Justus' Lösung
+          </button>
+        </div>
+
+        <div id="hint-box-1" class="mt-3 hidden rounded-xl border-l-4 border-gold-500 bg-navy-950/90 p-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+          <strong class="text-gold-400">Tipp 1 (Bob Andrews):</strong> Betrachte zuerst den <strong>oberen linken 2×3-Block</strong> (Zeilen 1–2, Spalten 1–3). Dort stehen bereits 1, 5 und 6. In Zeile 2 fehlen noch 2, 4 und die 1. Da in Spalte 1 schon eine 1 und eine 3 stehen und in Spalte 4 schon eine 3 steht, kannst du <strong>Feld A (Zeile 1, Spalte 2)</strong> über Spalte 2 (wo schon 5, 1, 2 und 3 stehen – es fehlen nur 4 und 6!) sofort auf <strong>4</strong> festlegen, weil die 6 bereits im oberen linken Block steht!
+        </div>
+
+        <div id="hint-box-2" class="mt-3 hidden rounded-xl border-l-4 border-gold-500 bg-navy-950/90 p-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+          <strong class="text-gold-400">Tipp 2 (Peter Shaw):</strong> Wenn du das 6×6-Sudoku vollständig gelöst hast, stehen in den fünf farbigen Zielfeldern folgende Ziffern:<br>
+          • <strong>Feld A</strong> = <strong>4</strong> &nbsp;|&nbsp; <strong>Feld B</strong> = <strong>2</strong> &nbsp;|&nbsp; <strong>Feld C</strong> = <strong>6</strong> &nbsp;|&nbsp; <strong>Feld D</strong> = <strong>1</strong> &nbsp;|&nbsp; <strong>Feld E</strong> = <strong>5</strong>.
+        </div>
+
+        <div id="hint-box-3" class="mt-3 hidden rounded-xl border-l-4 border-gold-500 bg-navy-950/90 p-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+          <strong class="text-gold-400">Tipp 3 (Justus Jonas):</strong> Lies in der Koordinaten-Matrix ab: Feld A (4) = <strong>W</strong>, Feld B (2) = <strong>A</strong>, Feld C (6) = <strong>G</strong>, Feld D (1) = <strong>E</strong>, Feld E (5) = <strong>N</strong>. Die Zahlenfolge lautet <strong>42615</strong> und das Zielwort <strong>WAGEN</strong>!
+        </div>
+      </div>
+
+      <!-- Verification Terminal -->
+      <div class="rounded-2xl border border-gold-500/50 bg-gradient-to-br from-navy-950 to-navy-850 p-5 sm:p-6 shadow-2xl">
+        <div class="font-mono text-sm font-bold text-gold-400 mb-3">
+          DETEKTIV-TERMINAL • AUSWERTUNG TAG 11
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="code-input" class="block text-xs font-semibold text-slate-200 mb-1.5">
+              1. Zahlenfolge A–B–C–D–E (5 Ziffern):
+            </label>
+            <input type="text" id="code-input" maxlength="5" inputmode="numeric" placeholder="• • • • •" autocomplete="off" class="w-full rounded-xl border border-navy-700 bg-navy-900 px-3 py-3 text-center font-mono text-lg font-extrabold tracking-[0.25em] text-white outline-none focus:border-gold-500" />
+          </div>
+          <div>
+            <label for="word-input" class="block text-xs font-semibold text-slate-200 mb-1.5">
+              2. Zielwort aus der Matrix (5 Buchstaben):
+            </label>
+            <input type="text" id="word-input" maxlength="5" placeholder="• • • • •" autocomplete="off" class="w-full rounded-xl border border-navy-700 bg-navy-900 px-3 py-3 text-center font-mono text-lg font-extrabold uppercase tracking-[0.25em] text-white outline-none focus:border-gold-500" />
+          </div>
+        </div>
+
+        <button type="button" onclick="verifyTag11()" class="mt-4 w-full rounded-xl bg-gradient-to-r from-gold-600 via-gold-500 to-gold-400 px-5 py-3.5 font-sans text-sm sm:text-base font-extrabold uppercase tracking-wider text-navy-950 shadow-lg shadow-gold-500/20 transition active:scale-[0.99]">
+          🔓 Code bestätigen &amp; Fallakte #11 öffnen
+        </button>
+
+        <div id="feedback-error" class="mt-4 hidden rounded-xl border border-detective-red/60 bg-detective-red/15 p-3.5 text-xs sm:text-sm text-rose-200"></div>
+
+        <!-- Solved Case File #11 -->
+        <div id="case-solved" class="mt-5 hidden rounded-2xl border-2 border-emerald-500 bg-gradient-to-b from-emerald-950/80 to-navy-950 p-5 text-emerald-50 shadow-xl">
+          <div class="font-mono text-sm sm:text-base font-extrabold text-emerald-400 mb-2">
+            ✓ FALLAKTE #11 FREIGESCHALTET – SPUR ENTSCHLÜSSELT!
+          </div>
+          <div class="font-mono text-xs sm:text-sm font-bold text-gold-400 mb-3">
+            ZAHLENFOLGE: 42615 &nbsp;|&nbsp; ZIELWORT: „WAGEN“
+          </div>
+          <p class="text-xs sm:text-sm leading-relaxed text-slate-200 mb-3">
+            <strong>Justus schlägt verblüfft mit der flachen Hand auf den Schreibtisch der Zentrale:</strong> „WAGEN! Und die abgerissene Lieferquittung in der Stahlkassette stammt aus dem Gebrauchtwarencenter meines Onkels Titus! Das bedeutet, der Dieb hat Lauras gestohlene Trainingsmappe oder die ausgebauten Bauteile in einem alten Lieferwagen oder Wohnwagen versteckt!“
+          </p>
+          <div class="rounded-xl border border-navy-700 bg-navy-900/90 p-3.5 font-mono text-xs leading-relaxed text-sky-200">
+            <strong class="text-gold-400">ERMITTLUNGSNOTIZ TAG 11 • NEUE HEISSE SPUR</strong><br>
+            • Ein Nachbar an der Küstenstraße meldete spät abends einen <strong>roten Lieferwagen</strong> nahe Titus Jonas' Schrottplatz.<br>
+            • Hallenbesitzer <strong>Arthur Higgins</strong> trägt Stiefel der Größe 43 und verstrickte sich heute Morgen in Widersprüche über seinen nächtlichen Rundgang.<br>
+            • <strong>Ausblick auf Tag 12 (Halbzeit):</strong> Morgen früh durchkämmen wir den Schrottplatz nach dem Wagen und stellen Arthur Higgins zur Rede!
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<script>
+  // --- WEB AUDIO API AMBIENT SNOW/MYSTERY SYNTH & CLICK FEEDBACK ---
+  let audioCtx = null;
+  let isBgPlaying = false;
+  let bgTimer = null;
+  let stepIndex = 0;
+
+  function initAudio() {
+    if (!audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContext();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function playBgStep() {
+    if (!isBgPlaying || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const bassFreqs = [65.41, 73.42, 82.41, 61.74, 65.41, 55.0, 73.42, 65.41];
+    const bellFreqs = [392.0, 440.0, 493.88, 523.25, 493.88, 440.0, 392.0, 329.63];
+    const idx = stepIndex % bassFreqs.length;
+
+    const bass = audioCtx.createOscillator();
+    const bassGain = audioCtx.createGain();
+    bass.type = 'sine';
+    bass.frequency.setValueAtTime(bassFreqs[idx], now);
+    bassGain.gain.setValueAtTime(0.001, now);
+    bassGain.gain.linearRampToValueAtTime(0.045, now + 0.35);
+    bassGain.gain.exponentialRampToValueAtTime(0.001, now + 2.3);
+    bass.connect(bassGain);
+    bassGain.connect(audioCtx.destination);
+    bass.start(now);
+    bass.stop(now + 2.4);
+
+    if (stepIndex % 2 === 0) {
+      const bell = audioCtx.createOscillator();
+      const bellGain = audioCtx.createGain();
+      bell.type = 'triangle';
+      bell.frequency.setValueAtTime(bellFreqs[idx], now);
+      bellGain.gain.setValueAtTime(0.001, now);
+      bellGain.gain.linearRampToValueAtTime(0.015, now + 0.06);
+      bellGain.gain.exponentialRampToValueAtTime(0.0005, now + 1.6);
+      bell.connect(bellGain);
+      bellGain.connect(audioCtx.destination);
+      bell.start(now);
+      bell.stop(now + 1.7);
+    }
+    stepIndex++;
+  }
+
+  function playClickSound(freq = 540) {
+    if (!audioCtx || !isBgPlaying) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.05, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.045);
+  }
+
+  function playSolvedChime() {
+    if (!audioCtx || !isBgPlaying) return;
+    [349.23, 440.0, 523.25, 698.46].forEach((f, i) => {
+      const now = audioCtx.currentTime + i * 0.09;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(f, now);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.7);
+    });
+  }
+
+  function startBgMusic() {
+    if (bgTimer) clearInterval(bgTimer);
+    playBgStep();
+    bgTimer = setInterval(playBgStep, 2200);
+  }
+
+  function updateAudioUI() {
+    const dot = document.getElementById('pulse-dot');
+    const label = document.getElementById('audio-label');
+    const btn = document.getElementById('toggle-audio-btn');
+    if (isBgPlaying) {
+      dot.classList.remove('bg-slate-500');
+      dot.classList.add('bg-emerald-400');
+      label.textContent = 'Ton: Schneesturm & Zentrale';
+      btn.textContent = 'Ton aus';
+    } else {
+      dot.classList.remove('bg-emerald-400');
+      dot.classList.add('bg-slate-500');
+      label.textContent = 'Ton: Ausgeschaltet';
+      btn.textContent = 'Ton einschalten';
+    }
+  }
+
+  function startExperience(withSound) {
+    document.getElementById('audio-overlay').style.display = 'none';
+    if (withSound) {
+      initAudio();
+      isBgPlaying = true;
+      startBgMusic();
+    }
+    updateAudioUI();
+  }
+
+  function toggleAudio() {
+    if (!isBgPlaying) {
+      initAudio();
+      isBgPlaying = true;
+      startBgMusic();
+    } else {
+      isBgPlaying = false;
+      if (bgTimer) clearInterval(bgTimer);
+    }
+    updateAudioUI();
+  }
+
+  // --- VERIFIED UNIQUELY SOLVABLE 6x6 ZIFFERBLATT-SUDOKU ---
+  const GIVENS = [
+    [1, 0, 0, 0, 5, 0],
+    [0, 5, 6, 0, 0, 3],
+    [0, 1, 0, 0, 3, 0],
+    [3, 0, 5, 0, 0, 1],
+    [0, 2, 0, 3, 6, 0],
+    [0, 3, 0, 5, 0, 2]
+  ];
+
+  const SOLUTION = [
+    [1, 4, 3, 2, 5, 6],
+    [2, 5, 6, 1, 4, 3],
+    [4, 1, 2, 6, 3, 5],
+    [3, 6, 5, 4, 2, 1],
+    [5, 2, 1, 3, 6, 4],
+    [6, 3, 4, 5, 1, 2]
+  ];
+
+  // Target Cells: A=(0,1)->4, B=(3,4)->2, C=(2,3)->6, D=(4,2)->1, E=(2,5)->5
+  const TARGETS = {
+    "0-1": { label: "A", cls: "target-A", badgeColor: "text-rose-400" },
+    "3-4": { label: "B", cls: "target-B", badgeColor: "text-emerald-400" },
+    "2-3": { label: "C", cls: "target-C", badgeColor: "text-sky-400" },
+    "4-2": { label: "D", cls: "target-D", badgeColor: "text-amber-300" },
+    "2-5": { label: "E", cls: "target-E", badgeColor: "text-purple-300" }
+  };
+
+  let boardState = GIVENS.map(row => [...row]);
+  let selectedCell = { r: 0, c: 1 }; // Default selection on Target A
+
+  function renderBoard() {
+    const boardEl = document.getElementById('sudoku-board');
+    boardEl.innerHTML = '';
+
+    for (let r = 0; r < 6; r++) {
+      for (let c = 0; c < 6; c++) {
+        const cell = document.createElement('div');
+        cell.className = 's-cell';
+        if (c === 2) cell.classList.add('block-right');
+        if (r === 1 || r === 3) cell.classList.add('block-bottom');
+
+        const isGiven = GIVENS[r][c] !== 0;
+        if (isGiven) cell.classList.add('given');
+
+        const key = `${r}-${c}`;
+        const targetInfo = TARGETS[key];
+        if (targetInfo) {
+          cell.classList.add(targetInfo.cls);
+          const badge = document.createElement('span');
+          badge.className = `cell-badge ${targetInfo.badgeColor}`;
+          badge.textContent = targetInfo.label;
+          cell.appendChild(badge);
+        }
+
+        if (selectedCell && selectedCell.r === r && selectedCell.c === c) {
+          cell.classList.add('selected');
+        }
+
+        const val = boardState[r][c];
+        const valSpan = document.createElement('span');
+        valSpan.className = `font-mono text-xl sm:text-2xl font-extrabold ${isGiven ? 'text-white' : 'text-sky-300'}`;
+        valSpan.textContent = val !== 0 ? val : '';
+        cell.appendChild(valSpan);
+
+        cell.addEventListener('click', () => {
+          selectedCell = { r, c };
+          playClickSound(480);
+          renderBoard();
+        });
+
+        boardEl.appendChild(cell);
+      }
+    }
+  }
+
+  function inputDigit(num) {
+    if (!selectedCell) return;
+    const { r, c } = selectedCell;
+    if (GIVENS[r][c] !== 0) {
+      showGridBanner('Dieses Feld ist fest in die Messingplatte graviert und kann nicht geändert werden.', 'warn');
+      return;
+    }
+    boardState[r][c] = num;
+    playClickSound(num === 0 ? 360 : 620);
+    hideGridBanner();
+    renderBoard();
+  }
+
+  // Allow physical keyboard input when a cell is selected
+  document.addEventListener('keydown', (e) => {
+    const activeTag = document.activeElement ? document.activeElement.tagName : '';
+    if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+
+    if (e.key >= '1' && e.key <= '6') {
+      e.preventDefault();
+      inputDigit(parseInt(e.key, 10));
+    } else if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') {
+      e.preventDefault();
+      inputDigit(0);
+    } else if (selectedCell) {
+      if (e.key === 'ArrowRight') { selectedCell.c = (selectedCell.c + 1) % 6; renderBoard(); }
+      if (e.key === 'ArrowLeft')  { selectedCell.c = (selectedCell.c + 5) % 6; renderBoard(); }
+      if (e.key === 'ArrowDown')  { selectedCell.r = (selectedCell.r + 1) % 6; renderBoard(); }
+      if (e.key === 'ArrowUp')    { selectedCell.r = (selectedCell.r + 5) % 6; renderBoard(); }
+    }
+  });
+
+  function resetUserGrid() {
+    boardState = GIVENS.map(row => [...row]);
+    selectedCell = { r: 0, c: 1 };
+    playClickSound(380);
+    hideGridBanner();
+    renderBoard();
+  }
+
+  function checkBoardConsistency() {
+    playClickSound(560);
+    let hasEmpty = false;
+    let hasError = false;
+
+    for (let r = 0; r < 6; r++) {
+      for (let c = 0; c < 6; c++) {
+        const val = boardState[r][c];
+        if (val === 0) {
+          hasEmpty = true;
+        } else if (val !== SOLUTION[r][c]) {
+          hasError = true;
+        }
+      }
+    }
+
+    if (hasError) {
+      showGridBanner('Mindestens eine eingetragene Ziffer widerspricht noch den Sudoku-Regeln. Prüft Zeilen, Spalten und 2×3-Blöcke!', 'error');
+    } else if (hasEmpty) {
+      showGridBanner('Bisher stimmt jede eingetragene Ziffer! Füllt jetzt die restlichen freien Felder aus.', 'ok');
+    } else {
+      showGridBanner('Perfekt! Das gesamte 6×6-Zifferblatt-Sudoku ist vollständig und fehlerfrei gelöst!', 'ok');
+    }
+  }
+
+  function showGridBanner(msg, type) {
+    const banner = document.getElementById('grid-status-banner');
+    banner.textContent = msg;
+    banner.classList.remove('hidden', 'border-rose-500/50', 'bg-rose-500/15', 'text-rose-200', 'border-emerald-500/50', 'bg-emerald-500/15', 'text-emerald-200', 'border-amber-500/50', 'bg-amber-500/15', 'text-amber-200');
+    if (type === 'error') {
+      banner.classList.add('border-rose-500/50', 'bg-rose-500/15', 'text-rose-200');
+    } else if (type === 'warn') {
+      banner.classList.add('border-amber-500/50', 'bg-amber-500/15', 'text-amber-200');
+    } else {
+      banner.classList.add('border-emerald-500/50', 'bg-emerald-500/15', 'text-emerald-200');
+    }
+  }
+
+  function hideGridBanner() {
+    document.getElementById('grid-status-banner').classList.add('hidden');
+  }
+
+  function toggleHint(num) {
+    playClickSound(520);
+    const box = document.getElementById(`hint-box-${num}`);
+    const btn = document.getElementById(`hint-btn-${num}`);
+    const isHidden = box.classList.contains('hidden');
+    if (isHidden) {
+      box.classList.remove('hidden');
+      btn.classList.add('border-gold-500', 'bg-gold-500/15', 'text-gold-400');
+    } else {
+      box.classList.add('hidden');
+    }
+  }
+
+  function verifyTag11() {
+    const codeInp = document.getElementById('code-input');
+    const wordInp = document.getElementById('word-input');
+    const errBox = document.getElementById('feedback-error');
+    const solvedBox = document.getElementById('case-solved');
+
+    const codeVal = codeInp.value.replace(/\D/g, '');
+    const wordVal = wordInp.value.replace(/[^a-zA-Z]/g, '').toUpperCase();
+
+    errBox.classList.add('hidden');
+
+    if (codeVal !== '42615' || wordVal !== 'WAGEN') {
+      errBox.textContent = `Noch nicht ganz richtig (Zahlenfolge: ${codeVal || '—'}, Zielwort: ${wordVal || '—'}). Bob prüft seinen Spiralblock: „Achtet auf die Reihenfolge A – B – C – D – E und lest in der Koordinaten-Matrix den Buchstaben für jede Ziffer ab!“`;
+      errBox.classList.remove('hidden');
+      return;
+    }
+
+    playSolvedChime();
+    codeInp.disabled = true;
+    wordInp.disabled = true;
+    solvedBox.classList.remove('hidden');
+    setTimeout(() => {
+      solvedBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 120);
+  }
+
+  // Initialize board on load
+  renderBoard();
+</script>
+</body>
+</html>

@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Die drei ??? – Akte Tag 10: Der Bühnenbildner von Hollywood</title>
+<style>
+  :root {
+    --bg: #131c28;
+    --panel: #192536;
+    --panel-light: #1e2d42;
+    --border: #2c3f59;
+    --text: #eef3f8;
+    --muted: #9eb0c4;
+    --gold: #d4af37;
+    --gold-bright: #e8c652;
+    --accent-red: #e74c3c;
+    --accent-blue: #3498db;
+    --success: #2ecc71;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.68;
+    overflow-x: hidden;
+  }
+  /* Audio Start Overlay */
+  #audio-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 15, 24, 0.97);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+  }
+  .dots {
+    font-family: 'Courier New', monospace;
+    font-size: 34px;
+    font-weight: bold;
+    letter-spacing: 8px;
+    margin-bottom: 12px;
+  }
+  .dot-white { color: #ffffff; }
+  .dot-red { color: var(--accent-red); }
+  .dot-blue { color: var(--accent-blue); }
+  #audio-overlay h1 {
+    font-size: 22px;
+    margin: 6px 0 10px 0;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  #audio-overlay p {
+    color: var(--muted);
+    max-width: 410px;
+    font-size: 15px;
+    margin-bottom: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .btn-start {
+    background: linear-gradient(135deg, #b8860b, #d4af37);
+    color: #131c28;
+    border: none;
+    padding: 15px 28px;
+    font-size: 16px;
+    font-weight: 900;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.38);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: 0.4px;
+  }
+  .btn-silent {
+    margin-top: 14px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 9px 18px;
+    font-size: 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  /* Floating Audio Bar */
+  .audio-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(19, 28, 40, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .audio-status {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    display: inline-block;
+  }
+  .pulse-dot.muted { background: #7f8c8d; }
+  .btn-audio-toggle {
+    background: var(--panel-light);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  /* Main Container */
+  .container {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 20px 16px 64px 16px;
+  }
+  /* Header Card */
+  .chapter-header {
+    background: linear-gradient(145deg, #162232, #1f3047);
+    border: 1px solid rgba(212, 175, 55, 0.48);
+    border-left: 5px solid var(--gold);
+    border-radius: 12px;
+    padding: 22px 20px;
+    margin-bottom: 26px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.38);
+  }
+  .tag-line {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .chapter-header h1 {
+    margin: 0 0 6px 0;
+    font-size: 26px;
+    color: #ffffff;
+    line-height: 1.25;
+  }
+  .location-line {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  /* Story Text */
+  .story-body p {
+    margin: 0 0 16px 0;
+    font-size: 17px;
+    color: #e6ecf2;
+    text-align: left;
+  }
+  .scene-break {
+    text-align: center;
+    letter-spacing: 10px;
+    color: var(--gold);
+    margin: 26px 0;
+    font-weight: bold;
+    font-size: 18px;
+  }
+  /* Puzzle Section */
+  .investigation-zone {
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 2px dashed rgba(212, 175, 55, 0.5);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .zone-badge {
+    display: inline-block;
+    background: rgba(212, 175, 55, 0.16);
+    color: var(--gold-bright);
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .investigation-zone h2 {
+    margin: 4px 0 8px 0;
+    font-size: 22px;
+    font-family: Georgia, serif;
+    color: #fff;
+  }
+  .investigation-zone > p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+  /* Diary Card */
+  .diary-card {
+    background: #f4ebd3;
+    color: #1c1915;
+    border: 2px solid #b5a37e;
+    border-radius: 12px;
+    padding: 18px 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  }
+  .diary-header {
+    border-bottom: 2px solid #1c1915;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Courier New', monospace;
+  }
+  .diary-header strong {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .diary-header span {
+    font-size: 11px;
+    color: #5c4e3c;
+  }
+  .diary-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .diary-list li {
+    margin-bottom: 9px;
+  }
+  .diary-formula {
+    margin-top: 12px;
+    background: #fffdf7;
+    border: 1.5px dashed #8b1e16;
+    border-radius: 8px;
+    padding: 11px 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 12.5px;
+    color: #2c241b;
+  }
+  .diary-formula strong {
+    color: #8b1e16;
+  }
+  /* Projector Card */
+  .projector-card {
+    background: linear-gradient(180deg, #1b283b 0%, #111924 100%);
+    border: 1.5px solid rgba(212, 175, 55, 0.5);
+    border-radius: 16px;
+    padding: 18px 14px 20px 14px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    margin-bottom: 22px;
+  }
+  .projector-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .projector-title {
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--gold-bright);
+  }
+  .prism-badge {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #0d141e;
+    border: 1px solid #354963;
+    color: var(--muted);
+  }
+  .prism-badge.active {
+    background: rgba(52, 152, 219, 0.18);
+    border-color: var(--accent-blue);
+    color: #74b9ff;
+    font-weight: bold;
+  }
+  .canvas-wrap {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto 14px auto;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid #354a66;
+    background: #0b1119;
+    box-shadow: inset 0 0 24px rgba(0,0,0,0.85);
+  }
+  #prism-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* Ring Controls */
+  .rings-control-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    max-width: 440px;
+    margin: 0 auto 14px auto;
+  }
+  @media (max-width: 500px) {
+    .rings-control-grid { grid-template-columns: 1fr; }
+  }
+  .ring-box {
+    background: #121b28;
+    border: 1px solid #2c405c;
+    border-radius: 10px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+  .ring-label {
+    font-size: 11px;
+    font-family: 'Courier New', monospace;
+    color: var(--muted);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .ring-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .btn-step {
+    background: #203147;
+    color: #fff;
+    border: 1px solid #3b5375;
+    border-radius: 6px;
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .btn-step:active {
+    background: #2e4666;
+  }
+  .ring-val {
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--gold-bright);
+    flex: 1;
+  }
+  /* Projection Readout Box */
+  .projection-readout {
+    background: #0b1119;
+    border: 1.5px solid #2b3f59;
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    font-family: 'Courier New', monospace;
+  }
+  .projection-readout.unlocked {
+    border-color: var(--accent-blue);
+    background: rgba(52, 152, 219, 0.08);
+  }
+  .proj-stream {
+    font-size: 15px;
+    font-weight: bold;
+    color: #74b9ff;
+    letter-spacing: 0.8px;
+  }
+  .proj-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  /* 3-Stage Hints */
+  .hints-card {
+    background: #141f2f;
+    border: 1px solid #2e4361;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 22px;
+  }
+  .hints-title {
+    font-size: 13.5px;
+    font-weight: bold;
+    color: var(--gold-bright);
+    margin-bottom: 10px;
+  }
+  .hints-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  @media (max-width: 520px) {
+    .hints-buttons { grid-template-columns: 1fr; }
+  }
+  .btn-hint {
+    background: #1d2e45;
+    color: #d6e4f0;
+    border: 1px solid #385173;
+    border-radius: 8px;
+    padding: 10px 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+  }
+  .btn-hint.revealed {
+    background: rgba(212, 175, 55, 0.16);
+    border-color: var(--gold);
+    color: var(--gold-bright);
+  }
+  .hint-output {
+    display: none;
+    margin-top: 12px;
+    padding: 12px;
+    background: rgba(15, 23, 34, 0.88);
+    border-left: 3px solid var(--gold);
+    border-radius: 6px;
+    font-size: 13.5px;
+    color: #dce6f0;
+  }
+  /* Terminal Box */
+  .terminal-box {
+    background: linear-gradient(145deg, #131d2b, #1a283b);
+    border: 1.5px solid rgba(212, 175, 55, 0.48);
+    border-radius: 14px;
+    padding: 20px 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.45);
+  }
+  .terminal-box h3 {
+    margin: 0 0 8px 0;
+    font-size: 15px;
+    color: var(--gold-bright);
+    font-family: 'Courier New', monospace;
+  }
+  .input-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  @media (max-width: 500px) {
+    .input-grid { grid-template-columns: 1fr; }
+  }
+  .field-group label {
+    display: block;
+    font-size: 12.5px;
+    color: var(--text);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .field-group input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: #0c131d;
+    color: #fff;
+    font-size: 18px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .btn-verify {
+    margin-top: 16px;
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 100%);
+    color: #131c28;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+  }
+  .feedback-msg {
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .feedback-error {
+    background: rgba(231, 76, 60, 0.16);
+    border: 1px solid var(--accent-red);
+    color: #ffb3ab;
+  }
+  .case-solved {
+    display: none;
+    margin-top: 20px;
+    background: linear-gradient(180deg, #182b24 0%, #12211b 100%);
+    border: 2px solid var(--success);
+    border-radius: 12px;
+    padding: 18px;
+    color: #eafaf1;
+  }
+  .case-solved h4 {
+    margin: 0 0 8px 0;
+    color: var(--success);
+    font-family: 'Courier New', monospace;
+    font-size: 16px;
+  }
+  .dossier-box {
+    margin-top: 12px;
+    background: #0c141f;
+    border: 1px solid #2e4a6b;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: 'Courier New', monospace;
+    font-size: 12.5px;
+    color: #d6e6f5;
+  }
+  .dossier-box strong {
+    color: var(--gold-bright);
+  }
+</style>
+</head>
+<body>
+
+<div id="audio-overlay">
+  <div class="dots">
+    <span class="dot-white">?</span><span class="dot-red">?</span><span class="dot-blue">?</span>
+  </div>
+  <h1>Ermittlungsakte Tag 10</h1>
+  <p>10. Dezember • Kapitel 10: Der Bühnenbildner von Hollywood<br>Apex Scenic Studios &amp; Zentrale Rocky Beach</p>
+  <button type="button" class="btn-start" onclick="startExperience(true)">Akte mit Ton öffnen</button>
+  <button type="button" class="btn-silent" onclick="startExperience(false)">Lautlos fortfahren</button>
+</div>
+
+<div class="audio-bar">
+  <div class="audio-status">
+    <span id="pulse-dot" class="pulse-dot muted"></span>
+    <span id="audio-label">Ton: Ausgeschaltet</span>
+  </div>
+  <button type="button" id="toggle-audio-btn" class="btn-audio-toggle" onclick="toggleAudio()">Ton einschalten</button>
+</div>
+
+<div class="container">
+  <div class="chapter-header">
+    <div class="tag-line">Die drei ??? • Adventskalender • Tag 10 | 10. Dezember</div>
+    <h1>Kapitel 10: Der Bühnenbildner von Hollywood</h1>
+    <div class="location-line">Ort: Apex Scenic Studios, Hollywood und Zentrale auf dem Schrottplatz, Rocky Beach</div>
+  </div>
+
+  <div class="story-body">
+    <p>Ein feiner, kalter Winterregen prasselte am Vormittag des zehnten Dezembers auf die Windschutzscheibe von Bob Andrews gelbem Volkswagen Käfer, als die drei Detektive aus Rocky Beach über den Küstenhighway in Richtung Hollywood fuhren. In den höher gelegenen Hügeln rund um Los Angeles hingen graue Nebelschwaden zwischen den Palmen und den berühmten Atelierhallen der Filmstadt.</p>
+
+    <p>Justus Jonas saß auf dem Beifahrersitz, hatte das ausgedruckte Halterprotokoll von Kommissar Reynolds auf den Knien ausgebreitet und prüfte noch einmal die Adresse des weißen Lieferwagens, der in der Schneesturmnacht um null Uhr dreißig vor dem Maklerbüro von Victor Vance gesehen worden war.</p>
+
+    <p>„Apex Scenic und Prop Studios, Industrieweg vierhundertzwölf in Hollywood“, las Justus halblaut vor. „Eine traditionsreiche Werkstatt für Theaterkulissen, Bühnenmechanik und historische Requisiten. Wenn wir bedenken, mit welcher Raffinesse das Phantom auf der Rollschuhbahn aufgetreten ist, wie lautlos es über das Parkett glitt und wie geschickt es das Funkmodul hinter dem Verstärker angebracht hat, ergibt diese Spur einen verblüffenden Sinn.“</p>
+
+    <p>Peter Shaw, der sich vom Rücksitz aus nach vorn beugte, nickte nachdenklich. „Stimmt, Erster! Ein erfahrener Bühnenbildner oder Requisiteur weiß genau, wie man sich im Dunkeln bewegt, wie man Schablonen anfertigt und wie man Effekte inszeniert, ohne jemanden ernsthaft zu verletzen. Aber warum schickt jemand aus Hollywood mitten in der Nacht einen Lieferwagen vor Victor Vances Büro in Rocky Beach?“</p>
+
+    <p>„Genau das werden wir jetzt herausfinden, Zweiter“, erwiderte Justus, als Bob den kleinen Käfer in eine schmale, von Backsteinlagerhallen gesäumte Seitenstraße lenkte und vor einem verwitterten Rolltor zum Stehen brachte, über dem ein verblasstes Holzschild mit der Aufschrift Apex Scenic und Prop Studios hing.</p>
+
+    <div class="scene-break">• • •</div>
+
+    <p>Neben dem großen Rolltor stand eine schmale eiserne Seitentür einen Spalt breit offen. Aus dem Inneren der Halle drang der warme Geruch von frisch gesägtem Kiefernholz, Leim und altem Bühnenstaub, begleitet vom leisen, gleichmäßigen Ticken zahlreicher Standuhren und Pendelwerke.</p>
+
+    <p>Vorsichtig traten die drei Fragezeichen ein. Vor ihnen erstreckte sich eine gewaltige, halbdunkle Werkhalle, die einem verwunschenen Labyrinth glich. Zwischen bemalten Winterlandschaften aus Leinwand, verschnörkelten Theaterbalkonen, alten Spiegeln und hölzernen Zahnrädern saß an einem langen Arbeitstisch ein hagerer Mann Ende fünfzig. Er trug eine runde Nickelbrille, einen grauen Arbeitskittel und polierte gerade mit konzentrierter Miene eine kleine optische Glaslinse.</p>
+
+    <p>Als Justus sich mit einem höflichen Räuspern bemerkbar machte, zuckte der Mann zusammen und blickte überrascht über den Rand seiner Brille hinweg. „Guten Morgen! Wie seid ihr denn hier hereingekommen? Die Werkstatt ist für Besucher eigentlich geschlossen.“</p>
+
+    <p>„Verzeihen Sie die Störung, Sir“, sagte Justus ruhig und zog eine der weißen Visitenkarten der Detektei aus seiner Manteltasche. „Mein Name ist Justus Jonas, und das sind meine Kollegen Peter Shaw und Bob Andrews. Wir ermitteln in den mysteriösen Vorfällen rund um die Starlight Roller Rink in Rocky Beach. Und wir wissen, dass Ihr weißer Lieferwagen in der Nacht zum fünften Dezember vor dem Maklerbüro von Victor Vance gestanden hat.“</p>
+
+    <p>Der Mann im grauen Arbeitskittel erstarrte. Langsam legte er die Glaslinse auf ein weiches Samttuch, nahm seine Brille ab und rieb sich mit müder Geste über die Nasenwurzel. Ein langes Seufzen entwich seiner Brust, bevor er aufstand und die Jungen zu einer Gruppe alter Theatersessel hinüberführte.</p>
+
+    <p>„Ich habe mir fast gedacht, dass ihr früher oder später vor meiner Tür stehen würdet“, sagte er mit ruhiger, melancholischer Stimme. „Euer Ruf eilt euch in Rocky Beach voraus, junge Freunde. Mein Name ist Walter Vance. Ich bin der Cousin von Victor Vance und der älteste Enkel von Elias Vance, dem einstigen Erbauer der Starlight Roller Rink.“</p>
+
+    <p>Peter riss verblüfft die Augen auf. „Noch ein Vance? Aber wir dachten, Victor Vance wäre der einzige Erbe des alten Uhrmachers!“</p>
+
+    <p>„Das hätte Victor wohl gerne so dargestellt“, erwiderte Walter bitter und deutete auf eine Reihe alter Schwarzweißfotografien an der Werkstattwand, die einen lächelnden Mann inmitten riesiger Zahnräder zeigten. „Mein Großvater Elias war ein begnadeter Uhrmacher und Bühnenmechaniker. Als er neunzehnhundertvierundsiebzig die Starlight Roller Rink errichtete, baute er unter dem zentralen Eichenparkett ein gewaltiges mechanisches Zifferblatt ein, das weit mehr war als nur eine dekorative Bodenintarsie. Es war das Herzstück seines Lebenswerks.“</p>
+
+    <p>Justus beugte sich gespannt vor. „Dann waren also Sie die schattenhafte Gestalt im schwarzen Mantel, die wir in der Nacht auf der Rollschuhbahn beobachtet haben, Mr. Vance? Sie haben das Funkmodul an das Mischpult geklemmt und die Schablone aus Lauras Kleid geschnitten?“</p>
+
+    <p>Walter nickte langsam und sah den drei Detektiven offen in die Augen. „Ja, Justus. Ich gebe es zu. Als ich vor zwei Wochen erfuhr, dass mein skrupelloser Cousin Victor das Grundstück der Halle an sich reißen, das Gebäude abreißen und eine tiefe Baugrube ausheben lassen will, musste ich handeln. Ich wollte weder Laura noch Mr. Higgins noch sonst jemanden in Gefahr bringen. Deshalb habe ich den schwarzen Theatermantel angelegt, durch das Funkmodul eine Warnung gesendet und euch über die Schablone auf Victors Büro aufmerksam gemacht, während er in New York weilte.“</p>
+
+    <p>„Und Ihr Kurier in dem weißen Lieferwagen?“, hakte Bob sofort nach. „Was hat er vor Victors Büro gesucht?“</p>
+
+    <p>„Er sollte überprüfen, ob Victor die alten Bauunterlagen unseres Großvaters bereits in seinem Büro aufbewahrt“, erklärte Walter. „Doch als der Kurier durch das Fenster die fertigen Abrisspläne auf dem Schreibtisch entdeckte, war mir klar, dass mir die Zeit davonläuft. Allerdings muss ich euch eines sagen, Kollegen: Mit dem Diebstahl von Lauras Kürplan habe ich nicht das Geringste zu tun!“</p>
+
+    <p>Justus runzelte überrascht die Stirn. „Sie haben Lauras Notizblatt nicht aus ihrem Spind entwendet?“</p>
+
+    <p>„Nein!“, beteuerte Walter eindringlich. „Als ich in jener Nacht auf der Bahn war, bemerkte ich selbst, dass noch jemand anderes im Dunkeln durch die Gänge schlich. Jemand, der es gezielt auf Lauras Unterlagen abgesehen hatte! Denn mein Großvater Elias hat den letzten Schlüssel zu seinem mechanischen Zifferblatt nicht in einem Tresor versteckt, sondern in den geometrischen Laufwegen und Zahlenfolgen der klassischen Kürchoreografie verborgen, die seit der Eröffnung der Halle von Generation zu Generation weitergegeben wird.“</p>
+
+    <div class="scene-break">• • •</div>
+
+    <p>Bevor Walter Vance weitersprechen konnte, ertönte draußen auf dem regennassen Studiohof plötzlich das tiefe Brummen eines schweren Motors, gefolgt vom scharfen Quietschen von Bremsen. Walter trat rasch an das schmale Werkstattfenster, spähte durch die Jalousie und zuckte merklich zusammen.</p>
+
+    <p>„Schnell, versteckt euch hinter der großen Winterkulisse dort drüben!“, flüsterte Walter hastig. „Das ist ein schwarzer Wagen mit dem Firmenemblem von Victors Immobilienkanzlei! Wenn seine Leute euch hier bei mir entdecken, weiß Victor sofort, dass wir seinem Plan auf der Spur sind!“</p>
+
+    <p>Im selben Moment griff Walter in eine verschlossene Schublade seines Arbeitstisches, holte ein kleines, in dunkles Leder gebundenes Werkstatttagebuch sowie eine kunstvoll gearbeitete, dreiteilige optische Chiffrierscheibe aus Messing und blauem Glas hervor und drückte beides Justus in die Hand.</p>
+
+    <p>„Nehmt das mit nach Rocky Beach!“, raunte der Bühnenbildner den drei Jungen zu, während sie bereits hinter der bemalten Theaterwand Deckung suchten. „In diesem Tagebuch stehen die vier Kalibrierungsregeln meines Großvaters. Wenn ihr die drei Ringe der Prismenscheibe richtig einstellt und die projizierten Werte umrechnet, erfahrt ihr, wo der nächste Teil von Lauras Kürplan verborgen liegt und welches Prinzip das Zifferblatt steuert!“</p>
+
+    <p>Keine zwei Sekunden später klopfte es laut und energisch an der eisernen Werkstatttür. Während Walter ruhig zur Tür schritt, um Victors Abgesandte abzuwimmeln, schlichen Justus, Peter und Bob durch den hinteren Lagerraum unbemerkt hinaus auf den Hof, schlüpften in den gelben VW Käfer und traten sofort die Rückfahrt nach Rocky Beach an.</p>
+
+    <div class="scene-break">• • •</div>
+
+    <p>Eine Stunde später saßen die drei Detektive wieder wohlbehalten in ihrer Zentrale auf dem Schrottplatz. Draußen hatte der Regen aufgehört, doch über dem Pazifik türmten sich bereits neue dunkle Winterwolken auf. Im Inneren des Wohnwagens brannte die Schreibtischlampe hell über dem Tisch, auf dem Justus Walters optische Chiffrierscheibe aus Messing und das aufgeschlagene Werkstatttagebuch ausgebreitet hatte.</p>
+
+    <p>„Seht euch diese Mechanik an, Kollegen“, murmelte Justus voller Bewunderung. „Die Scheibe besteht aus drei unabhängig drehbaren Ringen: einem äußeren Stundenring mit römischen Ziffern, einem mittleren Prismenring mit verschiedenen Farbfiltern und einem inneren Versatzring mit Plus und Minus Zahlen. Erst wenn alle drei Ringe exakt aufeinander abgestimmt sind, gibt das Prisma vier verschlüsselte Buchstaben und Zahlen frei.“</p>
+
+    <p>Bob schob seinen Block näher heran und spitzte seinen Bleistift. „Und hier unten im Tagebuch steht noch eine zusätzliche Umrechnungsformel! Das wird eine harte Nuss, Erster. Aber wenn wir alle Fakten unserer bisherigen Ermittlungen sauber kombinieren, knacken wir auch diese Bühnenbildner Chiffre!“</p>
+  </div>
+
+  <!-- INTERACTIVE HARD PUZZLE SECTION -->
+  <div id="investigation-section" class="investigation-zone">
+    <div class="zone-badge">Beweislabor • Bühnenbildner-Prismen-Chiffre</div>
+    <h2>Walters optische Chiffrierscheibe</h2>
+    <p>Kalibriert die drei konzentrischen Ringe der Requisitenscheibe anhand der vier Werkstatt-Notizen, entschlüsselt anschließend die projizierten Koordinaten mithilfe der Tagebuch-Formel und tragt sowohl das <strong>6-buchstabige Geheimwort</strong> als auch den <strong>4-stelligen Werkstatt-Code</strong> in das Terminal ein.</p>
+
+    <!-- Diary Rules Card -->
+    <div class="diary-card">
+      <div class="diary-header">
+        <strong>Werkstatttagebuch • Walter &amp; Elias Vance</strong>
+        <span>Kalibrierung &amp; Formel</span>
+      </div>
+      <ol class="diary-list">
+        <li><strong>Außenring (Römische Stunde):</strong> Stelle den Zeiger auf den Tag im Dezember, an dem das Phantom zum ersten Mal um Mitternacht auf dem Eichenparkett erschien (Tag 4 des Monats).</li>
+        <li><strong>Mittelring (Optisches Prisma):</strong> Wähle jene Farbe des kostbaren Samtkleides von Laura, aus dem die sechs geometrischen Schablonenfenster herausgetrennt wurden.</li>
+        <li><strong>Innenring (Mechanischer Versatz):</strong> Addiere genau jene Zahl, die auf Lauras aufgebrochenem Umkleidespind prangte, in dem das erste zerrissene Kürblatt lag.</li>
+      </ol>
+      <div class="diary-formula">
+        <strong>UMRECHNUNGSFORMEL AUS DEM TAGEBUCH (STUFE 2):</strong><br>
+        Sobald das Prisma aktiv ist, erscheinen vier Gruppen aus jeweils einem <strong>Buchstaben</strong> und einer <strong>Ziffer</strong>.<br>
+        • <strong>Geheimwort:</strong> Nimm jeden angezeigten Buchstaben und gehe im deutschen Alphabet (A=1 bis Z=26) um genau den Wert des <strong>Innenrings</strong> rückwärts (Buchstabenposition minus Innenring-Wert). Daraus ergibt sich ein 6-buchstabiges Wort!<br>
+        • <strong>4-stelliger Code:</strong> Multipliziere die vier angezeigten Ziffern jeweils mit der <strong>Stundenzahl des Außenrings</strong>, bilde bei jedem Produkt die <strong>einstellige Quersumme</strong> und reihe die vier Ziffern aneinander!
+      </div>
+    </div>
+
+    <!-- Interactive 3-Ring Projector -->
+    <div class="projector-card">
+      <div class="projector-top">
+        <div class="projector-title">PRISMEN-PROJEKTOR • SERIE 1974</div>
+        <div id="prism-status" class="prism-badge">Prisma: Deaktiviert</div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="prism-canvas" width="340" height="340"></canvas>
+      </div>
+
+      <div class="rings-control-grid">
+        <div class="ring-box">
+          <div class="ring-label">1. Außenring (Stunde)</div>
+          <div class="ring-stepper">
+            <button type="button" class="btn-step" onclick="stepRing(0, -1)">−</button>
+            <div id="ring-val-0" class="ring-val">I</div>
+            <button type="button" class="btn-step" onclick="stepRing(0, 1)">+</button>
+          </div>
+        </div>
+
+        <div class="ring-box">
+          <div class="ring-label">2. Mittelring (Prisma)</div>
+          <div class="ring-stepper">
+            <button type="button" class="btn-step" onclick="stepRing(1, -1)">−</button>
+            <div id="ring-val-1" class="ring-val">ROT</div>
+            <button type="button" class="btn-step" onclick="stepRing(1, 1)">+</button>
+          </div>
+        </div>
+
+        <div class="ring-box">
+          <div class="ring-label">3. Innenring (Versatz)</div>
+          <div class="ring-stepper">
+            <button type="button" class="btn-step" onclick="stepRing(2, -1)">−</button>
+            <div id="ring-val-2" class="ring-val">+2</div>
+            <button type="button" class="btn-step" onclick="stepRing(2, 1)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="projection-readout" class="projection-readout">
+        <div id="proj-stream" class="proj-stream">KEIN FOKUS • RINGE KALIBRIEREN</div>
+        <div id="proj-sub" class="proj-sub">Stelle alle drei Ringe nach den Tagebuch-Notizen ein.</div>
+      </div>
+    </div>
+
+    <!-- 3-Stage Progressive Hints -->
+    <div class="hints-card">
+      <div class="hints-title">💡 Detektiv-Hilfe (3-Stufen-Tippsystem bei Bedarf)</div>
+      <div class="hints-buttons">
+        <button type="button" id="hint-btn-1" class="btn-hint" onclick="toggleHint(1)">Tipp 1: Die 3 Ringe</button>
+        <button type="button" id="hint-btn-2" class="btn-hint" onclick="toggleHint(2)">Tipp 2: Das Geheimwort</button>
+        <button type="button" id="hint-btn-3" class="btn-hint" onclick="toggleHint(3)">Tipp 3: Der 4er-Code</button>
+      </div>
+      <div id="hint-box-1" class="hint-output">
+        <strong>Tipp 1 von Bob (Kalibrierung):</strong><br>
+        • <em>Außenring:</em> Das Phantom erschien erstmals am 4. Dezember $\rightarrow$ römisch <strong>IV</strong>.<br>
+        • <em>Mittelring:</em> Lauras Kürkleid bestand aus tiefblauem Samt $\rightarrow$ <strong>BLAU</strong>.<br>
+        • <em>Innenring:</em> Lauras aufgebrochener Spind hatte die Nummer 7 $\rightarrow$ <strong>+7</strong>.
+      </div>
+      <div id="hint-box-2" class="hint-output">
+        <strong>Tipp 2 von Peter (Buchstaben-Verschiebung):</strong><br>
+        Wenn das Prisma aktiv ist, zeigt es die sechs Buchstaben <strong>W – Y – P – Z – T – H</strong> (mit den Ziffern 2, 5, 7, 8). Gehe im Alphabet (A=1 ... Z=26) jeweils <strong>7 Schritte zurück</strong>: W(23)−7 = <strong>P</strong>(16), Y(25)−7 = <strong>R</strong>(18), P(16)−7 = <strong>I</strong>(9), Z(26)−7 = <strong>S</strong>(19), T(20)−7 = <strong>M</strong>(13), H(8)−7 = <strong>A</strong>(1)!
+      </div>
+      <div id="hint-box-3" class="hint-output">
+        <strong>Tipp 3 von Justus (Quersummen-Rechnung):</strong><br>
+        Multipliziere die vier projizierten Ziffern <strong>2, 5, 7, 8</strong> mit der Stundenzahl <strong>4</strong> (IV) und bilde die einstellige Quersumme:<br>
+        • 2 × 4 = <strong>8</strong><br>
+        • 5 × 4 = 20 $\rightarrow$ 2 + 0 = <strong>2</strong><br>
+        • 7 × 4 = 28 $\rightarrow$ 2 + 8 = 10 $\rightarrow$ 1 + 0 = <strong>1</strong><br>
+        • 8 × 4 = 32 $\rightarrow$ 3 + 2 = <strong>5</strong> $\rightarrow$ Code: <strong>8215</strong>.
+      </div>
+    </div>
+
+    <!-- Verification Terminal -->
+    <div class="terminal-box">
+      <h3>DETEKTIV-TERMINAL • AUSWERTUNG TAG 10</h3>
+      <div class="input-grid">
+        <div class="field-group">
+          <label for="secret-word">1. Geheimwort (6 Buchstaben):</label>
+          <input type="text" id="secret-word" maxlength="6" placeholder="• • • • • •" autocomplete="off" />
+        </div>
+        <div class="field-group">
+          <label for="secret-code">2. Werkstatt-Code (4 Ziffern):</label>
+          <input type="text" id="secret-code" maxlength="4" inputmode="numeric" placeholder="• • • •" autocomplete="off" />
+        </div>
+      </div>
+
+      <button type="button" class="btn-verify" onclick="verifyTag10()">
+        🔓 Chiffre bestätigen &amp; Fallakte #10 öffnen
+      </button>
+
+      <div id="feedback-error" class="feedback-msg feedback-error"></div>
+
+      <div id="case-solved" class="case-solved">
+        <h4>FALLAKTE #10 FREIGESCHALTET – BÜHNENBILDNER-CHIFFRE GEKNACKT!</h4>
+        <p style="margin: 0 0 10px 0; font-size: 14.5px; color: #e8c652; font-family: 'Courier New', monospace; font-weight: bold;">
+          DECODIERT: „PRISMA“ &nbsp;|&nbsp; SEKTOR-FREQUENZ: 8215
+        </p>
+        <p style="margin: 0 0 10px 0; font-size: 14px;">
+          <strong>Justus schlägt begeistert mit der flachen Hand auf den Schreibtisch:</strong> „PRISMA! Das zentrale Zifferblatt unter dem Parkett der Starlight Roller Rink arbeitet mit einem optischen Prismen- und Spiegelmechanismus, den Elias Vance konstruiert hat! Und Walter Vance hat die Wahrheit gesagt: Jemand anderes hat Lauras entwendeten Kürplan an sich genommen!“
+        </p>
+
+        <div class="dossier-box">
+          <strong>VERMERK IN WALTERS TAGEBUCH • SEITE 42</strong><br>
+          • Mechanismus unter der Bahn: <em>„Optisches Lichtprisma unter Sektor 8215 – wird nur durch die vollständige vierstufige Kürchoreografie aktiviert.“</em><br>
+          • Warnung: <em>„Zwei Teile von Lauras Kürplan fehlen noch! Wenn der Dieb in der Halle nervös wird, könnte er versuchen, die Papiere draußen im Schnee verschwinden zu lassen.“</em>
+        </div>
+
+        <p style="margin: 12px 0 0 0; font-size: 14px; color: #b8e994;">
+          <strong>Peter blickt aus dem Fenster der Zentrale:</strong> „Morgen früh durchkämmen wir das gesamte Außengelände der Starlight Roller Rink im Schnee! Wenn der Dieb den dritten Teil von Lauras Kürplan verloren oder versteckt hat, finden wir ihn!“
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // --- WEB AUDIO API SOUNDSCAPE ---
+  let audioCtx = null;
+  let isBgPlaying = false;
+  let bgTimer = null;
+  let stepIndex = 0;
+
+  function initAudio() {
+    if (!audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContext();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  function playBgStep() {
+    if (!isBgPlaying || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const bassNotes = [73.42, 82.41, 65.41, 73.42, 55.0, 65.41, 82.41, 73.42];
+    const chimeNotes = [440.0, 523.25, 659.25, 587.33, 493.88, 523.25, 440.0, 392.0];
+    const idx = stepIndex % bassNotes.length;
+
+    const bass = audioCtx.createOscillator();
+    const bassGain = audioCtx.createGain();
+    bass.type = 'sine';
+    bass.frequency.setValueAtTime(bassNotes[idx], now);
+    bassGain.gain.setValueAtTime(0.001, now);
+    bassGain.gain.linearRampToValueAtTime(0.045, now + 0.35);
+    bassGain.gain.exponentialRampToValueAtTime(0.001, now + 2.3);
+    bass.connect(bassGain);
+    bassGain.connect(audioCtx.destination);
+    bass.start(now);
+    bass.stop(now + 2.4);
+
+    if (stepIndex % 2 === 0) {
+      const chime = audioCtx.createOscillator();
+      const chimeGain = audioCtx.createGain();
+      chime.type = 'triangle';
+      chime.frequency.setValueAtTime(chimeNotes[idx], now);
+      chimeGain.gain.setValueAtTime(0.001, now);
+      chimeGain.gain.linearRampToValueAtTime(0.014, now + 0.06);
+      chimeGain.gain.exponentialRampToValueAtTime(0.0005, now + 1.5);
+      chime.connect(chimeGain);
+      chimeGain.connect(audioCtx.destination);
+      chime.start(now);
+      chime.stop(now + 1.6);
+    }
+    stepIndex++;
+  }
+
+  function playGearClick() {
+    if (!audioCtx || !isBgPlaying) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(420, now);
+    osc.frequency.exponentialRampToValueAtTime(140, now + 0.045);
+    gain.gain.setValueAtTime(0.07, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.055);
+  }
+
+  function playPrismLockSound() {
+    if (!audioCtx || !isBgPlaying) return;
+    [329.63, 415.30, 493.88, 659.25].forEach((f, i) => {
+      const now = audioCtx.currentTime + i * 0.08;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(f, now);
+      gain.gain.setValueAtTime(0.07, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.7);
+    });
+  }
+
+  function startBgMusic() {
+    if (bgTimer) clearInterval(bgTimer);
+    playBgStep();
+    bgTimer = setInterval(playBgStep, 2200);
+  }
+
+  function updateAudioUI() {
+    const dot = document.getElementById('pulse-dot');
+    const label = document.getElementById('audio-label');
+    const btn = document.getElementById('toggle-audio-btn');
+    if (isBgPlaying) {
+      dot.classList.remove('muted');
+      label.textContent = 'Ton: Hollywood Atelier-Atmosphäre';
+      btn.textContent = 'Ton aus';
+    } else {
+      dot.classList.add('muted');
+      label.textContent = 'Ton: Ausgeschaltet';
+      btn.textContent = 'Ton einschalten';
+    }
+  }
+
+  function startExperience(withSound) {
+    document.getElementById('audio-overlay').style.display = 'none';
+    if (withSound) {
+      initAudio();
+      isBgPlaying = true;
+      startBgMusic();
+    }
+    updateAudioUI();
+  }
+
+  function toggleAudio() {
+    if (!isBgPlaying) {
+      initAudio();
+      isBgPlaying = true;
+      startBgMusic();
+    } else {
+      isBgPlaying = false;
+      if (bgTimer) clearInterval(bgTimer);
+    }
+    updateAudioUI();
+  }
+
+  // --- 3-RING OPTICAL PRISM CIPHER ---
+  const HOURS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+  const COLORS = [
+    { name: "ROT", hex: "#e74c3c" },
+    { name: "GOLD", hex: "#d4af37" },
+    { name: "BLAU", hex: "#3498db" },
+    { name: "SMARAGD", hex: "#2ecc71" },
+    { name: "VIOLETT", hex: "#9b59b6" },
+    { name: "SILBER", hex: "#bdc3c7" }
+  ];
+  const OFFSETS = ["+2", "+3", "+5", "+7", "+9", "+11"];
+
+  // Richtige Kalibrierung: IV (index 3), BLAU (index 2), +7 (index 3)
+  let ringIdx = [0, 0, 0];
+  let prismActive = false;
+
+  const canvas = document.getElementById('prism-canvas');
+  const ctx = canvas.getContext('2d');
+
+  function drawPrismDisc() {
+    const cx = canvas.width / 2;
+    const cy = canvas.height / 2;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Hintergrund
+    const bgGrad = ctx.createRadialGradient(cx, cy, 10, cx, cy, 170);
+    bgGrad.addColorStop(0, prismActive ? "#162d47" : "#101824");
+    bgGrad.addColorStop(1, "#090e16");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Äußerer Messingring (12 Stunden)
+    ctx.beginPath();
+    ctx.arc(cx, cy, 152, 0, Math.PI * 2);
+    ctx.fillStyle = "#192434";
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#d4af37";
+    ctx.stroke();
+
+    for (let i = 0; i < 12; i++) {
+      const rel = (i - ringIdx[0] + 12) % 12;
+      const angle = (rel * 30 - 90) * (Math.PI / 180);
+      const tx = cx + Math.cos(angle) * 130;
+      const ty = cy + Math.sin(angle) * 130;
+
+      ctx.fillStyle = i === ringIdx[0] ? "#e8c652" : "#8fa3ba";
+      ctx.font = i === ringIdx[0] ? "bold 15px Courier New, monospace" : "13px Courier New, monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(HOURS[i], tx, ty);
+    }
+
+    // Mittlerer Prismenring (Farbfilter)
+    const activeColor = COLORS[ringIdx[1]];
+    ctx.beginPath();
+    ctx.arc(cx, cy, 106, 0, Math.PI * 2);
+    ctx.fillStyle = "#121b28";
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = activeColor.hex;
+    ctx.stroke();
+
+    for (let c = 0; c < COLORS.length; c++) {
+      const rel = (c - ringIdx[1] + COLORS.length) % COLORS.length;
+      const angle = (rel * 60 - 90) * (Math.PI / 180);
+      const tx = cx + Math.cos(angle) * 86;
+      const ty = cy + Math.sin(angle) * 86;
+
+      ctx.beginPath();
+      ctx.arc(tx, ty, c === ringIdx[1] ? 11 : 7, 0, Math.PI * 2);
+      ctx.fillStyle = COLORS[c].hex;
+      ctx.fill();
+      if (c === ringIdx[1]) {
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#ffffff";
+        ctx.stroke();
+      }
+    }
+
+    // Innerer Versatzring
+    ctx.beginPath();
+    ctx.arc(cx, cy, 62, 0, Math.PI * 2);
+    ctx.fillStyle = "#0e1621";
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#6c829e";
+    ctx.stroke();
+
+    ctx.fillStyle = "#e8c652";
+    ctx.font = "bold 18px Courier New, monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(OFFSETS[ringIdx[2]], cx, cy - 10);
+
+    ctx.fillStyle = prismActive ? "#74b9ff" : "#7f92a8";
+    ctx.font = "bold 10px Courier New, monospace";
+    ctx.fillText(prismActive ? "FOKUS AKTIV" : "KEIN FOKUS", cx, cy + 12);
+
+    // Fokus-Zeiger oben (12-Uhr-Position)
+    ctx.fillStyle = prismActive ? "#2ecc71" : "#e74c3c";
+    ctx.beginPath();
+    ctx.moveTo(cx, 6);
+    ctx.lineTo(cx - 9, 22);
+    ctx.lineTo(cx + 9, 22);
+    ctx.closePath();
+    ctx.fill();
+
+    // Lichtstrahlen bei aktivem Prisma
+    if (prismActive) {
+      ctx.save();
+      ctx.strokeStyle = "rgba(52, 152, 219, 0.45)";
+      ctx.lineWidth = 2;
+      for (let r = 0; r < 4; r++) {
+        const a = (r * 90 + 45) * (Math.PI / 180);
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(a) * 35, cy + Math.sin(a) * 35);
+        ctx.lineTo(cx + Math.cos(a) * 155, cy + Math.sin(a) * 155);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+
+  function stepRing(ringIndex, delta) {
+    playGearClick();
+    if (ringIndex === 0) {
+      ringIdx[0] = (ringIdx[0] + delta + HOURS.length) % HOURS.length;
+      document.getElementById('ring-val-0').textContent = HOURS[ringIdx[0]];
+    } else if (ringIndex === 1) {
+      ringIdx[1] = (ringIdx[1] + delta + COLORS.length) % COLORS.length;
+      document.getElementById('ring-val-1').textContent = COLORS[ringIdx[1]].name;
+    } else if (ringIndex === 2) {
+      ringIdx[2] = (ringIdx[2] + delta + OFFSETS.length) % OFFSETS.length;
+      document.getElementById('ring-val-2').textContent = OFFSETS[ringIdx[2]];
+    }
+    evaluatePrism();
+  }
+
+  function evaluatePrism() {
+    const statusBadge = document.getElementById('prism-status');
+    const readoutBox = document.getElementById('projection-readout');
+    const streamEl = document.getElementById('proj-stream');
+    const subEl = document.getElementById('proj-sub');
+
+    const wasActive = prismActive;
+    // Ziel: IV (3), BLAU (2), +7 (3)
+    prismActive = (ringIdx[0] === 3 && ringIdx[1] === 2 && ringIdx[2] === 3);
+
+    if (prismActive) {
+      if (!wasActive) playPrismLockSound();
+      statusBadge.textContent = "Prisma: Fokussiert!";
+      statusBadge.classList.add('active');
+      readoutBox.classList.add('unlocked');
+      // Buchstaben: W, Y, P, Z, T, H (-7 => P, R, I, S, M, A)
+      // Ziffern: 2, 5, 7, 8 (*4 => 8, 20->2, 28->10->1, 32->5 => 8215)
+      streamEl.textContent = "BUCHSTABEN: W - Y - P - Z - T - H  |  ZIFFERN: 2 - 5 - 7 - 8";
+      subEl.textContent = "Jetzt die Umrechnungsformel (Stufe 2) aus Walters Tagebuch anwenden!";
+    } else {
+      statusBadge.textContent = "Prisma: Deaktiviert";
+      statusBadge.classList.remove('active');
+      readoutBox.classList.remove('unlocked');
+      streamEl.textContent = "KEIN FOKUS • RINGE KALIBRIEREN";
+      subEl.textContent = "Stelle alle drei Ringe nach den Tagebuch-Notizen ein.";
+    }
+    drawPrismDisc();
+  }
+
+  function toggleHint(num) {
+    playGearClick();
+    const box = document.getElementById(`hint-box-${num}`);
+    const btn = document.getElementById(`hint-btn-${num}`);
+    const isOpen = box.style.display === 'block';
+    box.style.display = isOpen ? 'none' : 'block';
+    if (!isOpen) btn.classList.add('revealed');
+  }
+
+  function verifyTag10() {
+    const wordInp = document.getElementById('secret-word');
+    const codeInp = document.getElementById('secret-code');
+    const errBox = document.getElementById('feedback-error');
+    const solvedBox = document.getElementById('case-solved');
+
+    const wordVal = wordInp.value.replace(/[^a-zA-Z]/g, '').toUpperCase();
+    const codeVal = codeInp.value.replace(/\D/g, '');
+
+    errBox.style.display = 'none';
+
+    if (!prismActive) {
+      errBox.textContent = 'Justus runzelt die Stirn: „Kalibriert zuerst die drei Ringe des Prismen-Projektors (Stunde, Farbe und Spind-Versatz), damit die verschlüsselten Zeichen sichtbar werden!“';
+      errBox.style.display = 'block';
+      return;
+    }
+
+    if (wordVal !== "PRISMA" || codeVal !== "8215") {
+      errBox.textContent = `Noch nicht ganz richtig (Wort: ${wordVal || '—'}, Code: ${codeVal || '—'}). Bob prüft seine Rechnung: „Habt ihr bei jedem Buchstaben 7 Schritte im Alphabet zurückgezählt und die vier Ziffern mit 4 multipliziert sowie die einstellige Quersumme gebildet?“`;
+      errBox.style.display = 'block';
+      return;
+    }
+
+    playPrismLockSound();
+    wordInp.disabled = true;
+    codeInp.disabled = true;
+    solvedBox.style.display = 'block';
+    setTimeout(() => {
+      solvedBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 120);
+  }
+
+  drawPrismDisc();
+</script>
+</body>
+</html>

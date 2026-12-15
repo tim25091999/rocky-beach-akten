@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Die drei ??? – Akte Tag 12: Der rote Lieferwagen und die drei Kassenbons</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy: {
+            950: '#0b111a',
+            900: '#131c28',
+            850: '#172233',
+            800: '#1d2b40',
+            700: '#2a3d59',
+          },
+          gold: {
+            400: '#ebd070',
+            500: '#d4af37',
+            600: '#b59124',
+          },
+          detective: {
+            red: '#e74c3c',
+            blue: '#3498db',
+          }
+        },
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          serif: ['Lora', 'Georgia', 'serif'],
+          mono: ['JetBrains Mono', 'monospace'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background-color: #131c28;
+    color: #eef3f8;
+  }
+  /* Thermal Paper Receipt with Jagged Bottom & Top Edge */
+  .receipt-paper {
+    background: linear-gradient(180deg, #fcfaf2 0%, #f5efe0 100%);
+    color: #1e1b18;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    border-left: 1px solid #d8ceb8;
+    border-right: 1px solid #d8ceb8;
+  }
+  .receipt-paper::before,
+  .receipt-paper::after {
+    content: "";
+    position: absolute;
+    left: -1px;
+    right: -1px;
+    height: 8px;
+    background-size: 16px 8px;
+    background-repeat: repeat-x;
+  }
+  .receipt-paper::before {
+    top: -8px;
+    background-image: linear-gradient(135deg, transparent 50%, #fcfaf2 50%),
+                      linear-gradient(225deg, transparent 50%, #fcfaf2 50%);
+  }
+  .receipt-paper::after {
+    bottom: -8px;
+    background-image: linear-gradient(45deg, transparent 50%, #f5efe0 50%),
+                      linear-gradient(315deg, transparent 50%, #f5efe0 50%);
+  }
+  /* Metallic Lock Drum Styling */
+  .lock-drum {
+    background: linear-gradient(180deg, #aeb8c4 0%, #ffffff 48%, #9aa6b5 100%);
+    color: #101620;
+    box-shadow: inset 0 3px 6px rgba(0,0,0,0.45), 0 4px 10px rgba(0,0,0,0.5);
+  }
+</style>
+</head>
+<body class="bg-navy-900 text-slate-100 antialiased selection:bg-gold-500 selection:text-navy-950">
+
+  <!-- Audio Start Overlay -->
+  <div id="audio-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-navy-950/95 px-6 text-center backdrop-blur-md">
+    <div class="font-mono text-4xl font-extrabold tracking-[0.35em] mb-3">
+      <span class="text-white">?</span><span class="text-detective-red">?</span><span class="text-detective-blue">?</span>
+    </div>
+    <div class="inline-block rounded-full border border-gold-500/40 bg-gold-500/10 px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-widest text-gold-400 mb-3">
+      Adventskalender • 12. Dezember • Halbzeit
+    </div>
+    <h1 class="font-sans text-2xl sm:text-3xl font-extrabold text-white mb-2">
+      Ermittlungsakte Tag 12
+    </h1>
+    <p class="font-sans text-sm sm:text-base text-slate-300 max-w-md mb-7 leading-relaxed">
+      Kapitel 12: Der rote Lieferwagen und die drei Kassenbons<br>
+      <span class="text-slate-400 text-xs">Gebrauchtwarencenter Titus Jonas &amp; Zentrale, Rocky Beach</span>
+    </p>
+    <button type="button" onclick="startExperience(true)" class="w-full max-w-xs rounded-xl bg-gradient-to-r from-amber-600 via-gold-500 to-gold-400 px-6 py-4 font-sans text-base font-extrabold text-navy-950 shadow-lg shadow-gold-500/25 transition active:scale-95">
+      🔊 Akte mit Ton öffnen
+    </button>
+    <button type="button" onclick="startExperience(false)" class="mt-3 w-full max-w-xs rounded-xl border border-navy-700 bg-navy-850/70 px-5 py-2.5 font-sans text-xs font-semibold text-slate-300 transition hover:border-slate-500 active:scale-95">
+      Lautlos fortfahren
+    </button>
+  </div>
+
+  <!-- Sticky Top Audio Bar -->
+  <header class="sticky top-0 z-40 border-b border-navy-700/80 bg-navy-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-3xl items-center justify-between px-4 py-2.5">
+      <div class="flex items-center gap-2.5">
+        <span class="font-mono text-sm font-extrabold tracking-widest">
+          <span class="text-white">?</span><span class="text-detective-red">?</span><span class="text-detective-blue">?</span>
+        </span>
+        <span class="h-3.5 w-px bg-navy-700"></span>
+        <div class="flex items-center gap-2 text-xs text-slate-300 font-sans">
+          <span id="pulse-dot" class="inline-block h-2 w-2 rounded-full bg-slate-500"></span>
+          <span id="audio-label">Ton: Ausgeschaltet</span>
+        </div>
+      </div>
+      <button type="button" id="toggle-audio-btn" onclick="toggleAudio()" class="rounded-lg border border-navy-700 bg-navy-800 px-3 py-1.5 font-sans text-xs font-semibold text-slate-200 transition hover:border-gold-500/60 active:scale-95">
+        Ton einschalten
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="mx-auto max-w-3xl px-4 sm:px-6 pt-6 pb-20">
+
+    <!-- Chapter Header Card -->
+    <section class="mb-8 rounded-2xl border border-gold-500/45 border-l-4 border-l-gold-500 bg-gradient-to-br from-navy-850 to-navy-800 p-5 sm:p-7 shadow-2xl">
+      <div class="font-mono text-xs font-bold uppercase tracking-widest text-gold-400 mb-2">
+        TAG 12 | 12. DEZEMBER • HALBZEIT
+      </div>
+      <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-white leading-snug mb-2">
+        Kapitel 12: Der rote Lieferwagen und die drei Kassenbons
+      </h1>
+      <p class="font-serif italic text-sm text-slate-300">
+        Ort: Gebrauchtwarencenter Titus Jonas und Zentrale, Rocky Beach
+      </p>
+    </section>
+
+    <!-- Extended Hyphen-Free Story Prose -->
+    <article class="font-serif text-base sm:text-[17.5px] leading-[1.78] text-slate-200 space-y-5">
+      <p>
+        Ein eisiger Nordwind fegte am Vormittag des zwölften Dezembers über den verschneiten Schrottplatz von Titus Jonas und ließ die bunten Lichterketten über dem Eingangstor leise klirren. Während Tante Mathilda in der warmen Küche frisch gebackene Zimtsterne auf ein Blech schichtete und Onkel Titus im Hauptbüro über seinen Geschäftsbüchern brütete, herrschte in der geheimen Zentrale der drei Fragezeichen fieberhafte Betriebsamkeit.
+      </p>
+
+      <p>
+        Justus Jonas hatte die zerknitterte Lieferquittung aus der Stahlkassette vorsichtig geglättet und unter die helle Schreibtischlampe gelegt. Daneben breitete Bob Andrews alle Beweisstücke aus, die die Detektei in den vergangenen elf Tagen zusammengetragen hatte, während Peter Shaw unruhig zwischen der Bücherwand und dem kleinen Beobachtungsfenster hin und her tigerte.
+      </p>
+
+      <p>
+        „Das ergibt alles einen höchst verdächtigen Zusammenhang, Kollegen“, erklärte Justus und zupfte sich nachdenklich an der Unterlippe. „Erstens haben wir das Zielwort Wagen aus dem Zifferblattsudoku entschlüsselt. Zweitens trägt dieser Beleg hier eindeutig den Stempel von Onkel Titus Gebrauchtwarencenter, ausgestellt gestern Nachmittag um sechzehn Uhr zweiundvierzig für einen roten Mietlieferwagen samt zwei schweren Transportkisten und einer Teleskopleiter. Und drittens habe ich diesen roten Wagen gestern selbst vom Hof fahren sehen!“
+      </p>
+
+      <p>
+        Peter blieb abrupt stehen und schlug sich mit der flachen Hand vor die Stirn. „Moment mal, Erster! Du glaubst doch nicht im Ernst, dass Onkel Titus oder Tante Mathilda irgendetwas mit dem Diebstahl von Lauras Kürplan zu tun haben?“
+      </p>
+
+      <p>
+        „Natürlich nicht, Zweiter!“, winkte Justus sofort ab. „Onkel Titus hat den Wagen lediglich vermietet und das Zubehör verkauft, ohne zu ahnen, wofür es verwendet werden sollte. Viel interessanter ist die Frage, wer gestern Nachmittag hier auf dem Schrottplatz war und den Beleg später aus Versehen in der Stahlkassette hinter der Starlight Roller Rink verloren hat!“
+      </p>
+
+      <p>
+        In diesem Augenblick klopfte es energisch an der verborgenen Tür des Wohnwagens. Bob schob den Riegel zurück, und herein trat Onkel Titus in seiner dicken karierten Flanelljacke, dicht gefolgt von einem sichtlich nervösen Arthur Higgins, der seinen abgewetzten Wollhut verlegen in den Händen knetete.
+      </p>
+
+      <p>
+        „Guten Morgen, Jungs“, brummte Onkel Titus mit seiner tiefen, herzlichen Stimme. „Mr. Higgins kam gerade herüber, um noch einmal nach dem Rechten zu sehen. Da dachte ich mir, ich bringe ihn direkt zu euch in euer Hauptquartier.“
+      </p>
+
+      <p>
+        Justus musterte den Besitzer der Starlight Roller Rink aufmerksam durch seine zusammengekniffenen Augen. „Guten Morgen, Mr. Higgins. Ihr Besuch kommt uns äußerst gelegen. Sagen Sie uns bitte ganz offen: Warum haben Sie uns verschwiegen, dass Sie gestern Nachmittag hier auf dem Schrottplatz waren?“
+      </p>
+
+      <p>
+        Arthur Higgins zuckte zusammen, als hätte ihn ein elektrischer Schlag getroffen. Sein blasses Gesicht rötete sich augenblicklich, und er warf einen hilfesuchenden Blick zu Onkel Titus hinüber, bevor er schwer seufzend auf einem der alten Polsterstühle Platz nahm.
+      </p>
+
+      <div class="py-3 text-center font-mono text-lg font-bold tracking-[0.6em] text-gold-500">
+        • • •
+      </div>
+
+      <p>
+        „Es tut mir ja so leid, Justus“, stammelte Mr. Higgins mit belegter Stimme und senkte den Blick auf seine schneefeuchten Stiefel. „Ich wollte euch wirklich nicht anlügen! Aber ich habe mich so geschämt. Durch den endlosen Schneesturm sind in den letzten zehn Tagen kaum zahlende Gäste auf die Bahn gekommen, während die Kosten für die Heizung und das Schneeräumen ins Unermessliche gestiegen sind.“
+      </p>
+
+      <p>
+        Onkel Titus nickte bedächtig und legte seinem alten Bekannten beruhigend eine Hand auf die Schulter. „Arthur hat gestern um sechzehn Uhr zweiundvierzig unsere alten Ersatzlautsprecher und zwei schwere Bühnenscheinwerfer aus seinem Lager bei mir versetzt, damit er die Stromrechnung für die Weihnachtsgala bezahlen kann. Ich habe ihm versprochen, die Sachen im Januar zum selben Preis wieder zurückzugeben.“
+      </p>
+
+      <p>
+        Bob blickte überrascht auf die Lieferquittung auf dem Schreibtisch. „Aber wenn Sie die Lautsprecher nur verkauft haben, Mr. Higgins, wer hat dann auf derselben Quittung den roten Lieferwagen gemietet und die Teleskopleiter mitgenommen?“
+      </p>
+
+      <p>
+        Mr. Higgins runzelte verwirrt die Stirn. „Ich hatte doch gar kein eigenes Fahrzeug dabei! Als ich hier auf den Hof kam, stand Notar Arthur Sterling bereits am Tresen von Titus und hat gerade genau diesen roten Mietwagen beladen! Er sagte mir, er müsse dringend alte Aktenkartons aus seinem Archiv in das Lagerhaus am Hafen bringen, und bot mir sogar an, mich ein Stück mitzunehmen.“
+      </p>
+
+      <p>
+        Im Wohnwagen wurde es mit einem Schlag totenstill. Justus, Peter und Bob tauschten einen langen, vielsagenden Blick aus.
+      </p>
+
+      <p>
+        „Notar Arthur Sterling!“, wiederholte Justus langsam und lehnte sich in seinem Drehsessel zurück. „Alles fügt sich zusammen wie die Zahnräder eines Schweizer Präzisionsuhrwerks! Sterling hat Stiefelgröße dreiundvierzig, genau wie die Abdrücke im Neuschnee hinter dem Geräteschuppen. Während Sie vorne im Büro mit Onkel Titus verhandelten, hat Sterling Ihre unterschriebene Quittung als Deckmantel genutzt, den roten Lieferwagen beladen und ist heute Nacht heimlich zur Halle gefahren, um Lauras neuen Kürplan aus dem Trainingsfach zu stehlen!“
+      </p>
+
+      <p>
+        „Aber warum sollte ausgerechnet mein eigener Notar so etwas tun?“, rief Mr. Higgins fassungslos aus. „Er hat mir doch versichert, er wolle mir helfen, einen fairen Käufer für die Halle zu finden!“
+      </p>
+
+      <p>
+        „Weil Sterling längst insgeheim für Victor Vance arbeitet!“, erklärte Justus mit Nachdruck. „Wenn Laura an Heiligabend ihre Kür nicht laufen kann, fällt die große Weihnachtsgala ins Wasser, Sie gehen bankrott, und Victor Vance bekommt das Grundstück samt dem verborgenen Zifferblatt zum Spottpreis!“
+      </p>
+
+      <div class="py-3 text-center font-mono text-lg font-bold tracking-[0.6em] text-gold-500">
+        • • •
+      </div>
+
+      <p>
+        Nachdem Mr. Higgins tief erschüttert, aber fest entschlossen, Sterling keinen einzigen Vertrag mehr zu unterschreiben, den Wohnwagen verlassen hatte, wandte sich Justus wieder dem Ausbreitungstisch zu.
+      </p>
+
+      <p>
+        „Eine Sache bleibt noch zu klären, Kollegen“, sagte der Erste Detektiv und deutete auf eine verplombte metallene Archivkassette in der Ecke der Zentrale, die Onkel Titus vor einigen Tagen aus einer alten Uhrmacherwerkstatt aufgekauft hatte und die laut den Unterlagen einst Elias Vance gehört hatte. „Auf der Rückseite der Lieferquittung stehen handschriftliche Zeitvermerke, die auf unsere drei bisherigen Kassenbons verweisen: den Beleg vom Pier Diner vom zweiten Dezember, den Nachtmarktbon vom vierten Dezember und den gestrigen Schrottplatzbeleg vom elften Dezember.“
+      </p>
+
+      <p>
+        Bob zog sofort seinen Taschenrechner und seinen Notizblock heran. „Ich verstehe! Jemand hat die Uhrzeiten dieser drei Belege miteinander verknüpft, um den vierstelligen Zugangscode für das alte Zahlenschloss zu verschlüsseln!“
+      </p>
+
+      <p>
+        Peter beugte sich gespannt über die drei Papierstreifen. „Na los, Erster und Dritter! Rechnen wir die Minutenabstände zwischen den drei Uhrzeiten sauber aus und knacken wir das Schloss, bevor Notar Sterling merkt, dass wir ihm auf der Spur sind!“
+      </p>
+    </article>
+
+    <!-- Interactive Puzzle Section -->
+    <section id="investigation-section" class="mt-12 border-t-2 border-dashed border-gold-500/45 pt-8 font-sans">
+      <div class="inline-flex items-center gap-2 rounded-md border border-gold-500/45 bg-gold-500/15 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-gold-400 mb-3">
+        Beweislabor • Meta-Kassenbon-Trilogie
+      </div>
+      <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white mb-2">
+        Die drei Kassenbons &amp; Elias Vances Archivkassette
+      </h2>
+      <p class="text-sm text-slate-300 mb-6 leading-relaxed">
+        Inspiziert alle <strong class="text-white">drei Beweis-Kassenbons</strong> durch Antippen, berechnet die exakten Minutenabstände anhand der <strong class="text-gold-400">Dechiffrier-Vorschrift</strong> und stellt den vierstelligen Master-Code an den Walzen der historischen Archivkassette ein.
+      </p>
+
+      <!-- 3 Interactive Thermal Receipts Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 pt-2">
+        
+        <!-- Receipt #01 -->
+        <div onclick="toggleReceipt(1)" class="receipt-paper cursor-pointer p-4 font-mono text-xs transition hover:-translate-y-1">
+          <div class="border-b border-dashed border-stone-500 pb-2 mb-2 text-center">
+            <div class="text-[10px] font-bold text-stone-500">ASSERVAT #02-A • TAG 2</div>
+            <div class="text-sm font-extrabold tracking-tight text-stone-900">PIER DINER ROCKY BEACH</div>
+            <div class="text-[11px] text-stone-600">Ocean Pier 14 • Tel. 555-0192</div>
+          </div>
+          <div class="flex justify-between font-bold text-stone-800 mb-2 bg-amber-200/60 px-1.5 py-0.5 rounded">
+            <span>DATUM: 02.12.</span>
+            <span>ZEIT: 14:15</span>
+          </div>
+          <div id="rec-body-1" class="space-y-1 text-[11px] text-stone-700">
+            <div class="flex justify-between"><span>1x Kirschkuchen</span><span>$ 3.50</span></div>
+            <div class="flex justify-between"><span>2x Kakao mit Sahne</span><span>$ 4.80</span></div>
+            <div class="flex justify-between"><span>1x Clam Chowder</span><span>$ 6.20</span></div>
+            <div class="border-t border-dashed border-stone-400 pt-1 mt-1 flex justify-between font-bold text-stone-900">
+              <span>SUMME USD</span><span>$ 14.50</span>
+            </div>
+            <div class="pt-1 text-[10px] text-stone-500 text-center">BON-CODE: 314 • TISCH 04</div>
+          </div>
+        </div>
+
+        <!-- Receipt #02 -->
+        <div onclick="toggleReceipt(2)" class="receipt-paper cursor-pointer p-4 font-mono text-xs transition hover:-translate-y-1">
+          <div class="border-b border-dashed border-stone-500 pb-2 mb-2 text-center">
+            <div class="text-[10px] font-bold text-stone-500">ASSERVAT #05-B • TAG 5/8</div>
+            <div class="text-sm font-extrabold tracking-tight text-stone-900">ROCKY BEACH NIGHT MARKET</div>
+            <div class="text-[11px] text-stone-600">Coast Highway 88 • 24h</div>
+          </div>
+          <div class="flex justify-between font-bold text-stone-800 mb-2 bg-amber-200/60 px-1.5 py-0.5 rounded">
+            <span>DATUM: 04.12.</span>
+            <span>ZEIT: 23:14</span>
+          </div>
+          <div id="rec-body-2" class="space-y-1 text-[11px] text-stone-700">
+            <div class="flex justify-between"><span>1x LED Stirnlampe</span><span>$ 18.90</span></div>
+            <div class="flex justify-between"><span>1x Isolierband Schwarz</span><span>$ 4.50</span></div>
+            <div class="flex justify-between"><span>1x Heißer Pfefferminztee</span><span>$ 2.50</span></div>
+            <div class="border-t border-dashed border-stone-400 pt-1 mt-1 flex justify-between font-bold text-stone-900">
+              <span>SUMME USD</span><span>$ 25.90</span>
+            </div>
+            <div class="pt-1 text-[10px] text-stone-500 text-center">KARTE: **** 8472 • TERMINAL 2</div>
+          </div>
+        </div>
+
+        <!-- Receipt #03 -->
+        <div onclick="toggleReceipt(3)" class="receipt-paper cursor-pointer p-4 font-mono text-xs transition hover:-translate-y-1">
+          <div class="border-b border-dashed border-stone-500 pb-2 mb-2 text-center">
+            <div class="text-[10px] font-bold text-red-800">ASSERVAT #12-C • NEU</div>
+            <div class="text-sm font-extrabold tracking-tight text-stone-900">TITUS JONAS CENTER</div>
+            <div class="text-[11px] text-stone-600">Gebrauchtwaren • Rocky Beach</div>
+          </div>
+          <div class="flex justify-between font-bold text-stone-800 mb-2 bg-amber-200/60 px-1.5 py-0.5 rounded">
+            <span>DATUM: 11.12.</span>
+            <span>ZEIT: 16:42</span>
+          </div>
+          <div id="rec-body-3" class="space-y-1 text-[11px] text-stone-700">
+            <div class="flex justify-between"><span>Ankauf Lautsprecher</span><span>-$ 85.00</span></div>
+            <div class="flex justify-between"><span>Miete Lieferwagen Rot</span><span>$ 45.00</span></div>
+            <div class="flex justify-between"><span>2x Transportkiste + Leiter</span><span>$ 32.00</span></div>
+            <div class="border-t border-dashed border-stone-400 pt-1 mt-1 flex justify-between font-bold text-stone-900">
+              <span>BELEG #0591</span><span>GEZAHLT</span>
+            </div>
+            <div class="pt-1 text-[10px] text-red-800 font-bold text-center">RÜCKSEITE: ZEITFORMEL</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Decipher Formula & Intermediate Check Card -->
+      <div class="mb-6 rounded-2xl border border-gold-500/45 bg-navy-850 p-5 shadow-xl">
+        <div class="font-mono text-xs sm:text-sm font-bold uppercase tracking-wider text-gold-400 border-b border-navy-700 pb-2.5 mb-3.5">
+          📜 Handschriftliche Dechiffrier-Vorschrift (Rückseite Beleg #0591)
+        </div>
+        <ol class="list-decimal pl-5 space-y-2.5 text-xs sm:text-sm text-slate-200 leading-relaxed mb-5">
+          <li>
+            <strong class="text-sky-300">Schritt A (Zeitspanne 1):</strong> Berechne den exakten zeitlichen Abstand in <strong>Minuten</strong> zwischen der Uhrzeit auf <strong>Bon #01 (14:15 Uhr)</strong> und der Uhrzeit auf <strong>Bon #03 (16:42 Uhr)</strong>.
+          </li>
+          <li>
+            <strong class="text-sky-300">Schritt B (Zeitspanne 2):</strong> Berechne den exakten zeitlichen Abstand in <strong>Minuten</strong> zwischen der Uhrzeit auf <strong>Bon #03 (16:42 Uhr)</strong> und der Uhrzeit auf <strong>Bon #02 (23:14 Uhr)</strong>.
+          </li>
+          <li>
+            <strong class="text-gold-400">Schritt C (Meta-Schlüssel):</strong> Addiere beide Minutenzahlen (<strong>Schritt A + Schritt B</strong>) und multipliziere diese Gesamtsumme mit der <strong>Summe der drei Kalendertage</strong> (Tag von Bon #01 + Tag von Bon #02 + Tag von Bon #03). Das Ergebnis ist der vierstellige Code für Elias Vances Archivkassette!
+          </li>
+        </ol>
+
+        <!-- Optional Intermediate Step Self-Check -->
+        <div class="rounded-xl border border-navy-700 bg-navy-900/90 p-3.5">
+          <div class="font-mono text-[11px] font-bold text-slate-400 uppercase mb-2.5">
+            Bobs Zwischenrechnungs-Prüfer (Optional zur Selbstkontrolle)
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end">
+            <div>
+              <label for="step-a-inp" class="block text-[11px] text-slate-300 mb-1">Schritt A (Minuten 14:15 → 16:42):</label>
+              <input type="text" id="step-a-inp" inputmode="numeric" maxlength="4" placeholder="Minuten" class="w-full rounded-lg border border-navy-700 bg-navy-950 px-3 py-2 text-center font-mono text-sm font-bold text-white outline-none focus:border-sky-400" />
+            </div>
+            <div>
+              <label for="step-b-inp" class="block text-[11px] text-slate-300 mb-1">Schritt B (Minuten 16:42 → 23:14):</label>
+              <input type="text" id="step-b-inp" inputmode="numeric" maxlength="4" placeholder="Minuten" class="w-full rounded-lg border border-navy-700 bg-navy-950 px-3 py-2 text-center font-mono text-sm font-bold text-white outline-none focus:border-sky-400" />
+            </div>
+            <button type="button" onclick="checkIntermediateSteps()" class="rounded-lg border border-sky-500/45 bg-sky-500/15 px-3 py-2 text-xs font-bold text-sky-300 transition hover:bg-sky-500/25 active:scale-95">
+              Zwischenwerte prüfen
+            </button>
+          </div>
+          <div id="step-check-msg" class="mt-2.5 hidden text-xs font-medium"></div>
+        </div>
+      </div>
+
+      <!-- 3-Stage Progressive Hints -->
+      <div class="mb-6 rounded-2xl border border-navy-700 bg-navy-850/90 p-4 sm:p-5">
+        <div class="text-xs sm:text-sm font-bold text-gold-400 mb-3">
+          💡 Detektiv-Hilfe (3-Stufen-Tippsystem bei Bedarf)
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button type="button" id="hint-btn-1" onclick="toggleHint(1)" class="rounded-xl border border-navy-700 bg-navy-800 px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-gold-500/50 active:scale-95">
+            Tipp 1: Bobs Minuten-Check
+          </button>
+          <button type="button" id="hint-btn-2" onclick="toggleHint(2)" class="rounded-xl border border-navy-700 bg-navy-800 px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-gold-500/50 active:scale-95">
+            Tipp 2: Peters Tages-Summe
+          </button>
+          <button type="button" id="hint-btn-3" onclick="toggleHint(3)" class="rounded-xl border border-navy-700 bg-navy-800 px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-gold-500/50 active:scale-95">
+            Tipp 3: Justus' Endrechnung
+          </button>
+        </div>
+
+        <div id="hint-box-1" class="mt-3 hidden rounded-xl border-l-4 border-gold-500 bg-navy-950/90 p-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+          <strong class="text-gold-400">Tipp 1 (Bob Andrews):</strong><br>
+          • <em>Schritt A:</em> Von 14:15 Uhr bis 16:42 Uhr vergehen genau <strong>2 Stunden und 27 Minuten</strong> $\rightarrow$ 2 × 60 + 27 = <strong>147 Minuten</strong>.<br>
+          • <em>Schritt B:</em> Von 16:42 Uhr bis 23:14 Uhr vergehen genau <strong>6 Stunden und 32 Minuten</strong> $\rightarrow$ 6 × 60 + 32 = <strong>392 Minuten</strong>.
+        </div>
+
+        <div id="hint-box-2" class="mt-3 hidden rounded-xl border-l-4 border-gold-500 bg-navy-950/90 p-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+          <strong class="text-gold-400">Tipp 2 (Peter Shaw):</strong><br>
+          Addiere beide Minutenzahlen: <strong>147 + 392 = 539</strong>. Die drei Kalendertage der Kassenbons sind der <strong>2.</strong> Dezember, der <strong>4.</strong> Dezember und der <strong>11.</strong> Dezember. Ihre Summe beträgt <strong>2 + 4 + 11 = 17</strong>!
+        </div>
+
+        <div id="hint-box-3" class="mt-3 hidden rounded-xl border-l-4 border-gold-500 bg-navy-950/90 p-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+          <strong class="text-gold-400">Tipp 3 (Justus Jonas):</strong><br>
+          Multipliziere die Gesamtminutenzahl mit der Summe der Kalendertage: <strong>539 × 17 = 9163</strong>. Stellt an den vier Walzen der Archivkassette die Kombination <strong>9 – 1 – 6 – 3</strong> ein!
+        </div>
+      </div>
+
+      <!-- Interactive 4-Drum Archive Lock -->
+      <div class="rounded-2xl border-2 border-slate-600 bg-gradient-to-b from-slate-800 to-navy-950 p-5 sm:p-6 shadow-2xl">
+        <div class="mx-auto mb-5 max-w-md rounded-lg border border-gold-400 bg-gradient-to-b from-gold-500 to-gold-600 py-2 px-3 text-center font-mono text-xs sm:text-sm font-extrabold tracking-widest text-navy-950 shadow">
+          ELIAS VANCE • ARCHIVKASSETTE 1974
+        </div>
+
+        <div class="mx-auto mb-5 grid max-w-sm grid-cols-4 gap-2.5">
+          <!-- Drum 0 -->
+          <div class="rounded-xl border border-slate-600 bg-navy-950 p-2 text-center">
+            <div class="font-mono text-[10px] font-bold text-gold-400 mb-1.5">WALZE I</div>
+            <button type="button" onclick="stepDrum(0, -1)" class="w-full rounded-md border border-slate-700 bg-navy-800 py-1.5 font-mono text-xs font-bold text-white active:scale-95">▲</button>
+            <div id="drum-0" class="lock-drum my-1.5 rounded-md border-2 border-slate-900 py-2.5 font-mono text-2xl sm:text-3xl font-black">0</div>
+            <button type="button" onclick="stepDrum(0, 1)" class="w-full rounded-md border border-slate-700 bg-navy-800 py-1.5 font-mono text-xs font-bold text-white active:scale-95">▼</button>
+          </div>
+          <!-- Drum 1 -->
+          <div class="rounded-xl border border-slate-600 bg-navy-950 p-2 text-center">
+            <div class="font-mono text-[10px] font-bold text-gold-400 mb-1.5">WALZE II</div>
+            <button type="button" onclick="stepDrum(1, -1)" class="w-full rounded-md border border-slate-700 bg-navy-800 py-1.5 font-mono text-xs font-bold text-white active:scale-95">▲</button>
+            <div id="drum-1" class="lock-drum my-1.5 rounded-md border-2 border-slate-900 py-2.5 font-mono text-2xl sm:text-3xl font-black">0</div>
+            <button type="button" onclick="stepDrum(1, 1)" class="w-full rounded-md border border-slate-700 bg-navy-800 py-1.5 font-mono text-xs font-bold text-white active:scale-95">▼</button>
+          </div>
+          <!-- Drum 2 -->
+          <div class="rounded-xl border border-slate-600 bg-navy-950 p-2 text-center">
+            <div class="font-mono text-[10px] font-bold text-gold-400 mb-1.5">WALZE III</div>
+            <button type="button" onclick="stepDrum(2, -1)" class="w-full rounded-md border border-slate-700 bg-navy-800 py-1.5 font-mono text-xs font-bold text-white active:scale-95">▲</button>
+            <div id="drum-2" class="lock-drum my-1.5 rounded-md border-2 border-slate-900 py-2.5 font-mono text-2xl sm:text-3xl font-black">0</div>
+            <button type="button" onclick="stepDrum(2, 1)" class="w-full rounded-md border border-slate-700 bg-navy-800 py-1.5 font-mono text-xs font-bold text-white active:scale-95">▼</button>
+          </div>
+          <!-- Drum 3 -->
+          <div class="rounded-xl border border-slate-600 bg-navy-950 p-2 text-center">
+            <div class="font-mono text-[10px] font-bold text-gold-400 mb-1.5">WALZE IV</div>
+            <button type="button" onclick="stepDrum(3, -1)" class="w-full rounded-md border border-slate-700 bg-navy-800 py-1.5 font-mono text-xs font-bold text-white active:scale-95">▲</button>
+            <div id="drum-3" class="lock-drum my-1.5 rounded-md border-2 border-slate-900 py-2.5 font-mono text-2xl sm:text-3xl font-black">0</div>
+            <button type="button" onclick="stepDrum(3, 1)" class="w-full rounded-md border border-slate-700 bg-navy-800 py-1.5 font-mono text-xs font-bold text-white active:scale-95">▼</button>
+          </div>
+        </div>
+
+        <button type="button" onclick="unlockArchiveBox()" class="w-full rounded-xl bg-gradient-to-r from-gold-600 via-gold-500 to-gold-400 px-5 py-4 font-sans text-sm sm:text-base font-extrabold uppercase tracking-wider text-navy-950 shadow-lg shadow-gold-500/20 transition active:scale-[0.99]">
+          🔓 Archivkassette entriegeln &amp; Fallakte #12 öffnen
+        </button>
+
+        <div id="feedback-error" class="mt-4 hidden rounded-xl border border-detective-red/60 bg-detective-red/15 p-3.5 text-xs sm:text-sm text-rose-200"></div>
+
+        <!-- Solved Case File #12 -->
+        <div id="case-solved" class="mt-5 hidden rounded-2xl border-2 border-emerald-500 bg-gradient-to-b from-emerald-950/85 to-navy-950 p-5 text-emerald-50 shadow-xl">
+          <div class="font-mono text-sm sm:text-base font-extrabold text-emerald-400 mb-2">
+            ✓ ARCHIVKASSETTE GEÖFFNET – FALLAKTE #12 FREIGESCHALTET!
+          </div>
+          <div class="font-mono text-xs sm:text-sm font-bold text-gold-400 mb-3">
+            META-CODE BESTÄTIGT: 9 – 1 – 6 – 3
+          </div>
+          <p class="text-xs sm:text-sm leading-relaxed text-slate-200 mb-3">
+            <strong>Mit einem satten metallischen Klacken springt der Deckel der schweren Archivkassette auf!</strong> Darin liegt ein in Wachspapier eingeschlagener technischer Schaltplan der <em>Starlight Roller Rink</em> aus dem Jahr 1974 – samt einer eindringlichen Warnung von Elias Vance:
+          </p>
+
+          <!-- Hand-drawn Emergency Power Blueprint Preview -->
+          <div class="rounded-xl border border-[#9c8a65] bg-[#f4ebd3] p-4 text-[#1c1915] font-mono text-xs mb-3">
+            <div class="font-bold text-[#8b1e16] uppercase border-b border-[#9c8a65] pb-1 mb-2">
+              ASSERVAT #12-D • NOTSTROM- &amp; SICHERUNGSPLAN (1974)
+            </div>
+            <p class="font-serif italic text-xs sm:text-sm text-[#2c241b] leading-relaxed">
+              „Wenn der Hauptstrom durch Sturm oder Sabotage ausfällt, hält nur der richtig gepolte Notstromkreis im Kellergeschoss die elektronischen Sicherungen der Hallentüren und des Zifferblatt-Antriebs offen!“
+            </p>
+          </div>
+
+          <p class="text-xs sm:text-sm leading-relaxed text-emerald-200">
+            <strong>Justus runzelt besorgt die Stirn, während draußen der Wind um den Wohnwagen heult:</strong> „Notar Sterling weiß, dass wir ihm auf der Spur sind! Und morgen ist Freitag, der dreizehnte Dezember. Wenn er versucht, die Halle lahmzulegen oder nachts in den Keller einzudringen, müssen wir diesen Schaltplan in- und auswendig kennen!“
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<script>
+  // --- WEB AUDIO API SOUNDSCAPE ---
+  let audioCtx = null;
+  let isBgPlaying = false;
+  let bgTimer = null;
+  let stepIndex = 0;
+
+  function initAudio() {
+    if (!audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContext();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  function playBgStep() {
+    if (!isBgPlaying || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const bassNotes = [73.42, 65.41, 82.41, 73.42, 55.0, 65.41, 73.42, 61.74];
+    const chimeNotes = [392.0, 440.0, 523.25, 493.88, 440.0, 392.0, 329.63, 392.0];
+    const idx = stepIndex % bassNotes.length;
+
+    const bass = audioCtx.createOscillator();
+    const bassGain = audioCtx.createGain();
+    bass.type = 'sine';
+    bass.frequency.setValueAtTime(bassNotes[idx], now);
+    bassGain.gain.setValueAtTime(0.001, now);
+    bassGain.gain.linearRampToValueAtTime(0.045, now + 0.35);
+    bassGain.gain.exponentialRampToValueAtTime(0.001, now + 2.3);
+    bass.connect(bassGain);
+    bassGain.connect(audioCtx.destination);
+    bass.start(now);
+    bass.stop(now + 2.4);
+
+    if (stepIndex % 2 === 0) {
+      const chime = audioCtx.createOscillator();
+      const chimeGain = audioCtx.createGain();
+      chime.type = 'triangle';
+      chime.frequency.setValueAtTime(chimeNotes[idx], now);
+      chimeGain.gain.setValueAtTime(0.001, now);
+      chimeGain.gain.linearRampToValueAtTime(0.015, now + 0.06);
+      chimeGain.gain.exponentialRampToValueAtTime(0.0005, now + 1.6);
+      chime.connect(chimeGain);
+      chimeGain.connect(audioCtx.destination);
+      chime.start(now);
+      chime.stop(now + 1.7);
+    }
+    stepIndex++;
+  }
+
+  function playClickSound(freq = 500) {
+    if (!audioCtx || !isBgPlaying) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, now);
+    osc.frequency.exponentialRampToValueAtTime(160, now + 0.04);
+    gain.gain.setValueAtTime(0.07, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.05);
+  }
+
+  function playUnlockChime() {
+    if (!audioCtx || !isBgPlaying) return;
+    [329.63, 415.30, 493.88, 659.25].forEach((f, i) => {
+      const now = audioCtx.currentTime + i * 0.09;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(f, now);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.75);
+    });
+  }
+
+  function startBgMusic() {
+    if (bgTimer) clearInterval(bgTimer);
+    playBgStep();
+    bgTimer = setInterval(playBgStep, 2200);
+  }
+
+  function updateAudioUI() {
+    const dot = document.getElementById('pulse-dot');
+    const label = document.getElementById('audio-label');
+    const btn = document.getElementById('toggle-audio-btn');
+    if (isBgPlaying) {
+      dot.classList.remove('bg-slate-500');
+      dot.classList.add('bg-emerald-400');
+      label.textContent = 'Ton: Zentrale Schrottplatz';
+      btn.textContent = 'Ton aus';
+    } else {
+      dot.classList.remove('bg-emerald-400');
+      dot.classList.add('bg-slate-500');
+      label.textContent = 'Ton: Ausgeschaltet';
+      btn.textContent = 'Ton einschalten';
+    }
+  }
+
+  function startExperience(withSound) {
+    document.getElementById('audio-overlay').style.display = 'none';
+    if (withSound) {
+      initAudio();
+      isBgPlaying = true;
+      startBgMusic();
+    }
+    updateAudioUI();
+  }
+
+  function toggleAudio() {
+    if (!isBgPlaying) {
+      initAudio();
+      isBgPlaying = true;
+      startBgMusic();
+    } else {
+      isBgPlaying = false;
+      if (bgTimer) clearInterval(bgTimer);
+    }
+    updateAudioUI();
+  }
+
+  // --- RECEIPT HIGHLIGHT & INTERMEDIATE CHECK ---
+  function toggleReceipt(num) {
+    playClickSound(620);
+  }
+
+  function checkIntermediateSteps() {
+    playClickSound(560);
+    const valA = document.getElementById('step-a-inp').value.replace(/\D/g, '');
+    const valB = document.getElementById('step-b-inp').value.replace(/\D/g, '');
+    const msgEl = document.getElementById('step-check-msg');
+
+    msgEl.classList.remove('hidden', 'text-emerald-400', 'text-rose-300', 'text-amber-300');
+
+    if (!valA && !valB) {
+      msgEl.textContent = 'Tragt zuerst eure Minutenwerte für Schritt A und/oder Schritt B ein.';
+      msgEl.classList.add('text-amber-300');
+      return;
+    }
+
+    const okA = valA === '147';
+    const okB = valB === '392';
+
+    if (okA && okB) {
+      msgEl.textContent = '✓ Perfekt! Beide Minutenwerte (147 Min. und 392 Min.) stimmen exakt! Jetzt noch Schritt C berechnen.';
+      msgEl.classList.add('text-emerald-400');
+    } else {
+      msgEl.textContent = `Zwischenstand: Schritt A (${valA || '—'}) ist ${okA ? 'richtig ✓' : 'noch nicht ganz korrekt ✗'}, Schritt B (${valB || '—'}) ist ${okB ? 'richtig ✓' : 'noch nicht ganz korrekt ✗'}.`;
+      msgEl.classList.add('text-rose-300');
+    }
+  }
+
+  function toggleHint(num) {
+    playClickSound(520);
+    const box = document.getElementById(`hint-box-${num}`);
+    const btn = document.getElementById(`hint-btn-${num}`);
+    const isHidden = box.classList.contains('hidden');
+    if (isHidden) {
+      box.classList.remove('hidden');
+      btn.classList.add('border-gold-500', 'bg-gold-500/15', 'text-gold-400');
+    } else {
+      box.classList.add('hidden');
+    }
+  }
+
+  // --- 4-DRUM ARCHIVE LOCK (CODE: 9163) ---
+  let drumDigits = [0, 0, 0, 0];
+  let archiveUnlocked = false;
+
+  function stepDrum(index, delta) {
+    if (archiveUnlocked) return;
+    drumDigits[index] = (drumDigits[index] + delta + 10) % 10;
+    document.getElementById(`drum-${index}`).textContent = drumDigits[index];
+    playClickSound(460 + index * 40);
+  }
+
+  function unlockArchiveBox() {
+    if (archiveUnlocked) return;
+    const code = drumDigits.join('');
+    const errBox = document.getElementById('feedback-error');
+    const solvedBox = document.getElementById('case-solved');
+
+    errBox.classList.add('hidden');
+
+    if (code !== '9163') {
+      errBox.textContent = `Das Zahlenschloss klemmt noch (eingestellt: ${code}). Bob prüft seinen Notizblock: „Addiert die Minuten aus Schritt A und Schritt B und multipliziert die Summe mit der Summe der drei Kalendertage (2 + 4 + 11)!“`;
+      errBox.classList.remove('hidden');
+      return;
+    }
+
+    archiveUnlocked = true;
+    playUnlockChime();
+    solvedBox.classList.remove('hidden');
+    setTimeout(() => {
+      solvedBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 120);
+  }
+</script>
+</body>
+</html>
