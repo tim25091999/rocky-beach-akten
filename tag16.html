@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Die drei ??? – Fallakte #16: Die Falle im Wartungsschacht</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          midnight: {
+            950: '#060a14',
+            900: '#0b111e',
+            800: '#131c2e',
+            700: '#21304d',
+          },
+          gold: {
+            400: '#facc15',
+            500: '#eab308',
+            600: '#ca8a04',
+          },
+          crimson: {
+            500: '#ef4444',
+            700: '#b91c1c',
+          },
+          emerald: {
+            400: '#34d399',
+            500: '#10b981',
+          },
+          cream: {
+            100: '#f1f5f9',
+            200: '#e2e8f0',
+          }
+        },
+        fontFamily: {
+          display: ['Cinzel', 'Georgia', 'serif'],
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          serif: ['Lora', 'Georgia', 'serif'],
+          mono: ['JetBrains Mono', 'monospace'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background-color: #0b111e;
+    color: #f1f5f9;
+  }
+  .brass-wheel {
+    background: linear-gradient(180deg, #78350f 0%, #fde047 28%, #eab308 52%, #a16207 82%, #451a03 100%);
+    color: #0f0a02;
+    box-shadow: inset 0 3px 6px rgba(0,0,0,0.55), 0 6px 14px rgba(0,0,0,0.6);
+  }
+  @keyframes terminalGlitch {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-4px); }
+    40% { transform: translateX(4px); }
+    60% { transform: translateX(-3px); }
+    80% { transform: translateX(3px); }
+  }
+  .glitch-flash {
+    animation: terminalGlitch 0.32s ease-in-out 2;
+  }
+  @keyframes shacklePop {
+    0% { transform: translateY(0); }
+    60% { transform: translateY(-10px); }
+    100% { transform: translateY(-8px); }
+  }
+  .shackle-open {
+    animation: shacklePop 0.45s ease-out forwards;
+  }
+</style>
+</head>
+<body class="bg-midnight-900 text-cream-100 antialiased selection:bg-gold-500 selection:text-midnight-950">
+
+  <!-- Sticky Top Detective Navigation & Audio Bar -->
+  <header class="sticky top-0 z-40 border-b border-midnight-700/80 bg-midnight-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-[760px] items-center justify-between px-4 py-3">
+      <div class="flex items-center gap-3">
+        <!-- Three Question Marks SVG Badge -->
+        <svg viewBox="0 0 88 28" class="h-6 w-auto" aria-label="Die drei Fragezeichen">
+          <text x="6" y="22" font-family="JetBrains Mono, monospace" font-weight="800" font-size="22" fill="#FFFFFF">?</text>
+          <text x="34" y="22" font-family="JetBrains Mono, monospace" font-weight="800" font-size="22" fill="#ef4444">?</text>
+          <text x="62" y="22" font-family="JetBrains Mono, monospace" font-weight="800" font-size="22" fill="#38bdf8">?</text>
+        </svg>
+        <span class="h-4 w-px bg-midnight-700"></span>
+        <span class="font-mono text-xs font-bold uppercase tracking-wider text-gold-400">
+          Tag 16 • 16. Dez
+        </span>
+      </div>
+
+      <button type="button" id="audio-toggle-btn" onclick="toggleAudio()" class="flex items-center gap-2 rounded-xl border border-gold-500/50 bg-midnight-800 px-3.5 py-2 font-mono text-xs font-bold text-gold-400 shadow-sm transition hover:bg-midnight-700 active:scale-95">
+        <span id="audio-dot" class="inline-block h-2 w-2 rounded-full bg-slate-500"></span>
+        <span id="audio-label">Schacht-Ton an</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Responsive Container (Max 760px) -->
+  <main class="mx-auto max-w-[760px] px-4 sm:px-6 pt-6 pb-24">
+
+    <!-- Chapter Header Banner -->
+    <section class="mb-8 rounded-2xl border border-gold-500/45 border-l-4 border-l-crimson-500 bg-gradient-to-br from-midnight-800 to-midnight-950 p-5 sm:p-7 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-gold-400">
+          TAG 16  |  16. DEZEMBER
+        </span>
+        <span id="door-status-badge" class="inline-flex items-center gap-1.5 rounded-full border border-crimson-500/50 bg-crimson-500/15 px-2.5 py-0.5 font-mono text-[11px] font-bold text-rose-300">
+          <span class="h-1.5 w-1.5 rounded-full bg-crimson-500 animate-ping"></span>
+          PLANUNGSKAMMER VERRIEGELT
+        </span>
+      </div>
+      <h1 class="font-display text-2xl sm:text-3xl font-bold text-white leading-snug mb-2">
+        Kapitel 16: Die Falle im Wartungsschacht und der Fehler vierhundertvier
+      </h1>
+      <p class="font-serif italic text-sm text-slate-300">
+        Ort: Unterer Wartungsschacht der Starlight Roller Rink, Rocky Beach
+      </p>
+    </section>
+
+    <!-- Story Narrative Section (STRICT RULE: ZERO hyphens '-' or dashes '–'/'—' inside the prose!) -->
+    <article class="rounded-2xl border border-midnight-700/80 bg-midnight-800/75 p-5 sm:p-8 mb-10 font-serif text-base sm:text-[17.5px] leading-[1.84] text-cream-100 space-y-5 shadow-xl">
+      <p>
+        Ein dichter, silbriger Küstennebel lag am Morgen des sechzehnten Dezembers über den verschneiten Straßen von Rocky Beach und dämpfte jedes Geräusch der erwachenden Stadt. Als Justus Jonas, Peter Shaw und Bob Andrews kurz nach neun Uhr mit Bobs gelbem Volkswagen vor dem Nebeneingang der Starlight Roller Rink vorfuhren, erwartete sie Hausmeister Arthur Grumble bereits mit sichtlich besorgter Miene unter dem hölzernen Vordach.
+      </p>
+
+      <p>
+        „Gut, dass ihr so früh gekommen seid, Jungs!“, rief der alte Hausmeister mit heiserer Stimme und wischte sich die feuchten Schneeflocken von seiner Wollmütze. „Ich bin vor einer halben Stunde mit den neuen Sicherungen aus der Innenstadt zurückgekehrt. Als ich hinten an der Nordseite nach der Luke zum unterirdischen Wartungsschacht gesehen habe, war das alte Vorhängeschloss aufgebrochen! Und im frischen Schnee führten tief eingedrückte Stiefelspuren direkt hinunter zur alten Planungskammer unter der Osttribüne!“
+      </p>
+
+      <div class="py-1 text-center font-mono text-base font-bold tracking-[0.65em] text-gold-500">
+        ***
+      </div>
+
+      <p>
+        Justus warf Peter und Bob einen raschen, alarmierten Blick zu. Erst gestern hatten sie im geheimen Nachtrag von Elias Vances Werkstatttagebuch die eindringliche Warnung des alten Meisteruhrmachers gelesen, dass unbefugtes Eindringen unter die Osttribüne schwere mechanische Sperrbolzen auslösen könne.
+      </p>
+
+      <p>
+        „Notar Arthur Sterling!“, sagte Justus mit ruhiger, aber entschlossener Stimme. „Er muss heute Nacht im Auftrag von Victor Vance noch einmal zurückgekehrt sein, um eine technische Falle für uns oder für Laura aufzustellen, bevor wir die originalen Bauzeichnungen des Zifferblatts bergen können!“
+      </p>
+
+      <p>
+        „Und es kommt noch schlimmer“, fuhr Mr. Grumble bedrückt fort und deutete mit seinem schweren Schlüsselbund auf die schmale Eisentür neben dem Heizungskeller. „Unten vor der Stahltür der Planungskammer hat jemand ein modernes graues Schaltgerät mit vier Kippschaltern montiert. Ich habe mich nicht getraut, auch nur einen einzigen Schalter anzurühren, nachdem ihr mir gestern von den Sicherheitsvorrichtungen des alten Elias Vance erzählt habt!“
+      </p>
+
+      <p>
+        „Das war äußerst klug von Ihnen, Mr. Grumble“, lobte Justus den Hausmeister anerkennend. „Halten Sie bitte oben am Haupteingang die Stellung und benachrichtigen Sie uns sofort, falls sich Notar Sterling oder Victor Vance noch einmal auf dem Gelände blicken lassen. Wir drei sehen uns diese Apparatur unten im Wartungsschacht sofort genauer an!“
+      </p>
+
+      <div class="py-1 text-center font-mono text-base font-bold tracking-[0.65em] text-gold-500">
+        ***
+      </div>
+
+      <p>
+        Mit gezückten Taschenlampen stiegen die drei Detektive die steile, schmale Eisentreppe hinab in den unterirdischen Wartungsschacht, der unterhalb des gewaltigen Eichenparketts entlangführte. Hier unten war es trocken, aber klirrend kalt, und über ihren Köpfen erstreckte sich ein beeindruckendes Geflecht aus schweren Eichenbalken, bronzenen Zahnrädern und fein ausbalancierten Zugstangen, die das mechanische Zifferblatt der Rollschuhbahn aus dem Jahr neunzehnhundertvierundsiebzig trugen.
+      </p>
+
+      <p>
+        Am Ende des gekachelten Gangs stießen sie auf eine massive, mit Nieten beschlagene Stahltür, die laut einem verblassten Messingschild in die historische Planungskammer von Elias Vance führte. Direkt vor dem schweren Drehriegel der Tür hatte jemand mit frisch angezogenen Stahlschrauben ein modernes graues Sicherheitsmodul befestigt, daneben hing an einer gehärteten Stahlöse ein älteres, dreistelliges mechanisches Zahlenschloss aus mattem Messing.
+      </p>
+
+      <div class="py-1 text-center font-mono text-base font-bold tracking-[0.65em] text-gold-500">
+        ***
+      </div>
+
+      <p>
+        Peter leuchtete das kleine Display des elektronischen Kastens ab und pfiff leise durch die Zähne. „Das sieht verdammt professionell aus, Erster! Auf dem Gehäuse steht Sicherheitsmodul vier Punkt null. Wenn wir hier eine falsche Schalterstellung prüfen, löst das Ding garantiert die mechanischen Blockierbolzen aus!“
+      </p>
+
+      <p>
+        „Ganz ruhig, Zweiter“, entgegnete Justus und trat dicht an das Prüfgerät heran. „Schau dir die vier großen Kippschalter für Norden, Osten, Süden und Westen sowie die sechs eingravierten Prüfregeln auf der Metallplatte einmal genau an. Victor Vances Techniker haben dieses Modul so programmiert, dass es den Zugang zur Planungskammer blockieren soll. Aber jeder elektronische Schaltkreis folgt einer strengen logischen Wahrheitstabelle.“
+      </p>
+
+      <div class="py-1 text-center font-mono text-base font-bold tracking-[0.65em] text-gold-500">
+        ***
+      </div>
+
+      <p>
+        Bob beugte sich mit seinem Notizblock über Justus Schulter und verglich die sechs eingravierten Bedingungen mit einer roten Drahtbrücke an der Unterseite des Gehäuses. Nach wenigen Sekunden stutzte der Dritte Detektiv und runzelte verblüfft die Stirn. „Moment mal, Justus! Sieh dir an, was passiert, wenn man alle sechs logischen Regeln sauber erfüllt: Genau diese einzig gültige Schalterstellung läuft direkt gegen die rote Sabotagebrücke an der Unterseite des Kastens!“
+      </p>
+
+      <p>
+        Justus Augen begannen im Schein der Taschenlampe triumphierend zu blitzen. „Ausgezeichnet beobachtet, Dritter! Genau das ist der Trick! Victor Vances Leute wollten eine elektronische Sperre errichten, die bei der richtigen Lösung in einen internen Systemkonflikt gerät. Aber wenn wir die vier Kippschalter exakt nach der logischen Deduktion einstellen und die Prüfung auslösen, zwingen wir den Prozessor in genau diesen eingebauten Konflikt!“
+      </p>
+
+      <p>
+        „Und was bringt uns eine Fehlermeldung auf dem Display, Erster?“, fragte Peter skeptisch und warf einen Blick auf das schwere Messingschloss neben der elektronischen Box.
+      </p>
+
+      <p>
+        „Eine ganze Menge, Zweiter!“, erwiderte Justus mit einem verschmitzten Lächeln. „Ich wette meinen gesamten Anteil an der Detektei darauf, dass uns der Bildschirm genau jene dreistellige Systemkennzahl anzeigt, mit der sich das mechanische Messingschloss daneben öffnen lässt, um die gesamte elektronische Falle zu überbrücken!“
+      </p>
+    </article>
+
+    <!-- Interactive Puzzle Laboratory -->
+    <section id="puzzle-section" class="font-sans">
+      <div class="inline-flex items-center gap-2 rounded-md border border-gold-500/45 bg-gold-500/15 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-gold-400 mb-3">
+        Wartungsschacht • Schaltlogik &amp; Umgehungs-Code
+      </div>
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
+        Sicherheitsmodul VANCE SEC 4.0 &amp; Messingschloss
+      </h2>
+      <p class="text-sm text-slate-300 mb-6 leading-relaxed">
+        Leitet aus den <strong class="text-white">sechs Prüfregeln</strong> die einzig logisch gültige Stellung der vier Kippschalter (<strong class="text-gold-400">NORD, OST, SÜD, WEST</strong>) ab und startet die Systemprüfung. Beobachtet genau, welche Diagnosemeldung das Terminal ausgibt!
+      </p>
+
+      <!-- STAGE 1: Electronic Manipulator Module -->
+      <div class="mb-8 rounded-2xl border-2 border-midnight-700 bg-gradient-to-b from-midnight-800 to-midnight-950 p-5 sm:p-6 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-midnight-700 pb-3 mb-5">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-block h-2.5 w-2.5 rounded-full bg-gold-400"></span>
+            <span class="font-mono text-xs sm:text-sm font-extrabold tracking-wider text-gold-400">
+              STUFE 1 • MODUL VANCE SEC 4.0
+            </span>
+          </div>
+          <button type="button" onclick="resetSwitches()" class="rounded-lg border border-midnight-700 bg-midnight-900 px-3 py-1.5 font-mono text-xs font-semibold text-slate-300 transition hover:border-slate-500 active:scale-95">
+            Schalter zurücksetzen
+          </button>
+        </div>
+
+        <!-- 6 Engraved Logic Rules -->
+        <div class="mb-6 rounded-xl border border-slate-700 bg-midnight-950/90 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2 mb-3 font-mono">
+            <span class="text-xs font-bold uppercase tracking-wider text-gold-400">
+              Eingravierte Wahrheitstabelle (6 Logikregeln)
+            </span>
+            <span class="rounded bg-crimson-700/30 border border-crimson-500/40 px-2 py-0.5 text-[10px] font-bold text-rose-300">
+              ROTE BRÜCKE AKTIV
+            </span>
+          </div>
+
+          <ol class="list-decimal pl-5 space-y-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <li>
+              Genau <strong class="text-gold-400">zwei</strong> der vier Kippschalter stehen auf <strong class="text-emerald-400 font-mono">AN</strong> (die anderen beiden auf <strong class="text-slate-400 font-mono">AUS</strong>).
+            </li>
+            <li>
+              <strong class="text-white">NORD</strong> und <strong class="text-white">SÜD</strong> dürfen niemals dieselbe Schalterstellung haben.
+            </li>
+            <li>
+              Wenn <strong class="text-white">OST</strong> auf <strong class="text-emerald-400 font-mono">AN</strong> steht, muss <strong class="text-white">WEST</strong> ebenfalls auf <strong class="text-emerald-400 font-mono">AN</strong> stehen.
+            </li>
+            <li>
+              Wenn <strong class="text-white">WEST</strong> auf <strong class="text-emerald-400 font-mono">AN</strong> steht, steht <strong class="text-white">SÜD</strong> zwingend auf <strong class="text-slate-400 font-mono">AUS</strong>.
+            </li>
+            <li>
+              <strong class="text-white">OST</strong> und <strong class="text-white">WEST</strong> haben unterschiedliche Schalterstellungen.
+            </li>
+            <li>
+              Mindestens einer der beiden Schalter <strong class="text-white">NORD</strong> oder <strong class="text-white">OST</strong> steht auf <strong class="text-emerald-400 font-mono">AN</strong>.
+            </li>
+          </ol>
+        </div>
+
+        <!-- 4 Tactile Toggle Switches Grid -->
+        <div id="switches-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 mb-5"></div>
+
+        <!-- Verify Circuit Button -->
+        <button type="button" onclick="runSystemCheck()" class="w-full rounded-xl bg-gradient-to-r from-amber-600 via-gold-500 to-gold-400 px-5 py-3.5 font-mono text-xs sm:text-sm font-extrabold uppercase tracking-wider text-midnight-950 shadow-lg shadow-gold-500/20 transition active:scale-[0.99]">
+          ⚡ System prüfen
+        </button>
+
+        <!-- Terminal Screen Output -->
+        <div id="terminal-screen" class="mt-4 hidden rounded-xl border-2 p-4 font-mono text-xs sm:text-sm leading-relaxed"></div>
+      </div>
+
+      <!-- 3-Stage Progressive Hint System -->
+      <div class="mb-8 rounded-2xl border border-midnight-700 bg-midnight-800/85 p-4 sm:p-5">
+        <div class="font-mono text-xs sm:text-sm font-bold text-gold-400 mb-3">
+          💡 Detektiv-Hilfe: 3 Stufen (bei Bedarf aufklappen)
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button type="button" id="hint-btn-1" onclick="toggleHint(1)" class="rounded-xl border border-midnight-700 bg-midnight-900 px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-gold-500/60 active:scale-95">
+            Stufe 1: Bob Andrews
+          </button>
+          <button type="button" id="hint-btn-2" onclick="toggleHint(2)" class="rounded-xl border border-midnight-700 bg-midnight-900 px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-gold-500/60 active:scale-95">
+            Stufe 2: Peter Shaw
+          </button>
+          <button type="button" id="hint-btn-3" onclick="toggleHint(3)" class="rounded-xl border border-midnight-700 bg-midnight-900 px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-gold-500/60 active:scale-95">
+            Stufe 3: Justus Jonas
+          </button>
+        </div>
+
+        <div id="hint-box-1" class="mt-3 hidden rounded-xl border-l-4 border-gold-500 bg-midnight-950/90 p-3.5 font-serif text-xs sm:text-sm text-slate-200 leading-relaxed">
+          <strong class="font-mono text-gold-400">Stufe 1 (Bob Andrews – Regel 3 &amp; Regel 5 kombinieren):</strong><br>
+          Nehmt einmal an, <strong>OST</strong> stünde auf <strong>AN</strong>. Dann müsste nach <strong>Regel 3</strong> auch <strong>WEST</strong> auf <strong>AN</strong> stehen – doch das widerspricht direkt <strong>Regel 5</strong> (OST und WEST haben unterschiedliche Stellungen)! Also steht <strong>OST</strong> zwingend auf <strong>AUS (0)</strong>!
+        </div>
+
+        <div id="hint-box-2" class="mt-3 hidden rounded-xl border-l-4 border-gold-500 bg-midnight-950/90 p-3.5 font-serif text-xs sm:text-sm text-slate-200 leading-relaxed">
+          <strong class="font-mono text-gold-400">Stufe 2 (Peter Shaw – NORD, SÜD &amp; WEST ableiten):</strong><br>
+          Da <strong>OST = AUS</strong> ist, verlangt <strong>Regel 6</strong>, dass <strong>NORD</strong> auf <strong>AN (1)</strong> steht. Nach <strong>Regel 2</strong> steht dann <strong>SÜD</strong> auf <strong>AUS (0)</strong> – und weil nach <strong>Regel 1</strong> genau zwei Schalter auf AN stehen müssen, steht <strong>WEST</strong> auf <strong>AN (1)</strong>! Die eindeutige Stellung lautet: <strong>NORD = AN, OST = AUS, SÜD = AUS, WEST = AN</strong>.
+        </div>
+
+        <div id="hint-box-3" class="mt-3 hidden rounded-xl border-l-4 border-gold-500 bg-midnight-950/90 p-3.5 font-serif text-xs sm:text-sm text-slate-200 leading-relaxed">
+          <strong class="font-mono text-gold-400">Stufe 3 (Justus Jonas – Der Error-404-Code):</strong><br>
+          Sobald ihr <strong>NORD = AN, OST = AUS, SÜD = AUS, WEST = AN</strong> prüft, meldet das Terminal den Systemkonflikt <strong>ERROR 404</strong>! Stellt genau diese drei Ziffern <strong>4 – 0 – 4</strong> am mechanischen Messingschloss darunter ein!
+        </div>
+      </div>
+
+      <!-- STAGE 2: 3-Digit Brass Mechanical Padlock -->
+      <div id="padlock-section" class="rounded-2xl border-2 border-gold-500/55 bg-gradient-to-br from-midnight-950 to-midnight-800 p-5 sm:p-6 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-midnight-700 pb-3 mb-4">
+          <span class="font-mono text-xs sm:text-sm font-extrabold tracking-wider text-gold-400">
+            STUFE 2 • MECHANISCHES MESSINGSCHLOSS
+          </span>
+          <span class="font-mono text-xs text-slate-400">NOTFALL-ÜBERBRÜCKUNG</span>
+        </div>
+
+        <!-- Padlock Shackle Visual -->
+        <div class="flex justify-center mb-2">
+          <svg viewBox="0 0 120 56" class="h-12 w-28 overflow-visible">
+            <path id="padlock-shackle" d="M 32 52 L 32 26 C 32 10, 88 10, 88 26 L 88 52" fill="none" stroke="#94a3b8" stroke-width="10" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-300 text-center max-w-md mx-auto mb-5 leading-relaxed">
+          Stellt an den drei drehbaren Messingrädern den dreistelligen Umgehungs-Code aus der Diagnosemeldung ein:
+        </p>
+
+        <!-- 3 Interactive Brass Number Wheels -->
+        <div class="mx-auto mb-6 grid max-w-xs grid-cols-3 gap-3">
+          <!-- Wheel 0 -->
+          <div class="rounded-xl border border-gold-500/40 bg-midnight-900 p-2.5 text-center">
+            <div class="font-mono text-[10px] font-bold text-gold-400 mb-1.5">RAD I</div>
+            <button type="button" onclick="rotateBrassWheel(0, -1)" aria-label="Rad 1 minus" class="w-full rounded-lg border border-midnight-700 bg-midnight-800 py-1.5 font-mono text-sm font-bold text-white transition hover:border-gold-400 active:scale-95">−</button>
+            <div id="brass-wheel-0" onclick="rotateBrassWheel(0, 1)" class="brass-wheel my-2 cursor-pointer select-none rounded-lg border-2 border-amber-950 py-3 font-mono text-3xl font-black">0</div>
+            <button type="button" onclick="rotateBrassWheel(0, 1)" aria-label="Rad 1 plus" class="w-full rounded-lg border border-midnight-700 bg-midnight-800 py-1.5 font-mono text-sm font-bold text-white transition hover:border-gold-400 active:scale-95">+</button>
+          </div>
+
+          <!-- Wheel 1 -->
+          <div class="rounded-xl border border-gold-500/40 bg-midnight-900 p-2.5 text-center">
+            <div class="font-mono text-[10px] font-bold text-gold-400 mb-1.5">RAD II</div>
+            <button type="button" onclick="rotateBrassWheel(1, -1)" aria-label="Rad 2 minus" class="w-full rounded-lg border border-midnight-700 bg-midnight-800 py-1.5 font-mono text-sm font-bold text-white transition hover:border-gold-400 active:scale-95">−</button>
+            <div id="brass-wheel-1" onclick="rotateBrassWheel(1, 1)" class="brass-wheel my-2 cursor-pointer select-none rounded-lg border-2 border-amber-950 py-3 font-mono text-3xl font-black">0</div>
+            <button type="button" onclick="rotateBrassWheel(1, 1)" aria-label="Rad 2 plus" class="w-full rounded-lg border border-midnight-700 bg-midnight-800 py-1.5 font-mono text-sm font-bold text-white transition hover:border-gold-400 active:scale-95">+</button>
+          </div>
+
+          <!-- Wheel 2 -->
+          <div class="rounded-xl border border-gold-500/40 bg-midnight-900 p-2.5 text-center">
+            <div class="font-mono text-[10px] font-bold text-gold-400 mb-1.5">RAD III</div>
+            <button type="button" onclick="rotateBrassWheel(2, -1)" aria-label="Rad 3 minus" class="w-full rounded-lg border border-midnight-700 bg-midnight-800 py-1.5 font-mono text-sm font-bold text-white transition hover:border-gold-400 active:scale-95">−</button>
+            <div id="brass-wheel-2" onclick="rotateBrassWheel(2, 1)" class="brass-wheel my-2 cursor-pointer select-none rounded-lg border-2 border-amber-950 py-3 font-mono text-3xl font-black">0</div>
+            <button type="button" onclick="rotateBrassWheel(2, 1)" aria-label="Rad 3 plus" class="w-full rounded-lg border border-midnight-700 bg-midnight-800 py-1.5 font-mono text-sm font-bold text-white transition hover:border-gold-400 active:scale-95">+</button>
+          </div>
+        </div>
+
+        <button type="button" id="open-lock-btn" onclick="checkPadlockCode()" class="w-full rounded-xl bg-gradient-to-r from-gold-600 via-gold-500 to-gold-400 px-5 py-4 font-mono text-xs sm:text-sm font-extrabold uppercase tracking-wider text-midnight-950 shadow-lg shadow-gold-500/25 transition active:scale-[0.99]">
+          🔓 Messingschloss öffnen
+        </button>
+
+        <div id="padlock-error" class="mt-4 hidden rounded-xl border border-crimson-500/70 bg-crimson-500/15 p-3.5 text-xs sm:text-sm text-rose-200"></div>
+
+        <!-- UNLOCKED FALLAKTE #16 REWARD CARD -->
+        <div id="fallakte-16" class="mt-6 hidden rounded-2xl border-2 border-emerald-500 bg-gradient-to-b from-emerald-950/90 to-midnight-950 p-5 sm:p-6 text-emerald-50 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="font-mono text-sm sm:text-base font-extrabold text-emerald-400">
+              ✓ FALLAKTE #16 FREIGESCHALTET – KAMMER GEÖFFNET!
+            </span>
+            <span class="rounded bg-emerald-500/20 border border-emerald-400/40 px-2.5 py-0.5 font-mono text-xs font-bold text-emerald-300">
+              CODE: 404
+            </span>
+          </div>
+
+          <p class="font-serif text-xs sm:text-sm leading-relaxed text-slate-200 mb-4">
+            <strong>Mit einem hellen Klicken springt der Stahlbügel des Messingschlosses nach oben!</strong> Die elektronische Sabotagefalle von Victor Vance ist erfolgreich überbrückt. Auf dem Zeichentisch in der historischen Planungskammer entdecken Justus, Peter und Bob die unversehrte <strong>Original-Blaupause der Starlight Roller Rink von 1974</strong> mit allen zwölf Zifferblatt-Drucksensoren!
+          </p>
+
+          <!-- Embedded Crisp SVG Schematic of Elias Vance's 1974 Floor Plan -->
+          <div class="mb-4 rounded-xl border-2 border-sky-400/45 bg-[#07182c] p-4 shadow-inner">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sky-400/25 pb-2 mb-3 font-mono text-[11px] text-sky-300">
+              <strong>BLAUPAUSE 1974 • HALLENGRUNDRISS &amp; 12 DRUCKSENSOREN</strong>
+              <span>ELIAS VANCE ARCHIV</span>
+            </div>
+
+            <div class="flex justify-center">
+              <svg viewBox="0 0 380 220" class="w-full max-w-md rounded-lg border border-sky-500/30 bg-[#051221] p-2">
+                <defs>
+                  <pattern id="blueprintGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(56, 189, 248, 0.14)" stroke-width="0.8"/>
+                  </pattern>
+                </defs>
+                <rect width="380" height="220" fill="url(#blueprintGrid)" />
+
+                <!-- Outer Hall Boundary -->
+                <rect x="24" y="20" width="332" height="180" rx="14" fill="none" stroke="#38bdf8" stroke-width="2" />
+                <!-- Skating Rink Oval -->
+                <rect x="52" y="36" width="276" height="148" rx="72" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="5 3" />
+
+                <!-- Central Clock-Face Dial -->
+                <circle cx="190" cy="110" r="58" fill="rgba(56, 189, 248, 0.06)" stroke="#eab308" stroke-width="2" />
+                <circle cx="190" cy="110" r="36" fill="none" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3 3" />
+
+                <!-- Crosshairs -->
+                <line x1="190" y1="38" x2="190" y2="182" stroke="rgba(234, 179, 8, 0.45)" stroke-width="1" />
+                <line x1="118" y1="110" x2="262" y2="110" stroke="rgba(234, 179, 8, 0.45)" stroke-width="1" />
+
+                <!-- 12 Clock-Face Pressure Sensors (12 o'clock clockwise) -->
+                <circle cx="190" cy="52" r="4" fill="#ef4444" />
+                <circle cx="219" cy="60" r="3.2" fill="#38bdf8" />
+                <circle cx="240" cy="81" r="3.2" fill="#38bdf8" />
+                <circle cx="248" cy="110" r="4" fill="#ef4444" />
+                <circle cx="240" cy="139" r="3.2" fill="#38bdf8" />
+                <circle cx="219" cy="160" r="3.2" fill="#38bdf8" />
+                <circle cx="190" cy="168" r="4" fill="#ef4444" />
+                <circle cx="161" cy="160" r="3.2" fill="#38bdf8" />
+                <circle cx="140" cy="139" r="3.2" fill="#38bdf8" />
+                <circle cx="132" cy="110" r="4" fill="#ef4444" />
+                <circle cx="140" cy="81" r="3.2" fill="#38bdf8" />
+                <circle cx="161" cy="60" r="3.2" fill="#38bdf8" />
+
+                <!-- Annotations -->
+                <text x="190" y="32" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#facc15" font-weight="bold">PASSMARKE XII • LOCHKARTE TAG 7</text>
+                <text x="190" y="209" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#7dd3fc">12 ZENTRAL-SENSOREN UNTER DEM EICHENPARKETT</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Cliffhanger Bridge to Day 17 -->
+          <div class="rounded-xl border border-midnight-700 bg-midnight-900/95 p-4 font-serif text-xs sm:text-sm leading-relaxed text-sky-100">
+            <strong class="font-mono text-gold-400 block mb-1">
+              JUSTUS' SCHLUSSFOLGERUNG &amp; BRÜCKE ZU TAG 17:
+            </strong>
+            „Seht euch die vier roten Passmarken rund um die zwölf Drucksensoren an, Kollegen! Das sind exakt dieselben Abstände wie die gestanzten Fenster auf unserer geheimnisvollen Lochkarte von Tag sieben! Morgen früh legen wir in der Zentrale die Lochkarte passgenau auf diesen Hallengrundriss – in <em>Kapitel 17: Der Hallengrundriss und die Lochkarte</em>!“
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<script>
+  // --- WEB AUDIO API PROCEDURAL SOUND SYNTHESIZER (100% OFFLINE) ---
+  let audioCtx = null;
+  let isAudioOn = false;
+  let ventDrone = null;
+  let dripTimer = null;
+
+  function ensureAudioContext() {
+    if (!audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContext();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function startShaftAmbience() {
+    ensureAudioContext();
+    stopShaftAmbience();
+
+    // Subtle underground ventilation hum
+    ventDrone = audioCtx.createOscillator();
+    const droneGain = audioCtx.createGain();
+    ventDrone.type = 'sine';
+    ventDrone.frequency.setValueAtTime(56, audioCtx.currentTime);
+    droneGain.gain.setValueAtTime(0.022, audioCtx.currentTime);
+    ventDrone.connect(droneGain);
+    droneGain.connect(audioCtx.destination);
+    ventDrone.start();
+
+    // Distant dripping water droplet every ~2.4 seconds
+    dripTimer = setInterval(() => {
+      if (!isAudioOn || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(1050, now);
+      osc.frequency.exponentialRampToValueAtTime(1750, now + 0.065);
+      gain.gain.setValueAtTime(0.015, now);
+      gain.gain.exponentialRampToValueAtTime(0.0004, now + 0.08);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.085);
+    }, 2400);
+  }
+
+  function stopShaftAmbience() {
+    if (ventDrone) {
+      try { ventDrone.stop(); } catch (e) {}
+      ventDrone = null;
+    }
+    if (dripTimer) {
+      clearInterval(dripTimer);
+      dripTimer = null;
+    }
+  }
+
+  function toggleAudio() {
+    const dot = document.getElementById('audio-dot');
+    const label = document.getElementById('audio-label');
+    if (!isAudioOn) {
+      isAudioOn = true;
+      startShaftAmbience();
+      dot.classList.remove('bg-slate-500');
+      dot.classList.add('bg-emerald-400');
+      label.textContent = 'Schacht-Ton aus';
+    } else {
+      isAudioOn = false;
+      stopShaftAmbience();
+      dot.classList.remove('bg-emerald-400');
+      dot.classList.add('bg-slate-500');
+      label.textContent = 'Schacht-Ton an';
+    }
+  }
+
+  function playRelayClick(isOn) {
+    if (!isAudioOn || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(isOn ? 740 : 480, now);
+    osc.frequency.exponentialRampToValueAtTime(190, now + 0.045);
+    gain.gain.setValueAtTime(0.08, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.055);
+  }
+
+  function playErrorBuzz() {
+    if (!isAudioOn || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    [130, 104].forEach((freq, i) => {
+      const t = now + i * 0.14;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.075, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(t);
+      osc.stop(t + 0.13);
+    });
+  }
+
+  function playBrassWheelClick() {
+    if (!isAudioOn || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(860, now);
+    osc.frequency.exponentialRampToValueAtTime(310, now + 0.035);
+    gain.gain.setValueAtTime(0.065, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.045);
+  }
+
+  function playVictoryChime() {
+    if (!isAudioOn || !audioCtx) return;
+    [329.63, 415.30, 493.88, 659.25].forEach((freq, i) => {
+      const t = audioCtx.currentTime + i * 0.09;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.09, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.75);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(t);
+      osc.stop(t + 0.8);
+    });
+  }
+
+  // --- STAGE 1: 6-RULE DEDUCTIVE SWITCH PUZZLE ---
+  // Unique Valid Solution: NORD = true (1), OST = false (0), SÜD = false (0), WEST = true (1)
+  const SWITCH_NAMES = ['NORD', 'OST', 'SÜD', 'WEST'];
+  let switchValues = [false, false, false, false];
+
+  function renderSwitches() {
+    const grid = document.getElementById('switches-grid');
+    grid.innerHTML = '';
+
+    SWITCH_NAMES.forEach((label, idx) => {
+      const isOn = switchValues[idx];
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.onclick = () => toggleSwitch(idx);
+      btn.className = `rounded-xl border-2 p-3.5 text-center transition active:scale-95 flex flex-col items-center justify-between shadow-md ${
+        isOn
+          ? 'border-emerald-400 bg-emerald-950/40 shadow-emerald-500/15'
+          : 'border-slate-700 bg-midnight-900 hover:border-slate-500'
+      }`;
+
+      btn.innerHTML = `
+        <div class="flex items-center justify-between w-full mb-2">
+          <span class="font-mono text-xs font-extrabold tracking-wider text-slate-200">${label}</span>
+          <span class="h-2.5 w-2.5 rounded-full ${isOn ? 'bg-emerald-400 shadow-[0_0_8px_#34d399]' : 'bg-slate-600'}"></span>
+        </div>
+
+        <div class="my-1.5 flex h-14 w-9 flex-col justify-between rounded-lg border border-slate-600 bg-midnight-950 p-1">
+          <div class="h-5 w-full rounded ${isOn ? 'bg-emerald-400 shadow' : 'bg-transparent'}"></div>
+          <div class="h-5 w-full rounded ${!isOn ? 'bg-slate-500 shadow' : 'bg-transparent'}"></div>
+        </div>
+
+        <div class="mt-2 font-mono text-xs font-extrabold ${isOn ? 'text-emerald-300' : 'text-slate-400'}">
+          ${isOn ? 'AN (1)' : 'AUS (0)'}
+        </div>
+      `;
+      grid.appendChild(btn);
+    });
+  }
+
+  function toggleSwitch(idx) {
+    switchValues[idx] = !switchValues[idx];
+    playRelayClick(switchValues[idx]);
+    document.getElementById('terminal-screen').classList.add('hidden');
+    renderSwitches();
+  }
+
+  function resetSwitches() {
+    switchValues = [false, false, false, false];
+    playRelayClick(false);
+    document.getElementById('terminal-screen').classList.add('hidden');
+    renderSwitches();
+  }
+
+  function runSystemCheck() {
+    const screen = document.getElementById('terminal-screen');
+    screen.classList.remove(
+      'hidden',
+      'glitch-flash',
+      'border-amber-500/70',
+      'bg-amber-950/40',
+      'text-amber-200',
+      'border-crimson-500',
+      'bg-crimson-700/25',
+      'text-rose-100'
+    );
+
+    const [nord, ost, sued, west] = switchValues;
+
+    // Verify all 6 interlocking rules mathematically:
+    const r1 = [nord, ost, sued, west].filter(Boolean).length === 2;
+    const r2 = nord !== sued;
+    const r3 = !ost || west;
+    const r4 = !west || !sued;
+    const r5 = ost !== west;
+    const r6 = nord || ost;
+
+    if (!(r1 && r2 && r3 && r4 && r5 && r6)) {
+      playErrorBuzz();
+      screen.classList.add('border-amber-500/70', 'bg-amber-950/40', 'text-amber-200');
+      screen.innerHTML = `
+        <strong>PRÜFUNG FEHLGESCHLAGEN:</strong> Schaltkreis nicht konsistent mit den sechs Logikregeln.<br>
+        <span class="text-xs text-slate-300">Aktuelle Stellung: NORD=${nord ? 'AN' : 'AUS'}, OST=${ost ? 'AN' : 'AUS'}, SÜD=${sued ? 'AN' : 'AUS'}, WEST=${west ? 'AN' : 'AUS'}. Prüft alle sechs Bedingungen auf der Metallplatte erneut!</span>
+      `;
+      return;
+    }
+
+    // Unique logical solution triggers the Error 404 Sabotage Conflict!
+    playErrorBuzz();
+    void screen.offsetWidth;
+    screen.classList.add('glitch-flash', 'border-crimson-500', 'bg-crimson-700/25', 'text-rose-100');
+    screen.innerHTML = `
+      <div class="font-extrabold text-crimson-500 text-sm sm:text-base mb-1.5">
+        KRITISCHER SYSTEMFEHLER: ERROR 404 – ZUGRIFFSROUTE NICHT GEFUNDEN (LOGIKKONFLIKT IN MODUL VANCE-4)
+      </div>
+      <div class="rounded-lg border border-gold-500/40 bg-midnight-950/90 p-3 font-serif text-xs sm:text-sm text-gold-400">
+        <strong>Justus ruft triumphierend aus:</strong> „Da haben wir den eingebauten Konflikt! Stellt sofort die drei Ziffern <strong>4 – 0 – 4</strong> aus der Fehlermeldung am mechanischen Messingschloss darunter ein!“
+      </div>
+    `;
+  }
+
+  function toggleHint(step) {
+    playBrassWheelClick();
+    const box = document.getElementById(`hint-box-${step}`);
+    const btn = document.getElementById(`hint-btn-${step}`);
+    const isHidden = box.classList.contains('hidden');
+    if (isHidden) {
+      box.classList.remove('hidden');
+      btn.classList.add('border-gold-500', 'bg-gold-500/15', 'text-gold-400');
+    } else {
+      box.classList.add('hidden');
+    }
+  }
+
+  // --- STAGE 2: 3-DIGIT BRASS COMBINATION PADLOCK (404) ---
+  let wheelDigits = [0, 0, 0];
+  let padlockUnlocked = false;
+
+  function rotateBrassWheel(idx, delta) {
+    if (padlockUnlocked) return;
+    wheelDigits[idx] = (wheelDigits[idx] + delta + 10) % 10;
+    document.getElementById(`brass-wheel-${idx}`).textContent = wheelDigits[idx];
+    playBrassWheelClick();
+  }
+
+  function checkPadlockCode() {
+    if (padlockUnlocked) return;
+    const entered = wheelDigits.join('');
+    const errEl = document.getElementById('padlock-error');
+    const rewardEl = document.getElementById('fallakte-16');
+
+    errEl.classList.add('hidden');
+
+    if (entered !== '404') {
+      playErrorBuzz();
+      errEl.textContent = `Das Messingschloss bleibt eingerastet (eingestellt: ${entered}). Peter deutet auf das Modul darüber: „Löst zuerst das Schalterrätsel an VANCE SEC 4.0, um den dreistelligen Fehlercode abzulesen!“`;
+      errEl.classList.remove('hidden');
+      return;
+    }
+
+    padlockUnlocked = true;
+    playVictoryChime();
+
+    const shackle = document.getElementById('padlock-shackle');
+    shackle.setAttribute('stroke', '#10b981');
+    shackle.classList.add('shackle-open');
+
+    const btn = document.getElementById('open-lock-btn');
+    btn.disabled = true;
+    btn.textContent = '✓ Messingschloss geöffnet (404)';
+
+    const badge = document.getElementById('door-status-badge');
+    badge.className = 'inline-flex items-center gap-1.5 rounded-full border border-emerald-500/50 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[11px] font-bold text-emerald-300';
+    badge.innerHTML = '<span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span> PLANUNGSKAMMER ENTSICHERT';
+
+    rewardEl.classList.remove('hidden');
+    setTimeout(() => {
+      rewardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 150);
+  }
+
+  // Initialize switches
+  renderSwitches();
+</script>
+</body>
+</html>
