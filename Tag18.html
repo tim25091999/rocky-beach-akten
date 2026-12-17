@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Die drei ??? – Fallakte #18: Die Funkpeilung an der Küste</title>
+<style>
+  :root {
+    --bg-dark: #090d16;
+    --bg-card: #111827;
+    --bg-panel: #1a2333;
+    --accent-blue: #38bdf8;
+    --accent-red: #ef4444;
+    --accent-gold: #f59e0b;
+    --accent-green: #10b981;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #2d3748;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at top, #131c31 0%, var(--bg-dark) 80%);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.75;
+    padding-bottom: 60px;
+  }
+
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(9, 13, 22, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .qm-logo {
+    font-weight: 900;
+    font-size: 1.35rem;
+    letter-spacing: 3px;
+  }
+  .qm-white { color: #ffffff; }
+  .qm-red { color: var(--accent-red); }
+  .qm-blue { color: var(--accent-blue); }
+
+  .audio-btn {
+    background: var(--bg-panel);
+    color: var(--text-main);
+    border: 1px solid var(--accent-blue);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+  .audio-btn.active {
+    background: rgba(56, 189, 248, 0.2);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 20px 16px;
+  }
+
+  .badge-date {
+    display: inline-block;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent-blue);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+    margin: 0 0 6px 0;
+    color: #fff;
+    line-height: 1.25;
+  }
+
+  .location-tag {
+    color: var(--accent-gold);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .story-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    font-size: 1.03rem;
+  }
+
+  .story-box p {
+    margin: 0 0 18px 0;
+    text-align: left;
+  }
+
+  .story-divider {
+    text-align: center;
+    color: var(--accent-gold);
+    letter-spacing: 8px;
+    margin: 24px 0;
+    font-weight: bold;
+  }
+
+  .puzzle-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 14px;
+    padding: 22px 18px;
+    margin-bottom: 26px;
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.08);
+  }
+
+  .section-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--accent-blue);
+    margin: 0 0 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .step-badge {
+    background: var(--accent-blue);
+    color: #090d16;
+    font-size: 0.75rem;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+
+  .track-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin: 16px 0;
+  }
+  .track-btn {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    color: var(--text-main);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-size: 0.96rem;
+    font-weight: 700;
+    transition: all 0.2s;
+  }
+  .track-btn:hover, .track-btn:active {
+    border-color: var(--accent-blue);
+    background: #233044;
+  }
+  .track-btn.playing {
+    border-color: var(--accent-gold);
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--accent-gold);
+  }
+  .track-info {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .rules-list {
+    background: var(--bg-panel);
+    border-left: 4px solid var(--accent-gold);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 16px 0;
+  }
+  .rules-list h3 {
+    margin: 0 0 10px 0;
+    font-size: 1rem;
+    color: var(--accent-gold);
+  }
+  .rules-list ol {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 0.94rem;
+  }
+  .rules-list li {
+    margin-bottom: 8px;
+  }
+
+  .canvas-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    margin: 16px auto;
+    border: 2px solid #1e3a8a;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0a192f;
+    box-shadow: inset 0 0 25px rgba(0,0,0,0.7);
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .slider-panel {
+    background: var(--bg-panel);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 14px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .slider-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .slider-label {
+    font-size: 0.92rem;
+    font-weight: 700;
+    min-width: 145px;
+  }
+  .radius-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .r-btn {
+    background: #0f172a;
+    color: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    width: 34px;
+    height: 34px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .r-btn:active {
+    background: #1e293b;
+  }
+  .r-val {
+    min-width: 48px;
+    text-align: center;
+    font-weight: 800;
+    color: var(--accent-blue);
+    font-size: 1rem;
+  }
+
+  .status-banner {
+    text-align: center;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin-top: 12px;
+    background: rgba(148, 163, 184, 0.12);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  .status-banner.locked-in {
+    background: rgba(16, 185, 129, 0.18);
+    border-color: var(--accent-green);
+    color: #34d399;
+  }
+
+  .code-box {
+    background: #0b1120;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+    margin-top: 18px;
+  }
+  .code-input {
+    width: 180px;
+    text-align: center;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 6px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px solid var(--accent-blue);
+    background: #111827;
+    color: #fff;
+    margin: 10px auto;
+    display: block;
+  }
+  .submit-btn {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    max-width: 280px;
+    margin-top: 8px;
+  }
+  .submit-btn:active {
+    transform: scale(0.98);
+  }
+
+  .feedback-msg {
+    margin-top: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    min-height: 24px;
+  }
+
+  .hint-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 24px;
+  }
+  .hint-btn {
+    background: var(--bg-panel);
+    color: var(--accent-gold);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-right: 8px;
+    margin-bottom: 8px;
+  }
+  .hint-content {
+    display: none;
+    background: rgba(245, 158, 11, 0.08);
+    border-left: 3px solid var(--accent-gold);
+    padding: 10px 14px;
+    margin-top: 8px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.92rem;
+  }
+
+  .case-file {
+    display: none;
+    background: linear-gradient(145deg, #064e3b, #0f172a);
+    border: 2px solid var(--accent-green);
+    border-radius: 14px;
+    padding: 24px 20px;
+    margin-top: 24px;
+    box-shadow: 0 0 35px rgba(16, 185, 129, 0.25);
+    animation: fadeIn 0.6s ease;
+  }
+  .case-file h2 {
+    color: #34d399;
+    margin-top: 0;
+    font-size: 1.35rem;
+  }
+  .next-teaser {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px dashed #34d399;
+    padding: 14px;
+    border-radius: 8px;
+    margin-top: 16px;
+    font-size: 0.95rem;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="qm-logo">
+    <span class="qm-white">?</span><span class="qm-red">?</span><span class="qm-blue">?</span>
+    <span style="font-size:0.85rem; letter-spacing:1px; color:#94a3b8; margin-left:6px;">FALLAKTE #18</span>
+  </div>
+  <button id="audioToggle" class="audio-btn" onclick="toggleAudio()">
+    <span>🔊</span> <span id="audioLabel">Funkgerät: Ton an</span>
+  </button>
+</div>
+
+<div class="container">
+  <span class="badge-date">TAG 18  •  18. DEZEMBER 2026</span>
+  <h1>Die Funkpeilung an der Küste</h1>
+  <span class="location-tag">📍 Zentrale der drei Fragezeichen auf dem Schrottplatz, Rocky Beach</span>
+
+  <!-- KAPITELTEXT AUSFÜHRLICH & OHNE BINDESTRICHE IM FLIESSTEXT -->
+  <div class="story-box">
+    <p>Ein dichter, salziger Winternebel schob sich am Morgen des achtzehnten Dezembers vom Pazifik her über die Küstenstraße von Rocky Beach und hüllte die hohen Metallstapel, die alten Autowracks und die verwitterten Holzzäune auf dem Schrottplatz von Titus Jonas in ein gespenstisches Grau. Hin und wieder drang aus der Ferne das dumpfe Tuten eines Schleppers durch die feuchte Luft, und die großen Scheinwerfer der vereinzelten Lieferwagen auf dem Highway schälten sich nur als blasse, gelbliche Lichtkegel aus dem Dunst.</p>
+
+    <p>Im Inneren des verborgenen Wohnwagens, der den drei Fragezeichen als geheime Zentrale diente, herrschte dagegen eine konzentrierte, fast feierliche Stille. Der kleine elektrische Heizlüfter surrte leise vor sich hin und verströmte eine wohlige Wärme, die sich mit dem Duft von feuchten Regenjacken, altem Zeitungspapier und Tante Mathildas frisch gebrühtem Zimttee vermischte. Bob Andrews saß auf dem durchgesessenen Drehstuhl vor dem großen Kurzwellenempfänger, hatte sich die schweren, gepolsterten Kopfhörer über die Ohren geschoben und drehte mit äußerster Behutsamkeit am feinen Abstimmungsrad aus gebürstetem Aluminium.</p>
+
+    <p>Hinter ihm standen Justus Jonas und Peter Shaw dicht gedrängt und starrten wie gebannt auf die schwach grün leuchtende Frequenzskala des Geräts.</p>
+
+    <p>„Und du bist wirklich hundertprozentig sicher, dass wir hier nicht bloß unsere Zeit vergeuden, Erster?“, flüsterte Peter nach einer langen Weile und verlagerte ungeduldig sein Gewicht von einem Fuß auf den anderen. „Seit fast einer geschlagenen Stunde hören wir nichts weiter als das monotone Rauschen der Brandung, das Knacken der atmosphärischen Störungen und ab und zu irgendeinen Wetterbericht aus Santa Barbara. Vielleicht hat Walter Vance es sich längst anders überlegt. Oder schlimmer noch, vielleicht haben ihn Victor Vances Leute schon abgefangen.“</p>
+
+    <p>Justus zupfte sich nachdenklich an der Unterlippe, schüttelte dann aber bestimmt den Kopf. „Keine voreiligen Schlüsse, Zweiter. Walter Vance ist nicht irgendein leichtsinniger Amateur, der sich beim ersten Gegenwind in die Ecke drängen lässt. Er hat jahrelang als Bühnenbildner und Tontechniker in alten Theatern gearbeitet, und genau dort lernt man, wie man in einer brenzligen Lage unbemerkt Signale sendet.“</p>
+
+    <p>Justus trat an den Ausbreitungstisch hinüber und tippte mit dem Zeigefinger auf die rote Bleistiftnotiz, die sie am vergangenen Tag am unteren Rand des aufgerollten Hallengrundrisses von Elias Vance entdeckt hatten. „Sieh dir seine Handschrift an, Peter. Die Buchstaben sind zwar hastig hingeworfen, aber jedes einzelne Wort ist glasklar überlegt. Er wusste genau, dass Notar Sterling und sein Cousin Victor sowohl die öffentlichen Telefonleitungen als auch die Büros rund um die Starlight Roller Rink im Auge behalten. Ein direkter Anruf wäre viel zu gefährlich gewesen. Deshalb wählt Walter eine alte, kaum noch genutzte Zwischenfrequenz der Küstenfunker.“</p>
+
+    <p>Bob hob plötzlich eine Hand und gebot seinen Freunden mit einem scharfen Blick Schweigen. Seine Augen hinter den Brillengläsern weiteten sich.</p>
+
+    <p>„Still!“, zischte der Dritte Detektiv und drückte mit dem Zeigefinger vorsichtig gegen die rechte Kopfhörermuschel. „Da war gerade etwas. Kein Wetterbericht, kein Schiffsfunk. Ein ganz kurzes, trockenes Doppelklicken, so als würde jemand die Sprechtaste eines Handfunkgeräts prüfen!“</p>
+
+    <p>Kaum hatte Bob diesen Satz ausgesprochen, zuckte die feine grüne Signalnadel an der Anzeige des Empfängers heftig nach rechts aus. Ein scharfes Rauschen füllte die Leitung, und Bob reagierte blitzschnell: Mit der linken Hand drückte er die rote Aufnahmetaste des alten Tonbandgeräts hinunter, während er mit der rechten den Kippschalter auf den Kontrolllautsprecher umlegte.</p>
+
+    <p>„...könnt ihr mich hören? Jungs, falls ihr auf dieser Frequenz seid, hört verdammt gut zu!“, drang eine heisere, gehetzte Stimme durch das Knistern des Lautsprechers.</p>
+
+    <p>„Walter Vance!“, stieß Peter tonlos hervor und griff unwillkürlich nach der Rückenlehne von Bobs Stuhl.</p>
+
+    <p>„Ich habe höchstens dreißig Sekunden“, fuhr die Stimme aus dem Nebel fort, begleitet vom dumpfen Klopfen von Regentropfen auf einem Blechdach. „Ein dunkler Wagen mit einer langen Peilantenne auf dem Kotflügel dreht schon seit dem frühen Morgen seine Runden durch die Hafenstraße. Notar Sterling und mein Cousin Victor wissen inzwischen ganz genau, dass wir das Geheimnis meines Großvaters fast vollständig gelüftet haben. Sie wollten mir heute Morgen den vierten und letzten Teil von Lauras Kürplan abnehmen, aber ich war schneller!“</p>
+
+    <p>Ein kurzes, metallisches Rascheln war zu hören, als würde Walter sich hastig gegen eine Holzwand drücken, um nicht gesehen zu werden. Seine Stimme sank noch ein Stück tiefer. „Ich habe den letzten Schnipsel an einem sicheren Ort direkt an der Küste versteckt, genau dort, wo ihn niemand aus der Stadt vermuten würde. Ich kann den Namen nicht einfach über Funk nennen, denn falls Victor diesen Kanal doch abhört, wären sie in fünf Minuten dort. Deshalb mache ich es so: Ich halte das Mikrofon jetzt kurz aus der Luke hinaus in den Nebel. Hört auf die drei Geräusche im Hintergrund. Zusammen mit eurer Straßenkarte von Rocky Beach verraten sie euch den genauen Schnittpunkt meines Verstecks!“</p>
+
+    <p>Unmittelbar nach Walters hastigen Worten schwoll das Rauschen der Brandung laut an, als sich irgendwo in der Ferne ein Fenster oder eine Luke öffnete. Dann drangen nacheinander drei völlig unterschiedliche, unverwechselbare Küstengeräusche durch den Lautsprecher des Wohnwagens:</p>
+
+    <p>Zuerst erklang das tiefe, langgezogene Brummen eines gewaltigen Nebelhorns, das sich dreimal schwerfällig über das kalte Wasser legte. Danach ertönte hell und kristallklar ein vierfacher Glockenschlag, der aus der Höhe durch den dichten Dunst hallte. Und schließlich schob sich ein kurzes, metallisches Pfeifen in die Aufnahme, zweimal hintereinander ausgestoßen, ganz unverkennbar die Warnpfeife einer alten Güterlokomotive auf den Hafenbahngeleisen.</p>
+
+    <p>Ein scharfes Knacken zerschnitt die Übertragung. Dann kehrte nur noch das leere, monotone Rauschen der leeren Frequenz zurück.</p>
+
+    <div class="story-divider">• • •</div>
+
+    <p>Im Wohnwagen herrschte für einige lange Sekunden vollkommene Stille. Nur die beiden Spulen des Tonbandgeräts drehten sich mit einem leisen, gleichmäßigen Surren weiter, bis Bob schließlich die Stopptaste drückte und den Kopfhörer auf die Tischplatte legte.</p>
+
+    <p>Peter atmete tief aus und fuhr sich mit beiden Händen durch das Haar. „Heiliger Bimbam, Erster! Ein Nebelhorn, eine Kirchenglocke und eine Eisenbahn! Hast du gehört, wie gehetzt Walter klang? Wenn die ihm wirklich mit einem Peilwagen auf den Fersen sind, schwebt er in echter Gefahr!“</p>
+
+    <p>„Allerdings, Zweiter“, erwiderte Justus ernst und legte die Hände auf dem Rücken zusammen, während er auf engem Raum im Wohnwagen auf und ab ging. „Und genau deshalb dürfen wir jetzt keinen einzigen Fehler machen. Wir müssen Walters Versteck nicht nur schneller finden als Victor Vance und Notar Sterling, wir müssen es auch auf den Meter genau bestimmen.“</p>
+
+    <p>Bob hatte bereits begonnen, das Tonband ein kleines Stück zurückzuspulen, um sich die drei markanten Geräusche noch einmal in Ruhe aufzuschreiben. „Also“, murmelte er nachdenklich, „das erste Geräusch war ganz eindeutig das alte Nebelhorn des Leuchtturms oben auf der Nordklippe. Das zweite war die kleine Messingglocke der Küstenkapelle auf dem östlichen Hügel. Und das dritte Geräusch, dieser doppelte Pfiff, kann nur vom alten Verladebahnhof am südlichen Ende des Hafens stammen!“</p>
+
+    <p>Peter starrte ratlos auf den kleinen Notizblock seines Freundes und schüttelte den Kopf. „Das hilft uns doch trotzdem kaum weiter, Bob! An einem so stillen, nebligen Wintermorgen wie heute trägt die kalte Luft den Schall kilometerweit über ganz Rocky Beach hinweg. Den Leuchtturm, die Kapelle und den Güterzug kann man doch fast überall in der Stadt hören!“</p>
+
+    <p>Ein feines, wissendes Lächeln huschte über Justus Jonas Gesicht. „Das ist völlig richtig, Zweiter, zumindest für einen gewöhnlichen Zuhörer. Aber wir sind keine gewöhnlichen Zuhörer. Was Walter Vance uns soeben geliefert hat, ist die klassische Ausgangslage für eine exakte Kreuzpeilung!“</p>
+
+    <p>„Eine Kreuzpeilung?“, fragte Peter verdutzt. „So wie bei den Seefahrern und Küstenwächtern?“</p>
+
+    <p>„Ganz genau!“, rief Justus mit leuchtenden Augen aus und schnippte begeistert mit den Fingern. „Dritter, hol sofort unsere große Straßenkarte von Rocky Beach aus der Ermittlungsakte von Tag vier hervor! Und reich mir bei der Gelegenheit den großen Messingzirkel aus der oberen Schublade unseres Aktenschranks!“</p>
+
+    <p>Wenige Augenblicke später lag die mehrfach gefaltete Küstenkarte flach und glatt gestrichen auf dem großen Arbeitstisch. Mit einem spitzen roten Fettstift markierte Bob die drei markanten Wahrzeichen, deren Geräusche soeben aus dem Lautsprecher erklungen waren: hoch oben auf den Felsen den Leuchtturm an der Nordklippe, weiter im Landesinneren die kleine Küstenkapelle auf dem Hügel und tief unten am Rand der Bucht den alten Verladebahnhof am Hafenbecken.</p>
+
+    <p>„Hört gut zu, Kollegen“, erklärte Justus ruhig und setzte die scharfe stählerne Spitze des Messingzirkels mittig auf den Punkt des Leuchtturms. „Jedes dieser drei Wahrzeichen bildet auf unserer Karte den Mittelpunkt eines genauen Kreises mit einem bestimmten Radius in Kilometern. Auf den ersten Blick wissen wir zwar noch nicht, wie groß jeder einzelne Kreis gezogen werden muss, aber Bob hat soeben alle fünf entscheidenden Peilregeln aus den Signalen der Aufnahme notiert.“</p>
+
+    <p>Er blickte nacheinander zu Peter und Bob hinüber, und in seinen Augen blitzte jene ruhige Entschlossenheit auf, die seine Freunde immer dann kannten, wenn ein schwieriger Fall kurz vor dem entscheidenden Durchbruch stand. „Wenn wir diese fünf Hinweise sauber miteinander verknüpfen und die drei Kreise auf der Karte exakt auf ihre richtigen Radien einstellen, dann schneiden sich alle drei Linien in einem einzigen, unverwechselbaren Punkt an der Küste von Rocky Beach. Und genau dort hat Walter Vance den letzten Teil von Lauras Kürplan vor unseren Verfolgern in Sicherheit gebracht!“</p>
+
+    <p>Bob zog sein Notizbuch näher heran und richtete die Schreibtischlampe direkt auf die Karte. „Dann los, Jungs! Lasst uns jede der drei Tonspuren noch einmal genau abhören, die Anzahl der Impulse prüfen und den Zirkel ansetzen!“</p>
+  </div>
+
+  <!-- STUFE 1: WEB-AUDIO FUNKSPUREN -->
+  <div class="puzzle-card">
+    <div class="section-title">
+      <span class="step-badge">Schritt 1</span>
+      <span>Die drei abgefangenen Funkspuren abhören</span>
+    </div>
+    <p style="font-size:0.93rem; color:var(--text-muted); margin-top:4px;">
+      Spiele jede der drei aufgezeichneten Tonspuren ab und zähle die <strong>deutlichen Einzelimpulse</strong> (wie oft ertönt das Signal?).
+    </p>
+
+    <div class="track-grid">
+      <button id="btnHorn" class="track-btn" onclick="playTrack('horn')">
+        <span>📯 Spur 1: Leuchtturm-Nebelhorn</span>
+        <span class="track-info">▶ Abspielen</span>
+      </button>
+      <button id="btnBell" class="track-btn" onclick="playTrack('bell')">
+        <span>🔔 Spur 2: Küstenkapelle-Glocke</span>
+        <span class="track-info">▶ Abspielen</span>
+      </button>
+      <button id="btnTrain" class="track-btn" onclick="playTrack('train')">
+        <span>🚂 Spur 3: Hafenbahn-Signalpfiff</span>
+        <span class="track-info">▶ Abspielen</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- STUFE 2: LOGIKREGELN + INTERAKTIVE KREUZPEILUNG -->
+  <div class="puzzle-card">
+    <div class="section-title">
+      <span class="step-badge">Schritt 2</span>
+      <span>Kreuzpeilung auf der Karte von Rocky Beach</span>
+    </div>
+    <p style="font-size:0.93rem; color:var(--text-muted); margin-top:4px;">
+      Nutze die <strong>fünf Peilregeln</strong> von Bob Andrews und stelle die drei Zirkelkreise auf die richtigen Radien (<strong>2 km, 3 km oder 4 km</strong>) ein.
+    </p>
+
+    <div class="rules-list">
+      <h3>🧭 Bobs Funkpeil-Protokoll:</h3>
+      <ol>
+        <li>Jedes der drei Wahrzeichen erhält genau einen Radius: <strong>2 km</strong>, <strong>3 km</strong> oder <strong>4 km</strong>.</li>
+        <li>Das Wahrzeichen mit der <strong>höchsten</strong> Impulszahl aus Schritt 1 liegt dem Versteck am <strong>nächsten</strong> (<strong>2 km</strong>).</li>
+        <li>Der <strong>Verladebahnhof</strong> besitzt einen Radius von <strong>3 km</strong>.</li>
+        <li>Der <strong>Leuchtturm</strong> (Nordklippe) ist weiter entfernt als der Verladebahnhof.</li>
+        <li><strong>Schnittpunkt-Schlüssel:</strong> Die ersten drei Ziffern des Rufzeichens sind die Radien in der Reihenfolge <strong>Leuchtturm – Kapelle – Bahnhof</strong>. Die vierte Ziffer ist die <strong>Pier-Nummer</strong>, die am gemeinsamen Schnittpunkt aufleuchtet!</li>
+      </ol>
+    </div>
+
+    <div class="canvas-wrapper">
+      <canvas id="mapCanvas" width="440" height="440"></canvas>
+    </div>
+
+    <div class="slider-panel">
+      <div class="slider-row">
+        <span class="slider-label" style="color:#f59e0b;">📯 Leuchtturm (Nord):</span>
+        <div class="radius-ctrl">
+          <button class="r-btn" onclick="changeRadius('lh', -1)">−</button>
+          <span id="valLh" class="r-val">2 km</span>
+          <button class="r-btn" onclick="changeRadius('lh', 1)">+</button>
+        </div>
+      </div>
+      <div class="slider-row">
+        <span class="slider-label" style="color:#38bdf8;">🔔 Küstenkapelle (Ost):</span>
+        <div class="radius-ctrl">
+          <button class="r-btn" onclick="changeRadius('ch', -1)">−</button>
+          <span id="valCh" class="r-val">3 km</span>
+          <button class="r-btn" onclick="changeRadius('ch', 1)">+</button>
+        </div>
+      </div>
+      <div class="slider-row">
+        <span class="slider-label" style="color:#a78bfa;">🚂 Bahnhof (Süd):</span>
+        <div class="radius-ctrl">
+          <button class="r-btn" onclick="changeRadius('st', -1)">−</button>
+          <span id="valSt" class="r-val">4 km</span>
+          <button class="r-btn" onclick="changeRadius('st', 1)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mapStatus" class="status-banner">
+      Status: Die drei Peilkreise schneiden sich noch nicht in einem gemeinsamen Punkt.
+    </div>
+
+    <div class="code-box">
+      <div style="font-size:0.9rem; color:var(--accent-blue); font-weight:700;">
+        4-STELLIGES PEIL-RUFZEICHEN (LH • KAP • BHF • PIER)
+      </div>
+      <input type="text" id="codeInput" class="code-input" maxlength="4" inputmode="numeric" placeholder="••••">
+      <button class="submit-btn" onclick="verifyCode()">Funkpeilung bestätigen</button>
+      <div id="feedbackMsg" class="feedback-msg"></div>
+    </div>
+  </div>
+
+  <!-- 3-STUFEN-TIPPSYSTEM -->
+  <div class="hint-box">
+    <div style="font-weight:700; color:var(--accent-gold); margin-bottom:10px;">
+      💡 Detektiv-Hilfe (3-stufiges Tippsystem)
+    </div>
+    <button class="hint-btn" onclick="showHint(1)">Tipp 1 (Bob – Geräusche)</button>
+    <button class="hint-btn" onclick="showHint(2)">Tipp 2 (Peter – Radien)</button>
+    <button class="hint-btn" onclick="showHint(3)">Tipp 3 (Justus – Auflösung)</button>
+
+    <div id="hint1" class="hint-content">
+      <strong>Bob Andrews:</strong> „Zähle genau mit: Das <strong>Nebelhorn</strong> ertönt <strong>3×</strong>, die <strong>Kapellenglocke</strong> läutet <strong>4×</strong> und die <strong>Hafenbahn</strong> pfeift <strong>2×</strong>. Die höchste Impulszahl gehört also zur Küstenkapelle!“
+    </div>
+    <div id="hint2" class="hint-content">
+      <strong>Peter Shaw:</strong> „Nach Regel 2 bekommt die <strong>Küstenkapelle 2 km</strong>. Nach Regel 3 bekommt der <strong>Verladebahnhof 3 km</strong>. Dann bleibt für den <strong>Leuchtturm</strong> nur noch <strong>4 km</strong> übrig – stell die drei Kreise genau so auf der Karte ein!“
+    </div>
+    <div id="hint3" class="hint-content">
+      <strong>Justus Jonas:</strong> „Die drei Kreise (Leuchtturm <strong>4 km</strong>, Kapelle <strong>2 km</strong>, Bahnhof <strong>3 km</strong>) schneiden sich exakt am <strong>Alten Bootsschuppen an Pier 7</strong>! Das vierstellige Rufzeichen lautet also <strong>4237</strong>!“
+    </div>
+  </div>
+
+  <!-- FALLAKTE #18 -->
+  <div id="caseFile" class="case-file">
+    <h2>✅ FALLAKTE #18 ENTSCHLÜSSELT: KREUZPEILUNG ERFOLGREICH!</h2>
+    <p>
+      <strong>Exakte Navigationsarbeit!</strong> Alle drei Peilkreise treffen sich millimetergenau im <strong>Alten Bootsschuppen an Pier 7</strong> im Hafen von Rocky Beach:
+    </p>
+    <ul style="padding-left:20px; margin:12px 0;">
+      <li><strong>Leuchtturm (Nordklippe):</strong> 4 km</li>
+      <li><strong>Küstenkapelle (Hügel Ost):</strong> 2 km</li>
+      <li><strong>Verladebahnhof (Süd):</strong> 3 km</li>
+      <li><strong>Schnittpunkt:</strong> <strong>Alter Bootsschuppen – Pier 7</strong></li>
+    </ul>
+    <p>
+      Justus faltet die Straßenkarte von Rocky Beach entschlossen zusammen und steckt sie in seine Jackentasche. „Auf geht’s, Kollegen! Wir brechen morgen früh im Morgengrauen zu Pier 7 auf, bevor Victor Vance oder Notar Sterling den alten Bootsschuppen erreichen!“
+    </p>
+    <div class="next-teaser">
+      <strong>🔜 Vorschau auf Tag 19 (19. Dezember):</strong><br>
+      Am <strong>Alten Bootsschuppen an Pier 7</strong> finden die drei Fragezeichen endlich den <strong>vierten und letzten Teil von Lauras Kürplan (Kür-Schnipsel 4/4)</strong> – und legen alle vier Teile zum vollständigen Zifferblatt zusammen!
+    </div>
+  </div>
+</div>
+
+<script>
+  let audioCtx = null;
+  let isPlayingAmbient = false;
+
+  function initAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function playBeep(freq, duration, type = 'sine', vol = 0.09) {
+    if (!audioCtx) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  }
+
+  function playSuccessChime() {
+    initAudio();
+    const notes = [523.25, 659.25, 783.99, 1046.50];
+    notes.forEach((n, i) => {
+      setTimeout(() => playBeep(n, 0.25, 'sine', 0.08), i * 110);
+    });
+  }
+
+  function toggleAudio() {
+    initAudio();
+    const btn = document.getElementById('audioToggle');
+    const lbl = document.getElementById('audioLabel');
+    if (!isPlayingAmbient) {
+      isPlayingAmbient = true;
+      btn.classList.add('active');
+      lbl.textContent = 'Funkgerät: Aktiv';
+      playBeep(660, 0.08, 'sine', 0.05);
+    } else {
+      isPlayingAmbient = false;
+      btn.classList.remove('active');
+      lbl.textContent = 'Funkgerät: Ton an';
+    }
+  }
+
+  function playTrack(type) {
+    initAudio();
+    const btnMap = { horn: 'btnHorn', bell: 'btnBell', train: 'btnTrain' };
+    const btn = document.getElementById(btnMap[type]);
+    btn.classList.add('playing');
+
+    if (type === 'horn') {
+      [0, 850, 1700].forEach(t => {
+        setTimeout(() => playBeep(110, 0.6, 'sawtooth', 0.07), t);
+      });
+      setTimeout(() => btn.classList.remove('playing'), 2400);
+    } else if (type === 'bell') {
+      [0, 500, 1000, 1500].forEach(t => {
+        setTimeout(() => playBeep(880, 0.35, 'triangle', 0.09), t);
+      });
+      setTimeout(() => btn.classList.remove('playing'), 2000);
+    } else if (type === 'train') {
+      [0, 900].forEach(t => {
+        setTimeout(() => {
+          playBeep(392, 0.5, 'triangle', 0.07);
+          playBeep(493.88, 0.5, 'triangle', 0.05);
+        }, t);
+      });
+      setTimeout(() => btn.classList.remove('playing'), 1600);
+    }
+  }
+
+  const canvas = document.getElementById('mapCanvas');
+  const ctx = canvas.getContext('2d');
+
+  const scale = 40;
+  const target = { x: 240, y: 210 };
+
+  const landmarks = {
+    lh: { name: 'Leuchtturm', x: 185, y: 60,  color: '#f59e0b', r: 2 },
+    ch: { name: 'Küstenkapelle', x: 320, y: 210, color: '#38bdf8', r: 3 },
+    st: { name: 'Bahnhof', x: 240, y: 330, color: '#a78bfa', r: 4 }
+  };
+
+  function drawMap() {
+    ctx.clearRect(0, 0, 440, 440);
+
+    ctx.fillStyle = '#0b1d36';
+    ctx.fillRect(0, 0, 440, 440);
+
+    ctx.beginPath();
+    ctx.moveTo(110, 0);
+    ctx.quadraticCurveTo(160, 120, 195, 210);
+    ctx.quadraticCurveTo(210, 310, 150, 440);
+    ctx.lineTo(440, 440);
+    ctx.lineTo(440, 0);
+    ctx.closePath();
+    ctx.fillStyle = '#13263d';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+    ctx.lineWidth = 1;
+    for (let i = 0; i <= 440; i += 40) {
+      ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 440); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(440, i); ctx.stroke();
+    }
+
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.4)';
+    ctx.font = 'italic bold 13px sans-serif';
+    ctx.fillText('PAZIFIK', 30, 180);
+    ctx.fillText('ROCKY BEACH', 315, 45);
+
+    Object.values(landmarks).forEach(lm => {
+      const pxR = lm.r * scale;
+      ctx.beginPath();
+      ctx.arc(lm.x, lm.y, pxR, 0, Math.PI * 2);
+      ctx.strokeStyle = lm.color;
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash([6, 4]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = lm.color;
+      ctx.beginPath();
+      ctx.arc(lm.x, lm.y, 7, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.font = 'bold 11px sans-serif';
+      ctx.fillStyle = '#f1f5f9';
+      ctx.textAlign = 'center';
+      ctx.fillText(lm.name + ' (' + lm.r + ' km)', lm.x, lm.y - 13);
+    });
+
+    const aligned = (landmarks.lh.r === 4 && landmarks.ch.r === 2 && landmarks.st.r === 3);
+
+    if (aligned) {
+      ctx.beginPath();
+      ctx.arc(target.x, target.y, 14, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.35)';
+      ctx.fill();
+      ctx.strokeStyle = '#34d399';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.fillStyle = '#34d399';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('🎯 PIER 7', target.x, target.y - 20);
+      ctx.fillText('BOOTSSCHUPPEN', target.x, target.y + 26);
+    }
+  }
+
+  function changeRadius(key, delta) {
+    initAudio();
+    playBeep(500, 0.04, 'triangle', 0.06);
+    const lm = landmarks[key];
+    lm.r = Math.max(2, Math.min(4, lm.r + delta));
+
+    document.getElementById('valLh').textContent = landmarks.lh.r + ' km';
+    document.getElementById('valCh').textContent = landmarks.ch.r + ' km';
+    document.getElementById('valSt').textContent = landmarks.st.r + ' km';
+
+    const aligned = (landmarks.lh.r === 4 && landmarks.ch.r === 2 && landmarks.st.r === 3);
+    const status = document.getElementById('mapStatus');
+    if (aligned) {
+      status.classList.add('locked-in');
+      status.innerHTML = '✅ Exakter Schnittpunkt gefunden: <strong>Alter Bootsschuppen an Pier 7</strong>!';
+      playSuccessChime();
+    } else {
+      status.classList.remove('locked-in');
+      status.innerHTML = 'Status: Die drei Peilkreise schneiden sich noch nicht in einem gemeinsamen Punkt.';
+    }
+    drawMap();
+  }
+
+  function showHint(num) {
+    initAudio();
+    playBeep(540, 0.05, 'triangle', 0.06);
+    const el = document.getElementById('hint' + num);
+    el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+  }
+
+  function verifyCode() {
+    initAudio();
+    const code = document.getElementById('codeInput').value.trim();
+    const fb = document.getElementById('feedbackMsg');
+    if (code === '4237') {
+      fb.style.color = '#34d399';
+      fb.textContent = '✅ Funkpeilung bestätigt! Die Koordinaten von Pier 7 sind gesichert!';
+      document.getElementById('caseFile').style.display = 'block';
+      playSuccessChime();
+      document.getElementById('caseFile').scrollIntoView({ behavior: 'smooth' });
+    } else {
+      fb.style.color = '#ef4444';
+      fb.textContent = '❌ Falsches Rufzeichen. Prüfe die drei Radien (Leuchtturm, Kapelle, Bahnhof) und die Pier-Nummer am Schnittpunkt!';
+      playBeep(190, 0.2, 'sawtooth', 0.08);
+    }
+  }
+
+  drawMap();
+</script>
+</body>
+</html>
