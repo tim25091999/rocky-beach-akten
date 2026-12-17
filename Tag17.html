@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Die drei ??? – Fallakte #17: Der Hallengrundriss</title>
+<style>
+  :root {
+    --bg-dark: #090d16;
+    --bg-card: #111827;
+    --bg-panel: #1a2333;
+    --accent-blue: #38bdf8;
+    --accent-red: #ef4444;
+    --accent-gold: #f59e0b;
+    --accent-green: #10b981;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #2d3748;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at top, #131c31 0%, var(--bg-dark) 80%);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.75;
+    padding-bottom: 60px;
+  }
+
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(9, 13, 22, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .qm-logo {
+    font-weight: 900;
+    font-size: 1.35rem;
+    letter-spacing: 3px;
+  }
+  .qm-white { color: #ffffff; }
+  .qm-red { color: var(--accent-red); }
+  .qm-blue { color: var(--accent-blue); }
+
+  .audio-btn {
+    background: var(--bg-panel);
+    color: var(--text-main);
+    border: 1px solid var(--accent-blue);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+  .audio-btn.active {
+    background: rgba(56, 189, 248, 0.2);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 20px 16px;
+  }
+
+  .badge-date {
+    display: inline-block;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent-blue);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+    margin: 0 0 6px 0;
+    color: #fff;
+    line-height: 1.25;
+  }
+
+  .location-tag {
+    color: var(--accent-gold);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .story-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    font-size: 1.03rem;
+  }
+
+  .story-box p {
+    margin: 0 0 18px 0;
+    text-align: left;
+  }
+
+  .story-divider {
+    text-align: center;
+    color: var(--accent-gold);
+    letter-spacing: 8px;
+    margin: 24px 0;
+    font-weight: bold;
+  }
+
+  .puzzle-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 14px;
+    padding: 22px 18px;
+    margin-bottom: 26px;
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.08);
+  }
+
+  .section-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--accent-blue);
+    margin: 0 0 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .step-badge {
+    background: var(--accent-blue);
+    color: #090d16;
+    font-size: 0.75rem;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+
+  .canvas-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    margin: 16px auto;
+    border: 2px solid #1e3a8a;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0a192f;
+    box-shadow: inset 0 0 25px rgba(0,0,0,0.7);
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    touch-action: none;
+  }
+
+  .controls-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    max-width: 320px;
+    margin: 14px auto;
+  }
+
+  .ctrl-btn {
+    background: var(--bg-panel);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .ctrl-btn:active {
+    transform: scale(0.96);
+    background: #28354d;
+  }
+  .ctrl-btn.rotate-btn {
+    background: rgba(245, 158, 11, 0.18);
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+  }
+
+  .status-banner {
+    text-align: center;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin-top: 12px;
+    background: rgba(148, 163, 184, 0.12);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  .status-banner.locked-in {
+    background: rgba(16, 185, 129, 0.18);
+    border-color: var(--accent-green);
+    color: #34d399;
+  }
+
+  .rules-list {
+    background: var(--bg-panel);
+    border-left: 4px solid var(--accent-gold);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 16px 0;
+  }
+  .rules-list h3 {
+    margin: 0 0 10px 0;
+    font-size: 1rem;
+    color: var(--accent-gold);
+  }
+  .rules-list ol {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 0.94rem;
+  }
+  .rules-list li {
+    margin-bottom: 8px;
+  }
+
+  .matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.9rem;
+  }
+  .matrix-table th {
+    background: #1e293b;
+    color: var(--accent-blue);
+    padding: 10px 6px;
+    text-align: left;
+    border-bottom: 2px solid var(--border);
+  }
+  .matrix-table td {
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .matrix-select {
+    width: 100%;
+    background: #0f172a;
+    color: #fff;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 8px 6px;
+    font-size: 0.9rem;
+  }
+
+  .code-box {
+    background: #0b1120;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+    margin-top: 18px;
+  }
+  .code-input {
+    width: 180px;
+    text-align: center;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 6px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px solid var(--accent-blue);
+    background: #111827;
+    color: #fff;
+    margin: 10px auto;
+    display: block;
+  }
+  .submit-btn {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    max-width: 280px;
+    margin-top: 8px;
+  }
+  .submit-btn:active {
+    transform: scale(0.98);
+  }
+
+  .feedback-msg {
+    margin-top: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    min-height: 24px;
+  }
+
+  .hint-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 24px;
+  }
+  .hint-btn {
+    background: var(--bg-panel);
+    color: var(--accent-gold);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-right: 8px;
+    margin-bottom: 8px;
+  }
+  .hint-content {
+    display: none;
+    background: rgba(245, 158, 11, 0.08);
+    border-left: 3px solid var(--accent-gold);
+    padding: 10px 14px;
+    margin-top: 8px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.92rem;
+  }
+
+  .case-file {
+    display: none;
+    background: linear-gradient(145deg, #064e3b, #0f172a);
+    border: 2px solid var(--accent-green);
+    border-radius: 14px;
+    padding: 24px 20px;
+    margin-top: 24px;
+    box-shadow: 0 0 35px rgba(16, 185, 129, 0.25);
+    animation: fadeIn 0.6s ease;
+  }
+  .case-file h2 {
+    color: #34d399;
+    margin-top: 0;
+    font-size: 1.35rem;
+  }
+  .next-teaser {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px dashed #34d399;
+    padding: 14px;
+    border-radius: 8px;
+    margin-top: 16px;
+    font-size: 0.95rem;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="qm-logo">
+    <span class="qm-white">?</span><span class="qm-red">?</span><span class="qm-blue">?</span>
+    <span style="font-size:0.85rem; letter-spacing:1px; color:#94a3b8; margin-left:6px;">FALLAKTE #17</span>
+  </div>
+  <button id="audioToggle" class="audio-btn" onclick="toggleAudio()">
+    <span>🔊</span> <span id="audioLabel">Zentrale: Ton an</span>
+  </button>
+</div>
+
+<div class="container">
+  <span class="badge-date">TAG 17  •  17. DEZEMBER 2026</span>
+  <h1>Der Hallengrundriss und die zwölf Drucksensoren</h1>
+  <span class="location-tag">📍 Zentrale der drei Fragezeichen auf dem Schrottplatz, Rocky Beach</span>
+
+  <div class="story-box">
+    <p>Ein eisiger Wind pfiff am Vormittag des siebzehnten Dezembers durch die schmalen Ritzen des alten Wohnwagens auf dem Schrottplatz von Titus Jonas, während im Inneren der kleine Heizlüfter behaglich surrte. Tante Mathilda hatte den drei Detektiven kurz zuvor eine große Kanne heißen Gewürztee und frisch gebackene Vanillekipferl durch die verborgene Bodenluke hinübergereicht, bevor sie sich wieder ihren Weihnachtsvorbereitungen widmete.</p>
+
+    <p>Justus Jonas, Peter Shaw und Bob Andrews schenkten dem Gebäck jedoch kaum Beachtung. Alle drei standen dicht gedrängt um den großen Ausbreitungstisch in der Mitte ihrer geheimen Zentrale, auf dem sie die versiegelte Archivrolle aus der unterirdischen Planungskammer der Starlight Roller Rink entrollt hatten. Mit vier schweren Messinggewichten aus Onkel Titus Fundus beschwerte Peter die Ecken des widerspenstigen, leicht vergilbten Pergamentplans, damit er sich nicht wieder zusammenrollte.</p>
+
+    <p>„Das ist wahrhaftig ein Meisterwerk der Ingenieurskunst, Kollegen“, murmelte Justus voller Bewunderung und fuhr mit der Spitze seines Bleistifts vorsichtig über die feinen Tuschelinien der Zeichnung. „Seht euch diesen Querschnitt durch das Eichenparkett an! Elias Vance hat im Jahr neunzehnhundertvierundsiebzig unter den Dielen ein gigantisches, kreisrundes Zahnradsystem eingebaut, dessen äußerer Kranz exakt wie das Zifferblatt einer großen Turmuhr in zwölf gleichmäßige Sektoren unterteilt ist.“</p>
+
+    <p>Peter beugte sich tief über das Papier und runzelte nachdenklich die Stirn. „Und jeder dieser zwölf Stundenpunkte besitzt laut dieser Legende einen eigenen mechanischen Druckschalter unter dem Holz, Erster? Aber wenn jeder Läufer, der während einer normalen Nachmittagsvorstellung über die Bahn rollt, diese Schalter auslösen könnte, wäre die geheime Kammer doch längst entdeckt worden!“</p>
+
+    <p>„Genau daran hat der alte Uhrmacher gedacht, Zweiter“, erklärte Justus und deutete auf eine detaillierte Nebenzeichnung am unteren Rand des Bauplans. „Erstens sind sämtliche Schalter im Alltag durch einen Hauptriegel gesperrt, der nur an Heiligabend zur großen Weihnachtsgala freigegeben wird. Und zweitens sind acht der zwölf Druckplatten reine Blindkontakte! Sobald auch nur ein einziger dieser acht falschen Kontakte belastet wird, blockiert eine mechanische Sperrklinke sofort das gesamte Unterwerk.“</p>
+
+    <p>Bob blickte plötzlich auf, schob seine Brille zurecht und griff blitzschnell nach dem blauen Aktenordner im Regal hinter seinem Schreibtisch. „Moment mal, Justus! Erinnerst du dich noch an den siebten Dezember, als wir die geheimnisvolle gelochte Pergamentkarte auf dem Parkett gefunden haben? Damals wussten wir noch nicht, auf welchen Plan diese ausgestanzten Fenster überhaupt passen!“</p>
+
+    <p>„Die Lochkarte!“, rief Peter begeistert aus. „Na klar! Walter Vance muss sie uns damals absichtlich auf die Bahn gelegt haben, weil er wusste, dass wir irgendwann den originalen Grundriss seines Großvaters finden würden!“</p>
+
+    <div class="story-divider">• • •</div>
+
+    <p>Behutsam legte Bob die alte, mit feinen Stanzlöchern versehene Karte auf das Pergament des Hallengrundrisses. Auf dem ersten Blick schienen die Aussparungen willkürlich über die Fläche verteilt zu sein, doch Justus entdeckte sofort vier winzige, kreuzförmige Passmarken in den äußeren Ecken der Lochkarte, die exakt mit den vier Tragpfeilern der Starlight Roller Rink auf dem Bauplan übereinstimmten.</p>
+
+    <p>„Dreh die Karte einmal um neunzig Grad im Uhrzeigersinn, Dritter, und richte die vier Passkreuze genau auf die Eckpfeiler der Halle aus“, wies Justus seinen Freund an.</p>
+
+    <p>Bob schob das Kartonblatt millimetrergenau in Position. Als die vier Passmarken deckungsgleich über den Pfeilern lagen, hielten die drei Detektive unwillkürlich den Atem an: Durch die vier ausgestanzten Fenster der Lochkarte hindurch wurden auf dem Zifferblatt des Bauplans exakt vier Stundenpunkte sichtbar, während die übrigen acht Sensoren vollständig verdeckt blieben!</p>
+
+    <p>„Treffer!“, jubelte Peter und schlug begeistert mit der Faust in die flache Hand. „Damit wissen wir endlich, welche vier Drucksensoren unter dem Parkett die echten Auslöser sind!“</p>
+
+    <p>„Noch nicht ganz, Zweiter“, bremste Justus den Enthusiasmus seines Freundes mit ruhiger Stimme und wies auf eine schmale Spalte neben dem Zifferblatt auf dem Bauplan. „Die Lochkarte verrät uns zwar die vier aktiven Positionen auf dem Uhrwerk, aber Elias Vance hat hier am Rand sechs präzise Belastungsregeln notiert. Nur wenn diese vier Sensoren in der exakt vorgeschriebenen zeitlichen Reihenfolge und mit der richtigen Fußkante belastet werden, gibt das Getriebe den vierstelligen Mechanikcode frei.“</p>
+
+    <p>Bob hatte bereits seinen Notizblock aufgeschlagen und einen frisch gespitzten Bleistift gezückt. „Kein Problem, Erster! Sechs logische Regeln und vier Sensoren, das knacken wir hier am Tisch, bevor Tante Mathildas Vanillekipferl kalt geworden sind!“</p>
+  </div>
+
+  <div class="puzzle-card">
+    <div class="section-title">
+      <span class="step-badge">Schritt 1</span>
+      <span>Lochkarte von Tag 7 auf den Grundriss ausrichten</span>
+    </div>
+    <p style="font-size:0.93rem; color:var(--text-muted); margin-top:4px;">
+      Drehe und verschiebe die gelochte Pergamentkarte über dem 1974er Bauplan, bis die <strong>4 goldenen Passkreuze</strong> der Lochkarte exakt auf den <strong>4 Eckpfeilern</strong> der Halle einrasten.
+    </p>
+
+    <div class="canvas-wrapper">
+      <canvas id="blueprintCanvas" width="440" height="440"></canvas>
+    </div>
+
+    <div class="controls-grid">
+      <div></div>
+      <button class="ctrl-btn" onclick="moveCard(0, -10)">▲ Hoch</button>
+      <button class="ctrl-btn rotate-btn" onclick="rotateCard()">↻ 90° Drehen</button>
+      <button class="ctrl-btn" onclick="moveCard(-10, 0)">◀ Links</button>
+      <button class="ctrl-btn" onclick="moveCard(0, 10)">▼ Runter</button>
+      <button class="ctrl-btn" onclick="moveCard(10, 0)">▶ Rechts</button>
+    </div>
+
+    <div id="overlayStatus" class="status-banner">
+      Status: Passmarken noch nicht deckungsgleich ausgerichtet.
+    </div>
+  </div>
+
+  <div class="puzzle-card">
+    <div class="section-title">
+      <span class="step-badge">Schritt 2</span>
+      <span>Die sechs Belastungsregeln des Uhrmachers</span>
+    </div>
+    <p style="font-size:0.93rem; color:var(--text-muted); margin-top:4px;">
+      Ordne die <strong>vier aktiven Sensoren</strong> aus Schritt 1 den vier <strong>Kür-Takten (1 bis 4)</strong> und der jeweiligen <strong>Rollschuh-Belastung</strong> zu. Jeder Sensor und jede Belastungsart kommt genau einmal vor.
+    </p>
+
+    <div class="rules-list">
+      <h3>📜 Randvermerk von Elias Vance (1974):</h3>
+      <ol>
+        <li>Der Sensor bei <strong>2 Uhr</strong> wird unmittelbar <strong>nach</strong> dem Sensor bei <strong>8 Uhr</strong> belastet.</li>
+        <li>Die Belastung mit der <strong>Außenkante</strong> erfolgt im ersten Takt, jedoch <strong>nicht</strong> auf dem Sensor bei <strong>5 Uhr</strong> und <strong>nicht</strong> auf dem Sensor bei <strong>11 Uhr</strong>.</li>
+        <li>Der Sensor bei <strong>11 Uhr</strong> wird ganz am Ende (<strong>Takt 4</strong>) mit der <strong>Ferse</strong> ausgelöst.</li>
+        <li>Die <strong>Innenkante</strong> gehört zum Sensor bei <strong>2 Uhr</strong>.</li>
+        <li>Der Sensor bei <strong>5 Uhr</strong> wird <strong>vor</strong> dem Sensor bei <strong>11 Uhr</strong>, aber <strong>nach</strong> der <strong>Innenkante</strong> belastet.</li>
+        <li><strong>Skalen-Schlüssel:</strong> Lies die vier Stundenwerte der Reihe nach von <strong>Takt 1 bis Takt 4</strong> ab (Hinweis: Auf dem einstelligen Ziffernrad steht <strong>11 Uhr</strong> für die Ziffer <strong>1</strong>).</li>
+      </ol>
+    </div>
+
+    <table class="matrix-table">
+      <thead>
+        <tr>
+          <th style="width:22%;">Takt</th>
+          <th style="width:38%;">Aktiver Sensor</th>
+          <th style="width:40%;">Kantenbelastung</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Takt 1</strong></td>
+          <td>
+            <select id="s1" class="matrix-select">
+              <option value="">– wählen –</option>
+              <option value="2">2 Uhr</option>
+              <option value="5">5 Uhr</option>
+              <option value="8">8 Uhr</option>
+              <option value="11">11 Uhr (Ziffer 1)</option>
+            </select>
+          </td>
+          <td>
+            <select id="e1" class="matrix-select">
+              <option value="">– Belastung –</option>
+              <option value="Aussenkante">Außenkante</option>
+              <option value="Innenkante">Innenkante</option>
+              <option value="Spitze">Spitze</option>
+              <option value="Ferse">Ferse</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Takt 2</strong></td>
+          <td>
+            <select id="s2" class="matrix-select">
+              <option value="">– wählen –</option>
+              <option value="2">2 Uhr</option>
+              <option value="5">5 Uhr</option>
+              <option value="8">8 Uhr</option>
+              <option value="11">11 Uhr (Ziffer 1)</option>
+            </select>
+          </td>
+          <td>
+            <select id="e2" class="matrix-select">
+              <option value="">– Belastung –</option>
+              <option value="Aussenkante">Außenkante</option>
+              <option value="Innenkante">Innenkante</option>
+              <option value="Spitze">Spitze</option>
+              <option value="Ferse">Ferse</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Takt 3</strong></td>
+          <td>
+            <select id="s3" class="matrix-select">
+              <option value="">– wählen –</option>
+              <option value="2">2 Uhr</option>
+              <option value="5">5 Uhr</option>
+              <option value="8">8 Uhr</option>
+              <option value="11">11 Uhr (Ziffer 1)</option>
+            </select>
+          </td>
+          <td>
+            <select id="e3" class="matrix-select">
+              <option value="">– Belastung –</option>
+              <option value="Aussenkante">Außenkante</option>
+              <option value="Innenkante">Innenkante</option>
+              <option value="Spitze">Spitze</option>
+              <option value="Ferse">Ferse</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Takt 4</strong></td>
+          <td>
+            <select id="s4" class="matrix-select">
+              <option value="">– wählen –</option>
+              <option value="2">2 Uhr</option>
+              <option value="5">5 Uhr</option>
+              <option value="8">8 Uhr</option>
+              <option value="11">11 Uhr (Ziffer 1)</option>
+            </select>
+          </td>
+          <td>
+            <select id="e4" class="matrix-select">
+              <option value="">– Belastung –</option>
+              <option value="Aussenkante">Außenkante</option>
+              <option value="Innenkante">Innenkante</option>
+              <option value="Spitze">Spitze</option>
+              <option value="Ferse">Ferse</option>
+            </select>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="code-box">
+      <div style="font-size:0.9rem; color:var(--accent-blue); font-weight:700;">
+        4-STELLIGER MECHANIK-CODE (TAKT 1 BIS TAKT 4)
+      </div>
+      <input type="text" id="codeInput" class="code-input" maxlength="4" inputmode="numeric" placeholder="••••">
+      <button class="submit-btn" onclick="verifyPuzzle()">Sensor-Sequenz prüfen</button>
+      <div id="feedbackMsg" class="feedback-msg"></div>
+    </div>
+  </div>
+
+  <div class="hint-box">
+    <div style="font-weight:700; color:var(--accent-gold); margin-bottom:10px;">
+      💡 Detektiv-Hilfe (3-stufiges Tippsystem)
+    </div>
+    <button class="hint-btn" onclick="showHint(1)">Tipp 1 (Bob – Lochkarte)</button>
+    <button class="hint-btn" onclick="showHint(2)">Tipp 2 (Peter – Reihenfolge)</button>
+    <button class="hint-btn" onclick="showHint(3)">Tipp 3 (Justus – Auflösung)</button>
+
+    <div id="hint1" class="hint-content">
+      <strong>Bob Andrews:</strong> „Drehe die Lochkarte einmal um <strong>90°</strong> und verschiebe sie so weit nach <strong>rechts</strong> und <strong>unten</strong>, bis die vier goldenen Kreuze genau in den Ecken des blauen Hallenrahmens sitzen. Dadurch werden die Sensoren <strong>2 Uhr, 5 Uhr, 8 Uhr und 11 Uhr</strong> freigegeben!“
+    </div>
+    <div id="hint2" class="hint-content">
+      <strong>Peter Shaw:</strong> „Schau dir Regel 2 und 3 an: In <strong>Takt 4</strong> liegt <strong>11 Uhr (Ferse)</strong>. In <strong>Takt 1</strong> liegt die <strong>Außenkante</strong> – da sie weder zu 5 Uhr noch zu 11 Uhr gehört und 2 Uhr erst nach 8 Uhr kommt (Regel 1), muss in <strong>Takt 1</strong> der Sensor <strong>8 Uhr</strong> liegen!“
+    </div>
+    <div id="hint3" class="hint-content">
+      <strong>Justus Jonas:</strong> „Die exakte Abfolge lautet: <strong>Takt 1: 8 Uhr (Außenkante)</strong> → <strong>Takt 2: 2 Uhr (Innenkante)</strong> → <strong>Takt 3: 5 Uhr (Spitze)</strong> → <strong>Takt 4: 11 Uhr (Ferse)</strong>. Da 11 Uhr für die Ziffer 1 steht, lautet der vierstellige Code <strong>8251</strong>!“
+    </div>
+  </div>
+
+  <div id="caseFile" class="case-file">
+    <h2>✅ FALLAKTE #17 ENTSCHLÜSSELT: DIE VIER HAUPTSENSOREN</h2>
+    <p>
+      <strong>Hervorragende Kombinationsarbeit!</strong> Justus notiert die verifizierte Sensor-Sequenz in seinem Ermittlungsprotokoll:
+    </p>
+    <ul style="padding-left:20px; margin:12px 0;">
+      <li><strong>Takt 1:</strong> Sensor <strong>8 Uhr</strong> – Außenkante</li>
+      <li><strong>Takt 2:</strong> Sensor <strong>2 Uhr</strong> – Innenkante</li>
+      <li><strong>Takt 3:</strong> Sensor <strong>5 Uhr</strong> – Spitze</li>
+      <li><strong>Takt 4:</strong> Sensor <strong>11 Uhr</strong> – Ferse</li>
+    </ul>
+    <p>
+      Doch kaum hat Bob die Skizze in den Aktenordner geheftet, entdeckt Justus am unteren Rand des 1974er Bauplans eine rote Bleistiftnotiz von <strong>Walter Vance</strong>:
+      <em>„Vorsicht! Victor Vance hat rund um die Halle Peilsender versteckt. Wenn wir uns morgen wieder treffen, melde ich mich über eine verschlüsselte Funknachricht mit drei markanten Küstengeräuschen!“</em>
+    </p>
+    <div class="next-teaser">
+      <strong>🔜 Vorschau auf Tag 18 (18. Dezember):</strong><br>
+      Eine verzweifelte Audio-Warnung des Phantoms geht ein! Halte morgen deine <strong>Straßenkarte von Rocky Beach (Tag 4)</strong> bereit – wir peilen drei charakteristische Geräusche an der Küste an, um das geheime Versteck zu lokalisieren!
+    </div>
+  </div>
+</div>
+
+<script>
+  let audioCtx = null;
+  let isPlaying = false;
+  let ambientInterval = null;
+
+  function initAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function playClickSound(freq = 520, duration = 0.06, type = 'triangle') {
+    if (!audioCtx) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  }
+
+  function playSuccessChime() {
+    initAudio();
+    const notes = [523.25, 659.25, 783.99, 1046.50];
+    notes.forEach((n, i) => {
+      setTimeout(() => playClickSound(n, 0.25, 'sine'), i * 110);
+    });
+  }
+
+  function toggleAudio() {
+    initAudio();
+    const btn = document.getElementById('audioToggle');
+    const lbl = document.getElementById('audioLabel');
+    if (!isPlaying) {
+      isPlaying = true;
+      btn.classList.add('active');
+      lbl.textContent = 'Zentrale: Ton aktiv';
+      ambientInterval = setInterval(() => {
+        if (isPlaying) playClickSound(880, 0.025, 'sine');
+      }, 1000);
+    } else {
+      isPlaying = false;
+      btn.classList.remove('active');
+      lbl.textContent = 'Zentrale: Ton an';
+      clearInterval(ambientInterval);
+    }
+  }
+
+  const canvas = document.getElementById('blueprintCanvas');
+  const ctx = canvas.getContext('2d');
+
+  let cardRot = 0;
+  let cardX = -30;
+  let cardY = -20;
+  let overlayAligned = false;
+
+  const hallRect = { x: 50, y: 50, w: 340, h: 340 };
+  const center = { x: 220, y: 220 };
+  const dialRadius = 125;
+
+  function getSensorPos(hour) {
+    const angle = ((hour - 3) * 30) * (Math.PI / 180);
+    return {
+      x: center.x + dialRadius * Math.cos(angle),
+      y: center.y + dialRadius * Math.sin(angle)
+    };
+  }
+
+  const targetHours = [2, 5, 8, 11];
+  const localHoles = targetHours.map(h => {
+    const p = getSensorPos(h);
+    const dx = p.x - center.x;
+    const dy = p.y - center.y;
+    return { lx: dy, ly: -dx };
+  });
+
+  function transformPoint(lx, ly, rot, ox, oy) {
+    let rx = lx, ry = ly;
+    for (let i = 0; i < rot; i++) {
+      const tmp = rx;
+      rx = -ry;
+      ry = tmp;
+    }
+    return { x: center.x + rx + ox, y: center.y + ry + oy };
+  }
+
+  function drawScene() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = '#0a192f';
+    ctx.fillRect(0, 0, 440, 440);
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.12)';
+    ctx.lineWidth = 1;
+    for (let i = 0; i <= 440; i += 20) {
+      ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 440); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(440, i); ctx.stroke();
+    }
+
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(hallRect.x, hallRect.y, hallRect.w, hallRect.h);
+
+    const corners = [
+      { x: hallRect.x, y: hallRect.y },
+      { x: hallRect.x + hallRect.w, y: hallRect.y },
+      { x: hallRect.x + hallRect.w, y: hallRect.y + hallRect.h },
+      { x: hallRect.x, y: hallRect.y + hallRect.h }
+    ];
+    corners.forEach(c => {
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(c.x - 7, c.y - 7, 14, 14);
+    });
+
+    ctx.beginPath();
+    ctx.arc(center.x, center.y, dialRadius + 24, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(center.x, center.y, dialRadius - 24, 0, Math.PI * 2);
+    ctx.stroke();
+
+    for (let h = 1; h <= 12; h++) {
+      const pos = getSensorPos(h);
+      const isTarget = overlayAligned && targetHours.includes(h);
+
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, 15, 0, Math.PI * 2);
+      ctx.fillStyle = isTarget ? 'rgba(16, 185, 129, 0.35)' : 'rgba(15, 23, 42, 0.9)';
+      ctx.fill();
+      ctx.lineWidth = isTarget ? 2.5 : 1.5;
+      ctx.strokeStyle = isTarget ? '#34d399' : '#38bdf8';
+      ctx.stroke();
+
+      ctx.fillStyle = isTarget ? '#34d399' : '#bae6fd';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(h.toString(), pos.x, pos.y);
+    }
+
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.6)';
+    ctx.font = 'bold 11px monospace';
+    ctx.fillText('STARLIGHT 1974', center.x, center.y - 6);
+    ctx.fillText('ZIFFERBLATT', center.x, center.y + 8);
+
+    ctx.save();
+    const cardCorners = [
+      transformPoint(-170, -170, cardRot, cardX, cardY),
+      transformPoint(170, -170, cardRot, cardX, cardY),
+      transformPoint(170, 170, cardRot, cardX, cardY),
+      transformPoint(-170, 170, cardRot, cardX, cardY)
+    ];
+
+    ctx.beginPath();
+    ctx.moveTo(cardCorners[0].x, cardCorners[0].y);
+    ctx.lineTo(cardCorners[1].x, cardCorners[1].y);
+    ctx.lineTo(cardCorners[2].x, cardCorners[2].y);
+    ctx.lineTo(cardCorners[3].x, cardCorners[3].y);
+    ctx.closePath();
+
+    localHoles.forEach(lh => {
+      const hp = transformPoint(lh.lx, lh.ly, cardRot, cardX, cardY);
+      ctx.moveTo(hp.x + 19, hp.y);
+      ctx.arc(hp.x, hp.y, 19, 0, Math.PI * 2, true);
+    });
+
+    ctx.fillStyle = overlayAligned ? 'rgba(217, 179, 130, 0.58)' : 'rgba(217, 179, 130, 0.78)';
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(cardCorners[0].x, cardCorners[0].y);
+    ctx.lineTo(cardCorners[1].x, cardCorners[1].y);
+    ctx.lineTo(cardCorners[2].x, cardCorners[2].y);
+    ctx.lineTo(cardCorners[3].x, cardCorners[3].y);
+    ctx.closePath();
+    ctx.strokeStyle = overlayAligned ? '#10b981' : '#f59e0b';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    localHoles.forEach(lh => {
+      const hp = transformPoint(lh.lx, lh.ly, cardRot, cardX, cardY);
+      ctx.beginPath();
+      ctx.arc(hp.x, hp.y, 19, 0, Math.PI * 2);
+      ctx.strokeStyle = overlayAligned ? '#10b981' : '#b45309';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    });
+
+    cardCorners.forEach(cc => {
+      ctx.strokeStyle = overlayAligned ? '#10b981' : '#f59e0b';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cc.x - 10, cc.y); ctx.lineTo(cc.x + 10, cc.y);
+      ctx.moveTo(cc.x, cc.y - 10); ctx.lineTo(cc.x, cc.y + 10);
+      ctx.stroke();
+    });
+
+    ctx.restore();
+  }
+
+  function checkAlignment() {
+    const status = document.getElementById('overlayStatus');
+    if (cardRot === 1 && cardX === 0 && cardY === 0) {
+      if (!overlayAligned) {
+        overlayAligned = true;
+        playSuccessChime();
+      }
+      status.classList.add('locked-in');
+      status.innerHTML = '✅ Eingerastet! Aktive Hauptsensoren freigelegt: <strong>2 Uhr, 5 Uhr, 8 Uhr, 11 Uhr</strong>';
+    } else {
+      overlayAligned = false;
+      status.classList.remove('locked-in');
+      status.innerHTML = 'Status: Passmarken noch nicht deckungsgleich ausgerichtet.';
+    }
+    drawScene();
+  }
+
+  function moveCard(dx, dy) {
+    initAudio();
+    playClickSound(420, 0.04);
+    cardX = Math.max(-50, Math.min(50, cardX + dx));
+    cardY = Math.max(-50, Math.min(50, cardY + dy));
+    checkAlignment();
+  }
+
+  function rotateCard() {
+    initAudio();
+    playClickSound(610, 0.06);
+    cardRot = (cardRot + 1) % 4;
+    checkAlignment();
+  }
+
+  function showHint(num) {
+    initAudio();
+    playClickSound(540, 0.05);
+    const el = document.getElementById('hint' + num);
+    el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+  }
+
+  function verifyPuzzle() {
+    initAudio();
+    const s1 = document.getElementById('s1').value;
+    const s2 = document.getElementById('s2').value;
+    const s3 = document.getElementById('s3').value;
+    const s4 = document.getElementById('s4').value;
+
+    const e1 = document.getElementById('e1').value;
+    const e2 = document.getElementById('e2').value;
+    const e3 = document.getElementById('e3').value;
+    const e4 = document.getElementById('e4').value;
+
+    const code = document.getElementById('codeInput').value.trim();
+    const fb = document.getElementById('feedbackMsg');
+
+    const matrixOk = (
+      s1 === '8' && e1 === 'Aussenkante' &&
+      s2 === '2' && e2 === 'Innenkante' &&
+      s3 === '5' && e3 === 'Spitze' &&
+      s4 === '11' && e4 === 'Ferse'
+    );
+
+    if (code === '8251' && matrixOk) {
+      fb.style.color = '#34d399';
+      fb.textContent = '✅ Perfekt kombiniert! Die vier Hauptsensoren und die Taktfolge stimmen exakt!';
+      document.getElementById('caseFile').style.display = 'block';
+      playSuccessChime();
+      document.getElementById('caseFile').scrollIntoView({ behavior: 'smooth' });
+    } else if (code === '8251' && !matrixOk) {
+      fb.style.color = '#f59e0b';
+      fb.textContent = '⚠️ Der Zahlencode stimmt, aber prüfe noch einmal alle Zeilen in der Tabelle oben!';
+      playClickSound(240, 0.15, 'sawtooth');
+    } else if (matrixOk && code !== '8251') {
+      fb.style.color = '#f59e0b';
+      fb.textContent = '⚠️ Die Tabelle ist komplett richtig! Lies jetzt nur noch die vier Ziffern von Takt 1 bis Takt 4 ab.';
+      playClickSound(240, 0.15, 'sawtooth');
+    } else {
+      fb.style.color = '#ef4444';
+      fb.textContent = '❌ Noch nicht ganz richtig. Prüfe die sechs Belastungsregeln von Elias Vance noch einmal Schritt für Schritt.';
+      playClickSound(190, 0.2, 'sawtooth');
+    }
+  }
+
+  drawScene();
+</script>
+</body>
+</html>
