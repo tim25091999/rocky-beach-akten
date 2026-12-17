@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Die drei ??? – Fallakte #19: Der Bootsschuppen an Pier 7</title>
+<style>
+  :root {
+    --bg-dark: #090d16;
+    --bg-card: #111827;
+    --bg-panel: #1a2333;
+    --accent-blue: #38bdf8;
+    --accent-red: #ef4444;
+    --accent-gold: #f59e0b;
+    --accent-green: #10b981;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #2d3748;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at top, #131c31 0%, var(--bg-dark) 80%);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.75;
+    padding-bottom: 60px;
+  }
+
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(9, 13, 22, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .qm-logo {
+    font-weight: 900;
+    font-size: 1.35rem;
+    letter-spacing: 3px;
+  }
+  .qm-white { color: #ffffff; }
+  .qm-red { color: var(--accent-red); }
+  .qm-blue { color: var(--accent-blue); }
+
+  .audio-btn {
+    background: var(--bg-panel);
+    color: var(--text-main);
+    border: 1px solid var(--accent-blue);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+  .audio-btn.active {
+    background: rgba(56, 189, 248, 0.2);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 20px 16px;
+  }
+
+  .badge-date {
+    display: inline-block;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent-blue);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+    margin: 0 0 6px 0;
+    color: #fff;
+    line-height: 1.25;
+  }
+
+  .location-tag {
+    color: var(--accent-gold);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .story-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    font-size: 1.03rem;
+  }
+
+  .story-box p {
+    margin: 0 0 18px 0;
+    text-align: left;
+  }
+
+  .story-divider {
+    text-align: center;
+    color: var(--accent-gold);
+    letter-spacing: 8px;
+    margin: 24px 0;
+    font-weight: bold;
+  }
+
+  .puzzle-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 14px;
+    padding: 22px 18px;
+    margin-bottom: 26px;
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.08);
+  }
+
+  .section-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--accent-blue);
+    margin: 0 0 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .step-badge {
+    background: var(--accent-blue);
+    color: #090d16;
+    font-size: 0.75rem;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+
+  /* 2x2 Schnipsel Grid */
+  .dial-board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    max-width: 440px;
+    margin: 18px auto;
+    padding: 12px;
+    background: #0b1120;
+    border: 2px solid #1e3a8a;
+    border-radius: 14px;
+    box-shadow: inset 0 0 25px rgba(0,0,0,0.7);
+  }
+
+  .quadrant-slot {
+    background: #fef3c7;
+    color: #1e293b;
+    border: 2px dashed #b45309;
+    border-radius: 10px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .quadrant-slot.correct {
+    border: 2px solid #10b981;
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.45);
+  }
+
+  .quadrant-label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #92400e;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    text-align: center;
+  }
+
+  .schnipsel-svg-wrap {
+    width: 100%;
+    max-width: 150px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+  }
+
+  .schnipsel-controls {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .mini-btn {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .mini-btn:active {
+    background: #334155;
+  }
+
+  .status-banner {
+    text-align: center;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin-top: 12px;
+    background: rgba(148, 163, 184, 0.12);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  .status-banner.locked-in {
+    background: rgba(16, 185, 129, 0.18);
+    border-color: var(--accent-green);
+    color: #34d399;
+  }
+
+  .code-box {
+    background: #0b1120;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+    margin-top: 18px;
+  }
+  .code-input {
+    width: 210px;
+    text-align: center;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 6px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px solid var(--accent-blue);
+    background: #111827;
+    color: #fff;
+    margin: 10px auto;
+    display: block;
+  }
+  .submit-btn {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    max-width: 280px;
+    margin-top: 8px;
+  }
+  .submit-btn:active {
+    transform: scale(0.98);
+  }
+
+  .feedback-msg {
+    margin-top: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    min-height: 24px;
+  }
+
+  .hint-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 24px;
+  }
+  .hint-btn {
+    background: var(--bg-panel);
+    color: var(--accent-gold);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-right: 8px;
+    margin-bottom: 8px;
+  }
+  .hint-content {
+    display: none;
+    background: rgba(245, 158, 11, 0.08);
+    border-left: 3px solid var(--accent-gold);
+    padding: 10px 14px;
+    margin-top: 8px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.92rem;
+  }
+
+  .case-file {
+    display: none;
+    background: linear-gradient(145deg, #064e3b, #0f172a);
+    border: 2px solid var(--accent-green);
+    border-radius: 14px;
+    padding: 24px 20px;
+    margin-top: 24px;
+    box-shadow: 0 0 35px rgba(16, 185, 129, 0.25);
+    animation: fadeIn 0.6s ease;
+  }
+  .case-file h2 {
+    color: #34d399;
+    margin-top: 0;
+    font-size: 1.35rem;
+  }
+  .next-teaser {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px dashed #34d399;
+    padding: 14px;
+    border-radius: 8px;
+    margin-top: 16px;
+    font-size: 0.95rem;
+  }
+
+  .reference-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .ref-card {
+    background: rgba(254, 243, 199, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.82rem;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="qm-logo">
+    <span class="qm-white">?</span><span class="qm-red">?</span><span class="qm-blue">?</span>
+    <span style="font-size:0.85rem; letter-spacing:1px; color:#94a3b8; margin-left:6px;">FALLAKTE #19</span>
+  </div>
+  <button id="audioToggle" class="audio-btn" onclick="toggleAudio()">
+    <span>🔊</span> <span id="audioLabel">Hafen: Ton an</span>
+  </button>
+</div>
+
+<div class="container">
+  <span class="badge-date">TAG 19  •  19. DEZEMBER 2026</span>
+  <h1>Der Bootsschuppen an Pier 7 und der letzte Schnipsel</h1>
+  <span class="location-tag">📍 Hafen von Rocky Beach, Alter Bootsschuppen an Pier 7</span>
+
+  <div class="story-box">
+    <p>Ein eisiger Morgenwind fegte am neunzehnten Dezember über die grauen Hafenbecken von Rocky Beach und trieb schaumgekrönte Wellen gegen die schweren, von Muscheln bewachsenen Holzpfeiler von Pier sieben. Die Sonne hing noch tief als blasse, silberne Scheibe hinter den zerfetzten Nebelschwaden, als drei dunkel gekleidete Gestalten mit hochgeschlagenen Jackenkrägen lautlos über die feuchten, knarzenden Planken des verlassenen Stegs schlichen.</p>
+
+    <p>Peter Shaw blieb kurz stehen, zog die Reißverschlüsse seiner Windjacke bis zum Kinn hoch und warf einen nervösen Blick zurück zur Hafenstraße, wo die Straßenlaternen im Morgengrauen langsam erloschen. „Ich sage es nur ungern, Erster“, flüsterte der Zweite Detektiv mit leichtem Zittern in der Stimme, „aber hier draußen ist es noch unheimlicher als in der leeren Rollschuhbahn. Wenn Walter Vance wirklich beobachtet wurde, könnte dieser schwarze Wagen mit der Peilantenne jeden Moment um die Ecke biegen.“</p>
+
+    <p>„Ruhig bleiben, Zweiter“, entgegnete Justus Jonas ebenso leise, ohne seinen wachsamen Blick vom Ende des Piers abzuwenden. „Unsere Kreuzpeilung hat ergeben, dass Walter genau hier Schutz gesucht hat, weil niemand aus der Stadt einen Grund hat, im tiefsten Winter diesen halb verfallenen Bootsschuppen aufzusuchen. Und genau das ist unser Vorteil.“</p>
+
+    <p>Bob Andrews deutete mit seiner kleinen Taschenlampe auf das verwitterte, schiefergraue Holzgebäude am äußersten Rand des Stegs. Eine alte Blechtafel über der Doppeltür trug in verblasster weißer Schrift die Zahl sieben, und im Schutz eines morschen Vordachs schaukelte ein altes, leeres Ruderboot sanft an seinem ausgefransten Hanftau.</p>
+
+    <p>Mit äußerster Vorsicht drückte Justus gegen die angelehnte Seitentür. Die verrosteten Scharniere gaben ein leises, klagendes Ächzen von sich, als die drei Fragezeichen nacheinander in das Halbdunkel des Schuppens schlüpften.</p>
+
+    <p>Drinnen roch es stark nach Salzwasser, altem Teer, feuchtem Segeltuch und nassem Holz. Im schwachen Lichtstrahl von Bobs Taschenlampe zeichneten sich dicke Fischernetze, verrostete Ankerketten, leere Ölfässer und eine schiefe Werkbank ab. Von Walter Vance selbst fehlte allerdings jede Spur.</p>
+
+    <p>„Er ist nicht mehr hier“, murmelte Peter und leuchtete in die dunklen Ecken zwischen den hölzernen Bootsständern. „Meinst du, er hat es rechtzeitig geschafft, sich in Sicherheit zu bringen, Erster?“</p>
+
+    <p>„Schau mal dort auf die Werkbank, Peter!“, rief Bob plötzlich gedämpft und trat rasch näher. Auf dem rauhen Holz lag ein kleines, wasserdichtes Blechdöschen, beschwert mit einem rostigen Schäkel. Direkt daneben klebte ein kleiner Zettel, hastig mit Bleistift beschrieben:</p>
+
+    <p style="font-style:italic; color:#fde68a; border-left:3px solid #f59e0b; padding-left:14px;">„Liebe Detektive, ich musste weiter, bevor der Peilwagen den Pier erreicht. In diesem Kästchen liegt der vierte und letzte Teil von Lauras Kürplan. Setzt alle vier Schnipsel in der richtigen Reihenfolge zu einem vollständigen Zifferblatt zusammen. Hütet den Code wie euren Augapfel, denn er öffnet den Weg zum wahren Erbe meines Großvaters! Walter.“</p>
+
+    <div class="story-divider">• • •</div>
+
+    <p>Justus atmete sichtlich erleichtert auf und griff vorsichtig nach der kleinen Blechdose. Der Deckel war mit einem einfachen Vorhängeschloss aus Messing gesichert, das durch einen schmalen, metallischen Drehriegel blockiert wurde.</p>
+
+    <p>„Ohne eine ruhige Hand bekommen wir das Schloss nicht auf, Kollegen“, stellte Justus fest und holte ein schmales Holzlineal sowie eine kleine Papierklammer aus seiner Innentasche. Wenige Sekunden später, nach einem präzisen, kaum hörbaren Klicken, schnappte der Bügel des alten Schlosses tatsächlich auf.</p>
+
+    <p>Behutsam hob der Erste Detektiv den Deckel ab. Zum Vorschein kam ein sorgfältig zusammengefaltetes Stück vergilbtes Notizpapier, exakt in derselben Handschrift und mit denselben feinen blauen Tuschelinien gezeichnet wie die drei anderen Stücke, die sie in den vergangenen Wochen an der Starlight Roller Rink geborgen hatten!</p>
+
+    <p>„Teil vier von vier!“, jubelte Bob mit glänzenden Augen und zog sofort seine feste Klarsichthülle mit den ersten drei Schnipseln aus dem Rucksack hervor.</p>
+
+    <p>Auf einer halbwegs trockenen Ecke der alten Werkbank breiteten die drei Fragezeichen alle vier Teile nebeneinander aus: das Stück vom zweiten Dezember mit dem Startpunkt bei zwölf Uhr, den zweiten Schnipsel vom siebten Dezember, den dritten Teil vom dreizehnten Dezember aus dem Keller und schließlich den soeben geretteten vierten Schnipsel vom Bootsschuppen an Pier sieben.</p>
+
+    <p>„Jetzt haben wir endlich das komplette Puzzle beisammen!“, rief Peter begeistert aus. „Legt sie zusammen, Erster! Ich will wissen, wie das ganze Zifferblatt aussieht!“</p>
+
+    <p>Justus lächelte zufrieden, während er die vier Papiere einander zuschob. „Achtet genau darauf, dass jede einzelne Kürlinie sauber und ohne Unterbrechung in die nächste übergeht, Kollegen. Jeder Abschnitt schließt exakt an die Uhrzeit des vorherigen an: von zwölf über drei, sechs und neun zurück zur zwölf. Erst wenn alle vier Quadranten korrekt ausgerichtet sind, offenbart sich uns der vollständige, fünfstellige Code für das Finale in der Starlight Roller Rink!“</p>
+  </div>
+
+  <!-- INTERAKTIVES 2x2 ZIFFERBLATT-PUZZLE (ALLE 4 SCHNIPSEL DIREKT EINGEBETTET!) -->
+  <div class="puzzle-card">
+    <div class="section-title">
+      <span class="step-badge">Schritt 1</span>
+      <span>Alle 4 Kür-Schnipsel (1/4 bis 4/4) zusammensetzen</span>
+    </div>
+    <p style="font-size:0.93rem; color:var(--text-muted); margin-top:4px;">
+      Alle vier Original-Schnipsel liegen hier direkt für dich bereit (falls ältere Dateien einmal verloren gegangen sind). <strong>Drehe jeden Schnipsel auf 0°</strong>, damit die vier Quadranten im Uhrzeigersinn lückenlos das Zifferblatt bilden:
+      <strong>12 Uhr → 3 Uhr → 6 Uhr → 9 Uhr → 12 Uhr</strong>.
+    </p>
+
+    <div class="dial-board">
+      <!-- Oben Links: Teil 4/4 (9 -> 12 Uhr) -->
+      <div class="quadrant-slot" id="slot4">
+        <div class="quadrant-label">Oben Links • Teil 4 / 4 (Tag 19)</div>
+        <div class="schnipsel-svg-wrap" id="wrap4">
+          <svg viewBox="0 0 120 100" width="120" height="100">
+            <path d="M 15 88 Q 22 25 105 15" fill="none" stroke="#1e3a8a" stroke-width="3.5" stroke-linecap="round"/>
+            <polygon points="105,15 95,10 97,22" fill="#1e3a8a"/>
+            <circle cx="15" cy="88" r="5" fill="#b45309"/>
+            <text x="24" y="88" font-size="11" font-weight="bold" fill="#92400e">9 Uhr</text>
+            <text x="72" y="13" font-size="11" font-weight="bold" fill="#1e3a8a">12 Uhr</text>
+            <text x="38" y="48" font-size="9" font-weight="bold" fill="#334155">Rückwärts-</text>
+            <text x="42" y="59" font-size="9" font-weight="bold" fill="#334155">Bogen</text>
+          </svg>
+        </div>
+        <div class="schnipsel-controls">
+          <button class="mini-btn" onclick="rotatePiece(4)">↻ 90° Drehen</button>
+        </div>
+      </div>
+
+      <!-- Oben Rechts: Teil 1/4 (12 -> 3 Uhr) -->
+      <div class="quadrant-slot" id="slot1">
+        <div class="quadrant-label">Oben Rechts • Teil 1 / 4 (Tag 2)</div>
+        <div class="schnipsel-svg-wrap" id="wrap1">
+          <svg viewBox="0 0 120 100" width="120" height="100">
+            <path d="M 15 15 Q 92 22 102 85" fill="none" stroke="#1e3a8a" stroke-width="3.5" stroke-linecap="round"/>
+            <polygon points="102,85 96,75 108,77" fill="#1e3a8a"/>
+            <circle cx="15" cy="15" r="5" fill="#10b981"/>
+            <text x="22" y="13" font-size="11" font-weight="bold" fill="#065f46">12 Uhr</text>
+            <text x="66" y="92" font-size="11" font-weight="bold" fill="#92400e">3 Uhr</text>
+            <text x="26" y="52" font-size="9" font-weight="bold" fill="#334155">Außenbogen</text>
+            <text x="30" y="63" font-size="9" font-weight="bold" fill="#334155">&amp; Pirouette</text>
+          </svg>
+        </div>
+        <div class="schnipsel-controls">
+          <button class="mini-btn" onclick="rotatePiece(1)">↻ 90° Drehen</button>
+        </div>
+      </div>
+
+      <!-- Unten Links: Teil 3/4 (6 -> 9 Uhr) -->
+      <div class="quadrant-slot" id="slot3">
+        <div class="quadrant-label">Unten Links • Teil 3 / 4 (Tag 13)</div>
+        <div class="schnipsel-svg-wrap" id="wrap3">
+          <svg viewBox="0 0 120 100" width="120" height="100">
+            <path d="M 105 85 Q 25 80 15 15" fill="none" stroke="#1e3a8a" stroke-width="3.5" stroke-linecap="round"/>
+            <polygon points="15,15 10,25 22,23" fill="#1e3a8a"/>
+            <circle cx="105" cy="85" r="5" fill="#b45309"/>
+            <text x="68" y="92" font-size="11" font-weight="bold" fill="#92400e">6 Uhr</text>
+            <text x="24" y="16" font-size="11" font-weight="bold" fill="#92400e">9 Uhr</text>
+            <text x="34" y="48" font-size="9" font-weight="bold" fill="#334155">Tiefe Waage-</text>
+            <text x="42" y="59" font-size="9" font-weight="bold" fill="#334155">Pirouette</text>
+          </svg>
+        </div>
+        <div class="schnipsel-controls">
+          <button class="mini-btn" onclick="rotatePiece(3)">↻ 90° Drehen</button>
+        </div>
+      </div>
+
+      <!-- Unten Rechts: Teil 2/4 (3 -> 6 Uhr) -->
+      <div class="quadrant-slot" id="slot2">
+        <div class="quadrant-label">Unten Rechts • Teil 2 / 4 (Tag 7)</div>
+        <div class="schnipsel-svg-wrap" id="wrap2">
+          <svg viewBox="0 0 120 100" width="120" height="100">
+            <path d="M 102 15 Q 92 78 15 85" fill="none" stroke="#1e3a8a" stroke-width="3.5" stroke-linecap="round"/>
+            <polygon points="15,85 25,90 23,78" fill="#1e3a8a"/>
+            <circle cx="102" cy="15" r="5" fill="#b45309"/>
+            <text x="66" y="16" font-size="11" font-weight="bold" fill="#92400e">3 Uhr</text>
+            <text x="22" y="92" font-size="11" font-weight="bold" fill="#92400e">6 Uhr</text>
+            <text x="28" y="48" font-size="9" font-weight="bold" fill="#334155">Dreiersprung</text>
+            <text x="26" y="59" font-size="9" font-weight="bold" fill="#334155">&amp; Innenbogen</text>
+          </svg>
+        </div>
+        <div class="schnipsel-controls">
+          <button class="mini-btn" onclick="rotatePiece(2)">↻ 90° Drehen</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="puzzleStatus" class="status-banner">
+      Status: Drehe alle vier Kür-Schnipsel in die richtige Position!
+    </div>
+
+    <div class="reference-grid">
+      <div class="ref-card"><strong>Schnipsel 1/4 (Tag 2):</strong> Start <strong>12 Uhr</strong> → 3 Uhr</div>
+      <div class="ref-card"><strong>Schnipsel 2/4 (Tag 7):</strong> Von <strong>3 Uhr</strong> → 6 Uhr</div>
+      <div class="ref-card"><strong>Schnipsel 3/4 (Tag 13):</strong> Von <strong>6 Uhr</strong> → 9 Uhr</div>
+      <div class="ref-card"><strong>Schnipsel 4/4 (Tag 19):</strong> Von <strong>9 Uhr</strong> → Finale 12 Uhr</div>
+    </div>
+  </div>
+
+  <!-- CODE-EINGABE -->
+  <div class="puzzle-card">
+    <div class="section-title">
+      <span class="step-badge">Schritt 2</span>
+      <span>Den 5-stelligen Finale-Code ablesen</span>
+    </div>
+    <p style="font-size:0.93rem; color:var(--text-muted); margin-top:4px;">
+      Lies die vier Uhrzeiten im Uhrzeigersinn beginnend beim <strong>grünen Startpunkt</strong> ab und gib die <strong>5-stellige Zahlenfolge</strong> ein.
+    </p>
+
+    <div class="code-box">
+      <div style="font-size:0.9rem; color:var(--accent-blue); font-weight:700;">
+        5-STELLIGER ZIFFERBLATT-CODE
+      </div>
+      <input type="text" id="codeInput" class="code-input" maxlength="5" inputmode="numeric" placeholder="•••••">
+      <button class="submit-btn" onclick="verifyCode()">Zifferblatt-Code bestätigen</button>
+      <div id="feedbackMsg" class="feedback-msg"></div>
+    </div>
+  </div>
+
+  <!-- 3-STUFEN-TIPPSYSTEM -->
+  <div class="hint-box">
+    <div style="font-weight:700; color:var(--accent-gold); margin-bottom:10px;">
+      💡 Detektiv-Hilfe (3-stufiges Tippsystem)
+    </div>
+    <button class="hint-btn" onclick="showHint(1)">Tipp 1 (Bob – Ausrichtung)</button>
+    <button class="hint-btn" onclick="showHint(2)">Tipp 2 (Peter – Uhrzeiten)</button>
+    <button class="hint-btn" onclick="showHint(3)">Tipp 3 (Justus – Auflösung)</button>
+
+    <div id="hint1" class="hint-content">
+      <strong>Bob Andrews:</strong> „Tippe bei jedem der vier Schnipsel so lange auf <strong>↻ 90° Drehen</strong>, bis der grüne Rahmen aufleuchtet und die blaue Kürlinie durchgehend im Kreis verläuft!“
+    </div>
+    <div id="hint2" class="hint-content">
+      <strong>Peter Shaw:</strong> „Die Kür startet bei <strong>12 Uhr</strong>, geht weiter zu <strong>3 Uhr</strong>, dann nach unten zu <strong>6 Uhr</strong> und links hinauf zu <strong>9 Uhr</strong>. Wenn du diese vier Uhrzeiten einfach direkt aneinanderhängst, bekommst du fünf Ziffern!“
+    </div>
+    <div id="hint3" class="hint-content">
+      <strong>Justus Jonas:</strong> „12 – 3 – 6 – 9 ergibt den durchgehenden fünfstelligen Finale-Code <strong>12369</strong>!“
+    </div>
+  </div>
+
+  <!-- FALLAKTE #19 -->
+  <div id="caseFile" class="case-file">
+    <h2>✅ FALLAKTE #19 ENTSCHLÜSSELT: DAS VOLLSTÄNDIGE ZIFFERBLATT!</h2>
+    <p>
+      <strong>Brillante Detektivarbeit!</strong> Alle vier Kür-Schnipsel (<code>1/4</code> bis <code>4/4</code>) greifen lückenlos ineinander und ergeben den einheitlichen <strong>5-stelligen Finale-Code <code>12369</code></strong>!
+    </p>
+    <p>
+      Justus verwahrt das vollständig zusammengesetzte Zifferblatt sicher in einer wasserfesten Mappe. „Wir haben jetzt jedes einzelne Puzzleteil beisammen, Kollegen! Zurück in die Zentrale – es wird Zeit, unseren finalen Plan für die Weihnachtsgala in der Starlight Roller Rink vorzubereiten!“
+    </p>
+    <div class="next-teaser">
+      <strong>🔜 Vorschau auf Tag 20 (20. Dezember):</strong><br>
+      Der große Endspurt beginnt! Mit dem vollständigen Zifferblatt (<code>12369</code>) und dem Wissen über die vier Drucksensoren (<code>8251</code>) geht es zurück in die <strong>Starlight Roller Rink</strong>!
+    </div>
+  </div>
+</div>
+
+<script>
+  let audioCtx = null;
+  let isPlaying = false;
+
+  function initAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function playBeep(freq, duration, type = 'sine', vol = 0.08) {
+    if (!audioCtx) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  }
+
+  function playSuccessChime() {
+    initAudio();
+    const notes = [523.25, 659.25, 783.99, 1046.50];
+    notes.forEach((n, i) => {
+      setTimeout(() => playBeep(n, 0.25, 'sine', 0.08), i * 110);
+    });
+  }
+
+  function toggleAudio() {
+    initAudio();
+    const btn = document.getElementById('audioToggle');
+    const lbl = document.getElementById('audioLabel');
+    if (!isPlaying) {
+      isPlaying = true;
+      btn.classList.add('active');
+      lbl.textContent = 'Hafen: Ton aktiv';
+      playBeep(440, 0.12, 'triangle', 0.05);
+    } else {
+      isPlaying = false;
+      btn.classList.remove('active');
+      lbl.textContent = 'Hafen: Ton an';
+    }
+  }
+
+  // Initial scrambled rotations (all need to reach 0 mod 360)
+  const rotations = {
+    1: 90,
+    2: 180,
+    3: 270,
+    4: 90
+  };
+
+  function applyRotations() {
+    let allCorrect = true;
+    [1, 2, 3, 4].forEach(id => {
+      const wrap = document.getElementById('wrap' + id);
+      const slot = document.getElementById('slot' + id);
+      wrap.style.transform = `rotate(${rotations[id]}deg)`;
+      if (rotations[id] % 360 === 0) {
+        slot.classList.add('correct');
+      } else {
+        slot.classList.remove('correct');
+        allCorrect = false;
+      }
+    });
+
+    const status = document.getElementById('puzzleStatus');
+    if (allCorrect) {
+      status.classList.add('locked-in');
+      status.innerHTML = '✅ Alle vier Schnipsel liegen exakt! Das Zifferblatt ist geschlossen: <strong>12 → 3 → 6 → 9 → 12</strong>';
+      playSuccessChime();
+    } else {
+      status.classList.remove('locked-in');
+      status.innerHTML = 'Status: Drehe alle vier Kür-Schnipsel in die richtige Position!';
+    }
+  }
+
+  function rotatePiece(id) {
+    initAudio();
+    playBeep(560, 0.05, 'triangle', 0.06);
+    rotations[id] = (rotations[id] + 90);
+    applyRotations();
+  }
+
+  function showHint(num) {
+    initAudio();
+    playBeep(540, 0.05, 'triangle', 0.06);
+    const el = document.getElementById('hint' + num);
+    el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+  }
+
+  function verifyCode() {
+    initAudio();
+    const code = document.getElementById('codeInput').value.trim();
+    const fb = document.getElementById('feedbackMsg');
+    if (code === '12369') {
+      fb.style.color = '#34d399';
+      fb.textContent = '✅ Richtig! Der fünfstellige Finale-Code 12369 ist bestätigt!';
+      document.getElementById('caseFile').style.display = 'block';
+      playSuccessChime();
+      document.getElementById('caseFile').scrollIntoView({ behavior: 'smooth' });
+    } else {
+      fb.style.color = '#ef4444';
+      fb.textContent = '❌ Nicht ganz richtig. Lies die vier Uhrzeiten im Uhrzeigersinn (12 – 3 – 6 – 9) ab!';
+      playBeep(190, 0.2, 'sawtooth', 0.08);
+    }
+  }
+
+  // Initial render
+  applyRotations();
+</script>
+</body>
+</html>
