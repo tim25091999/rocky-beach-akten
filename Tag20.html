@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Die drei ??? – Fallakte #20: Lichterglanz und das geheime Uhrwerk</title>
+<style>
+  :root {
+    --bg-dark: #090d16;
+    --bg-card: #111827;
+    --bg-panel: #1a2333;
+    --accent-blue: #38bdf8;
+    --accent-red: #ef4444;
+    --accent-gold: #f59e0b;
+    --accent-green: #10b981;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #2d3748;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at top, #182238 0%, var(--bg-dark) 80%);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.75;
+    padding-bottom: 60px;
+  }
+
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(9, 13, 22, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .qm-logo {
+    font-weight: 900;
+    font-size: 1.35rem;
+    letter-spacing: 3px;
+  }
+  .qm-white { color: #ffffff; }
+  .qm-red { color: var(--accent-red); }
+  .qm-blue { color: var(--accent-blue); }
+
+  .audio-btn {
+    background: var(--bg-panel);
+    color: var(--text-main);
+    border: 1px solid var(--accent-gold);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+  .audio-btn.active {
+    background: rgba(245, 158, 11, 0.2);
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 20px 16px;
+  }
+
+  .badge-date {
+    display: inline-block;
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--accent-gold);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+    margin: 0 0 6px 0;
+    color: #fff;
+    line-height: 1.25;
+  }
+
+  .location-tag {
+    color: var(--accent-gold);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .story-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    font-size: 1.03rem;
+  }
+
+  .story-box p {
+    margin: 0 0 18px 0;
+    text-align: left;
+  }
+
+  .story-divider {
+    text-align: center;
+    color: var(--accent-gold);
+    letter-spacing: 8px;
+    margin: 24px 0;
+    font-weight: bold;
+  }
+
+  .puzzle-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    border-radius: 14px;
+    padding: 22px 18px;
+    margin-bottom: 26px;
+    box-shadow: 0 0 25px rgba(245, 158, 11, 0.08);
+  }
+
+  .section-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--accent-gold);
+    margin: 0 0 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .step-badge {
+    background: var(--accent-gold);
+    color: #090d16;
+    font-size: 0.75rem;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+
+  /* Clock / Floor Sensor Dial */
+  .rink-wrapper {
+    position: relative;
+    width: 310px;
+    height: 310px;
+    margin: 20px auto;
+    border-radius: 50%;
+    background: radial-gradient(circle, #3b2a1a 0%, #241910 68%, #160f09 100%);
+    border: 4px solid #b45309;
+    box-shadow: 0 0 30px rgba(245, 158, 11, 0.25), inset 0 0 35px rgba(0,0,0,0.8);
+  }
+
+  .rink-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    background: rgba(17, 24, 39, 0.9);
+    border: 2px dashed rgba(245, 158, 11, 0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #fde68a;
+    font-weight: 700;
+    padding: 6px;
+  }
+
+  .sensor-btn {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid #92400e;
+    background: #1e293b;
+    color: #f8fafc;
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  }
+
+  .sensor-btn:active {
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+
+  .sensor-btn.active-ok {
+    background: #10b981;
+    border-color: #6ee7b7;
+    color: #064e3b;
+    box-shadow: 0 0 18px rgba(16, 185, 129, 0.8);
+  }
+
+  .sensor-btn.wrong {
+    background: #ef4444;
+    border-color: #fca5a5;
+    box-shadow: 0 0 18px rgba(239, 68, 68, 0.8);
+  }
+
+  .seq-display {
+    text-align: center;
+    margin: 12px 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fde68a;
+    letter-spacing: 2px;
+  }
+
+  .status-banner {
+    text-align: center;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin-top: 12px;
+    background: rgba(148, 163, 184, 0.12);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  .status-banner.locked-in {
+    background: rgba(16, 185, 129, 0.18);
+    border-color: var(--accent-green);
+    color: #34d399;
+  }
+
+  .code-box {
+    background: #0b1120;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+    margin-top: 18px;
+  }
+  .code-input {
+    width: 210px;
+    text-align: center;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 6px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px solid var(--accent-gold);
+    background: #111827;
+    color: #fff;
+    margin: 10px auto;
+    display: block;
+  }
+  .submit-btn {
+    background: linear-gradient(135deg, #d97706, #b45309);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    max-width: 280px;
+    margin-top: 8px;
+  }
+  .submit-btn:active {
+    transform: scale(0.98);
+  }
+
+  .feedback-msg {
+    margin-top: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    min-height: 24px;
+  }
+
+  .hint-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 24px;
+  }
+  .hint-btn {
+    background: var(--bg-panel);
+    color: var(--accent-gold);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-right: 8px;
+    margin-bottom: 8px;
+  }
+  .hint-content {
+    display: none;
+    background: rgba(245, 158, 11, 0.08);
+    border-left: 3px solid var(--accent-gold);
+    padding: 10px 14px;
+    margin-top: 8px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.92rem;
+  }
+
+  .case-file {
+    display: none;
+    background: linear-gradient(145deg, #064e3b, #0f172a);
+    border: 2px solid var(--accent-green);
+    border-radius: 14px;
+    padding: 24px 20px;
+    margin-top: 24px;
+    box-shadow: 0 0 35px rgba(16, 185, 129, 0.25);
+    animation: fadeIn 0.6s ease;
+  }
+  .case-file h2 {
+    color: #34d399;
+    margin-top: 0;
+    font-size: 1.35rem;
+  }
+  .next-teaser {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px dashed #34d399;
+    padding: 14px;
+    border-radius: 8px;
+    margin-top: 16px;
+    font-size: 0.95rem;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="qm-logo">
+    <span class="qm-white">?</span><span class="qm-red">?</span><span class="qm-blue">?</span>
+    <span style="font-size:0.85rem; letter-spacing:1px; color:#94a3b8; margin-left:6px;">FALLAKTE #20</span>
+  </div>
+  <button id="audioToggle" class="audio-btn" onclick="toggleAudio()">
+    <span>🎄</span> <span id="audioLabel">Walzer: Ton an</span>
+  </button>
+</div>
+
+<div class="container">
+  <span class="badge-date">TAG 20  •  20. DEZEMBER 2026</span>
+  <h1>Lichterglanz und das geheime Uhrwerk</h1>
+  <span class="location-tag">📍 Starlight Roller Rink, Rocky Beach</span>
+
+  <!-- KAPITELTEXT AUSFÜHRLICH, WEIHNACHTLICH & OHNE BINDESTRICHE IM FLIESSTEXT -->
+  <div class="story-box">
+    <p>Ein tiefer, klarer Winterabend hatte sich am zwanzigsten Dezember über die verschneite Küste von Rocky Beach gesenkt. Nach dem schweren Seesturm der vergangenen Tage schien der Pazifik endlich zur Ruhe gekommen zu sein. Nur das ferne, gleichmäßige Rauschen der Brandung drang gedämpft über die weißen Klippen herüber, während Millionen kleiner Schneekristalle im bläulichen Licht des aufgehenden Mondes glitzerten wie verstreuter Diamantstaub. In den Fenstern der hölzernen Küstenhäuser brannten bereits warme Adventssterne, und über den Gartenzäunen hingen Tannengirlanden, deren rote Schleifen sich sanft im eisigen Abendwind bewegten.</p>
+
+    <p>Justus Jonas, Peter Shaw und Bob Andrews stapften nebeneinander den festgetretenen Seitenweg hinauf zur Starlight Roller Rink. Der gefrorene Schnee knirschte bei jedem Schritt laut unter ihren Stiefelsohlen, und kleine weiße Atemwölkchen stiegen in die klare Dezemberluft hinauf. Peter hatte seine Wollmütze tief über die Ohren gezogen und drückte die Hände fest in die Taschen seiner dicken Winterjacke.</p>
+
+    <p>„Nur noch vier Tage bis Heiligabend“, murmelte der Zweite Detektiv nachdenklich, während er den Blick über die weihnachtlich geschmückte Fassade der altehrwürdigen Rollschuhhalle gleiten ließ. „Wenn man sich all die Lichterketten dort drüben ansieht, könnte man fast vergessen, dass Victor Vance diesen Ort am liebsten mit Abrissbirnen dem Erdboden gleichmachen würde.“</p>
+
+    <p>„Das wird er nicht schaffen, Zweiter“, entgegnete Justus mit ruhiger, aber fester Stimme und rückte die wasserfeste Mappe unter seinem Arm noch einmal zurecht. „Nicht nach allem, was wir in den letzten neunzehn Tagen durchgemacht haben. Wir haben den Bauplan aus dem Wartungsschacht gerettet, wir haben den Peilwagen an der Küste ausmanövriert, und wir tragen den Schlüssel zu Elias Vances Vermächtnis direkt bei uns.“</p>
+
+    <p>Bob schob sich die Brille zurecht und deutete hinüber zu den hohen Bogenfenstern der Halle. „Seht mal! Drinnen brennt nicht nur das Notlicht. Mr. Higgins scheint schon auf uns zu warten.“</p>
+
+    <p>Ein warmer, goldener Schimmer fiel durch die frostigen Scheiben auf den verschneiten Vorplatz. Als Justus die schwere, zweiflügelige Eichentür behutsam aufdrückte, schlug den drei Detektiven eine Welle wunderbarer Winterwärme entgegen.</p>
+
+    <p>In der weiten Halle der Starlight Roller Rink hatte sich etwas Zauberhaftes verwandelt. Trotz aller Sorgen der letzten Wochen hatte Hallenbesitzer Arthur Higgins am Kopfende der Bahn eine mächtige, bis fast unter die Holzbalken reichende Nordmanntanne aufstellen lassen. Hunderte winziger, warm leuchtender Glühbirnen schmückten die dichten grünen Zweige, dazwischen hingen alte gläserne Kugeln in tiefem Rot und schimmerndem Gold, stroherne Sterne und handgefertigte Holzanhänger, die noch aus der Gründungszeit der Halle stammten. An der hölzernen Galerie wanden sich frische Tannengirlanden entlang, und aus dem kleinen Kiosk an der Seite strömte ein betörender Duft nach heißem Apfelpunsch, Zimtstangen, gerösteten Nelken und frisch gebackenen Waffeln durch den gesamten Raum.</p>
+
+    <p>„Ach, wie wunderbar!“, rief Bob mit leuchtenden Augen und atmete tief durch. „Das riecht ja fast wie in Tante Mathildas Küche am Heiligen Abend!“</p>
+
+    <p>Am Rande des glänzenden Eichenparketts wartete bereits Laura. Sie trug einen dicken, cremefarbenen Strickpullover über ihrem dunklen Trainingskleid, und ihre weißen Kunstlaufstiefel hingen an den fest verknoteten Schnürsenkeln über ihrer Schulter. Neben ihr trat Arthur Higgins hervor, ein Tablett mit vier dampfenden Keramiktassen in den Händen. Sein freundliches Gesicht war zwar von den Anstrengungen der letzten Tage gezeichnet, doch in seinen Augen schimmerte ein stolzes, warmes Lächeln.</p>
+
+    <p>„Willkommen zurück, meine Herren Detektive“, sagte der alte Hallenbesitzer leise und reichte den Jungs die heißen Becher. „Nach diesem eisigen Weg über den Pier habt ihr euch etwas Warmes mehr als verdient. Es ist eine kleine Überraschung für euch und für Laura. Selbst wenn es die letzte Weihnachtszeit in diesen alten Mauern sein sollte, wollte ich nicht, dass die Halle im Dunkeln versinkt.“</p>
+
+    <p>Peter nahm seinen Becher dankbar mit beiden Händen entgegen, schnupperte begeistert an dem würzigen Dampf und schüttelte dann entschieden den Kopf. „Reden Sie nicht von der letzten Weihnachtszeit, Mr. Higgins! Wir geben die Starlight Roller Rink nicht auf, niemals!“</p>
+
+    <p>Ein kurzer Schatten huschte über Arthur Higgins Stirn. Er stellte das Tablett auf eine der gepolsterten Bänke und zog ein zusammengefaltetes Papier aus seiner Tweedjacke. „Ich wünschte, ich könnte eure Zuversicht teilen, Kinder. Vor genau einer Stunde stand ein Bote aus dem Rathaus vor meiner Tür und überbrachte mir dieses versiegelte Schreiben. Victor Vance hat eine außerordentliche Bauprüfung für den Morgen des vierundzwanzigsten Dezembers beantragt. Wenn bis dahin kein gerichtsfester Beweis für das wahre Testament und das Eigentumsrecht von Elias Vance auf dem Tisch liegt, wird die Stadt die Halle noch vor dem Beginn unserer großen Weihnachtsgala amtlich versiegeln.“</p>
+
+    <div class="story-divider">• • •</div>
+
+    <p>In der weiten, festlich geschmückten Halle wurde es für einen Augenblick ganz still. Nur das leise Knistern der kleinen Lichterketten an der großen Tanne und das sanfte Rieseln von frischem Schnee an den hohen Bogenfenstern waren zu hören.</p>
+
+    <p>Justus stellte seinen Becher behutsam auf der hölzernen Bande ab. Sein Blick wanderte hinauf zu den alten Balken der Galerie, dann hinunter auf das makellos polierte Eichenparkett, in dem sich die goldenen Lichter des Weihnachtsbaums spiegelten wie auf einem stillen Waldsee.</p>
+
+    <p>„Dann haben wir genau vier Tage Zeit, um das Blatt endgültig zu wenden, Mr. Higgins“, sagte der Erste Detektiv mit ruhiger Bestimmtheit. „Und wir stehen näher vor dem Ziel als je zuvor.“</p>
+
+    <p>Mit feierlicher Sorgfalt öffnete Justus die wasserfeste Mappe aus dem alten Bootsschuppen an Pier sieben und breitete die vier Papierschnipsel auf der breiten Holzbank aus. Zum ersten Mal seit Beginn ihrer Ermittlungen lagen alle vier Teile von Lauras Kürplan im warmen Licht des Weihnachtsbaums friedlich nebeneinander.</p>
+
+    <p>Laura trat näher und zog scharf die Luft ein, als sie die vier sorgfältig ausgerichteten Blätter erblickte. „Mein alter Plan!“, flüsterte sie gerührt und fuhr mit dem Finger vorsichtig über die feine blaue Tuschelinie. „Und er bildet ein vollkommen geschlossenes Zifferblatt!“</p>
+
+    <p>„Richtig“, nickte Bob und griff in seine Umhängetasche, um die vergilbte Kopie des Bauplans aus dem Jahr neunzehnhundertvierundsiebzig daneben zu legen. „Und wenn wir dieses Zifferblatt mit den Aufzeichnungen von Elias Vance verbinden, entdecken wir das eigentliche Meisterstück dieser Halle. Genau unter den Eichenplanken hier vor uns sind zwölf Drucksensoren eingelassen, kreisförmig angeordnet wie die Stunden einer großen Standuhr.“</p>
+
+    <p>Peter beugte sich interessiert über den Bauplan und zählte die kleinen schwarzen Kreise entlang der Außenlinie. „Aber acht von diesen Dingern sind doch nur Attrappen, oder? Hat Justus das nicht gestern im Archiv gesagt?“</p>
+
+    <p>„Vollkommen richtig, Zweiter“, bestätigte Justus und verschränkte die Arme vor der Brust. „Um ungebetene Eindringlinge und Diebe abzuschrecken, hat Elias Vance acht blinde Störkontakte verbaut. Nur vier echte Schaltplatten greifen tief in das verborgene Uhrwerk unter der Mittelachse ein. Wird auch nur ein einziger falscher Kontakt belastet, blockiert das gesamte mechanische Gestänge sofort und schließt das Versteck unter dem Parkett vermutlich für immer ein.“</p>
+
+    <p>Peter schluckte hörbar und warf einen vorsichtigen Blick auf das glänzende Holz. „Und woher wissen wir jetzt ganz sicher, welche vier Platten wir belasten müssen, ohne dass uns die ganze Sache um die Ohren fliegt?“</p>
+
+    <p>„Genau dafür hat mein Großvater das Zifferblatt mit Lauras Kür verbunden“, erklang plötzlich eine ruhige, warme Stimme aus der schattigen Loge der alten Orgelbühne.</p>
+
+    <p>Alle fuhren erschrocken herum. Laura ließ vor Schreck fast ihre Rollschuhe fallen, und Peter machte instinktiv einen Schritt vor die Bank, um das wertvolle Zifferblatt abzuschirmen. Doch als der Lichtstrahl aus der großen Nordmanntanne auf den Ankömmling fiel, entspannten sich ihre Gesichter augenblicklich.</p>
+
+    <p>Aus dem Halbdunkel trat Walter Vance hervor. Er trug noch immer seinen schweren, dunklen Wintermantel, an dessen Schultern noch winzige geschmolzene Schneeflocken glänzten. Sein Gesicht wirkte blass und übermüdet von den Strapazen der letzten Nächte, doch um seine Mundwinkel spielte ein leises, erleichtertes Lächeln.</p>
+
+    <p>„Walter!“, stieß Justus überrascht hervor. „Wie sind Sie hier hereingekommen?“</p>
+
+    <p>„Durch den alten Kohleschacht hinter dem Heizungskeller, genau wie damals als Junge“, antwortete Walter Vance leise und kam die wenigen Stufen von der Bühne herunter. „Eure Kreuzpeilung heute Morgen war schlichtweg brillant, Detektive. Kaum hatte ich den vierten Schnipsel im Bootsschuppen an Pier sieben hinterlegt, sah ich die Scheinwerfer des Peilwagens am Ende der Hafenstraße auftauchen. Ich konnte im dichten Nebel gerade noch über die alte Hafenmauer entwischen und mich hierher durchschlagen.“</p>
+
+    <p>Arthur Higgins trat rasch auf den Bühnenbildner zu und drückte ihm eine warme Tasse Apfelpunsch in die klammen Hände. „Setzen Sie sich erst einmal, Walter. Sie zittern ja am ganzen Leib!“</p>
+
+    <p>„Danke, Arthur, aber wir haben keine Minute zu verlieren“, erwiderte Walter und wärmte sich kurz die Finger an dem heißen Becher, bevor er hinüber auf das schimmernde Parkett blickte. „Victor und Notar Sterling glauben noch immer, ich würde mich irgendwo am Hafen versteckt halten. Diese eine Stunde Vorsprung ist unsere einzige Chance.“</p>
+
+    <p>Laura sah ihn mit großen, aufmerksamen Augen an. „Also ist es wahr, Mr. Vance? Die geheime Mechanik unter diesem Parkett reagiert wirklich nur auf die vier Hauptpunkte eines Zifferblatts?“</p>
+
+    <p>„Exakt“, nickte Walter ernst. „Mein Großvater war ein Träumer, aber auch ein genialer Uhrmacher. Er wollte niemals, dass ein habgieriger Geschäftsmann wie Victor sein Lebenswerk an sich reißt. Nur jemand, der die Halle liebt, ihre Geschichte versteht und die große Weihnachtskür voller Hingabe beherrscht, sollte den verborgenen Mechanismus auslösen können.“</p>
+
+    <p>Er trat an den Rand des Zifferblatts auf der Holzbank und tippte sanft auf die vier Stundenmarkierungen, die den geschlossenen Kreis bildeten. „Ihr habt den Schlüssel bereits vollständig entschlüsselt. Zwölf Uhr, drei Uhr, sechs Uhr und neun Uhr. Sobald die vier echten Drucksensoren genau in dieser Reihenfolge gleichmäßig belastet werden, gibt das schwere Gegengewicht unter der Mittelachse die verborgene Bodenluke hinter der großen Musikanlage frei.“</p>
+
+    <div class="story-divider">• • •</div>
+
+    <p>In der Starlight Roller Rink herrschte eine fast magische, feierliche Stille. Draußen vor den hohen Fenstern fielen erneut dicke, lautlose Schneeflocken aus dem dunklen Winterhimmel herab, während im Inneren das sanfte Gold der Tannenlichter über das glatte Eichenparkett tanzte.</p>
+
+    <p>Ohne ein weiteres Wort zu verlieren, setzte sich Laura auf die hölzerne Bank und schnürte ihre weißen Rollschuhe fest zu. Ihre Finger zitterten nicht mehr; eine ruhige, stolze Entschlossenheit lag in jeder ihrer Bewegungen. Als sie sich erhob und mit einem leichten, eleganten Stoß hinaus auf die weite Bahn glitt, war es den drei Fragezeichen, als hätte sich die Zeit selbst für einen Herzschlag angehalten.</p>
+
+    <p>Sanft und gleichmäßig surrten die Rollen über das polierte Holz. Laura zog eine kleine, anmutige Schleife um den Mittelpunkt der Halle und blieb dann genau auf der obersten Position des gedachten Zifferblatts stehen, direkt gegenüber der festlich geschmückten Weihnachtstanne.</p>
+
+    <p>Justus hob die Hand und gab ihr mit einem ermutigenden Nicken das Zeichen.</p>
+
+    <p>„Jetzt kommt es auf jeden einzelnen Schritt an“, flüsterte Bob aufgeregt und hielt sein Notizbuch fest umklammert. „Die vier richtigen Platten, genau in der richtigen Reihenfolge! Zwölf Uhr, dann drei Uhr, dann sechs Uhr und zum Schluss neun Uhr!“</p>
+
+    <p>Leise ertönte aus den kleinen Lautsprechern hinter dem Kiosk eine zarte, weihnachtliche Melodie, die Arthur Higgins in der Stille des Abends ganz vorsichtig angestellt hatte. Es war das alte, geliebte Walzerstück, zu dem Laura schon vor Jahren ihre ersten großen Triumphe gefeiert hatte. Mit einem warmen Lächeln breitete sie die Arme aus, holte tief Atem und bereitete sich darauf vor, das größte Geheimnis der Starlight Roller Rink zum Leben zu erwecken.</p>
+  </div>
+
+  <!-- SCHRITT 1: INTERAKTIVES PARKETT-ZIFFERBLATT -->
+  <div class="puzzle-card">
+    <div class="section-title">
+      <span class="step-badge">Schritt 1</span>
+      <span>Die 4 echten Drucksensoren auf dem Parkett auslösen</span>
+    </div>
+    <p style="font-size:0.93rem; color:var(--text-muted); margin-top:4px;">
+      Tippe die <strong>vier echten Haupt-Schaltplatten</strong> auf dem Eichenparkett in der exakten Reihenfolge von Lauras Kürplan an. Bei einem falschen Sensor blockiert das Gestänge und du musst von vorn beginnen!
+    </p>
+
+    <div class="rink-wrapper" id="rinkDial">
+      <div class="rink-center" id="rinkCenter">
+        <div>🎄 Starlight<br>Parkett</div>
+        <div id="stepCounter" style="margin-top:4px; color:#38bdf8;">0 / 4 aktiv</div>
+      </div>
+    </div>
+
+    <div class="seq-display" id="seqDisplay">Aktivierte Sensoren: —</div>
+
+    <div id="dialStatus" class="status-banner">
+      Status: Warte auf den ersten Drucksensor...
+    </div>
+  </div>
+
+  <!-- SCHRITT 2: BODENLUKEN-CODE -->
+  <div class="puzzle-card">
+    <div class="section-title">
+      <span class="step-badge">Schritt 2</span>
+      <span>Die verborgene Bodenluke entriegeln</span>
+    </div>
+    <p style="font-size:0.93rem; color:var(--text-muted); margin-top:4px;">
+      Gib den <strong>5-stelligen Zifferblatt-Code</strong> aus deinem zusammengesetzten Kürplan ein, um die Bodenluke hinter der Musikanlage zu öffnen.
+    </p>
+
+    <div class="code-box">
+      <div style="font-size:0.9rem; color:var(--accent-gold); font-weight:700;">
+        5-STELLIGER BODENLUKEN-CODE
+      </div>
+      <input type="text" id="codeInput" class="code-input" maxlength="5" inputmode="numeric" placeholder="•••••">
+      <button class="submit-btn" onclick="verifyCode()">Bodenluke entriegeln</button>
+      <div id="feedbackMsg" class="feedback-msg"></div>
+    </div>
+  </div>
+
+  <!-- 3-STUFEN-TIPPSYSTEM -->
+  <div class="hint-box">
+    <div style="font-weight:700; color:var(--accent-gold); margin-bottom:10px;">
+      💡 Detektiv-Hilfe (3-stufiges Tippsystem)
+    </div>
+    <button class="hint-btn" onclick="showHint(1)">Tipp 1 (Bob – Sensoren)</button>
+    <button class="hint-btn" onclick="showHint(2)">Tipp 2 (Peter – Reihenfolge)</button>
+    <button class="hint-btn" onclick="showHint(3)">Tipp 3 (Justus – Auflösung)</button>
+
+    <div id="hint1" class="hint-content">
+      <strong>Bob Andrews:</strong> „Nur die vier Haupthimmelsrichtungen des Zifferblatts sind echte Schaltplatten – alle anderen acht sind bloße Attrappen!“
+    </div>
+    <div id="hint2" class="hint-content">
+      <strong>Peter Shaw:</strong> „Tippe auf dem Parkett nacheinander genau auf <strong>12</strong>, dann <strong>3</strong>, dann <strong>6</strong> und schließlich auf <strong>9</strong>!“
+    </div>
+    <div id="hint3" class="hint-content">
+      <strong>Justus Jonas:</strong> „Sobald alle vier Platten grün leuchten, öffnet der bekannte fünfstellige Zifferblatt-Code <strong>12369</strong> die verborgene Bodenluke!“
+    </div>
+  </div>
+
+  <!-- FALLAKTE #20 -->
+  <div id="caseFile" class="case-file">
+    <h2>✅ FALLAKTE #20 ENTSCHLÜSSELT: DAS UHRWERK LÄUFT!</h2>
+    <p>
+      <strong>Wunderbar gelöst!</strong> Mit einem tiefen, feierlichen Summen greifen die Messingzahnräder unter dem Eichenparkett ineinander. Hinter der großen Musikanlage senkt sich eine passgenaue Holzplatte ab und gibt den Blick auf eine schmale, in die Tiefe führende Steintreppe frei!
+    </p>
+    <p>
+      Am Fuß der Stufen liegt eine ledergebundene Schatulle mit dem Siegel von <strong>Elias Vance</strong>. Im goldenen Licht der Weihnachtstanne atmen Arthur Higgins, Laura, Walter und die drei Fragezeichen erleichtert auf.
+    </p>
+    <div class="next-teaser">
+      <strong>🔜 Vorschau auf Tag 21 (21. Dezember):</strong><br>
+      In der Schatulle von Elias Vance warten nicht nur die lang gesuchten Eigentumsurkunden, sondern auch ein letzter, persönlicher Brief – und draußen auf dem Parkplatz knirscht plötzlich der Schnee unter schweren Reifen!
+    </div>
+  </div>
+</div>
+
+<script>
+  let audioCtx = null;
+  let isPlaying = false;
+
+  function initAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function playBeep(freq, duration, type = 'sine', vol = 0.08) {
+    if (!audioCtx) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  }
+
+  function playSuccessChime() {
+    initAudio();
+    const notes = [523.25, 659.25, 783.99, 1046.50];
+    notes.forEach((n, i) => {
+      setTimeout(() => playBeep(n, 0.25, 'sine', 0.08), i * 110);
+    });
+  }
+
+  function toggleAudio() {
+    initAudio();
+    const btn = document.getElementById('audioToggle');
+    const lbl = document.getElementById('audioLabel');
+    if (!isPlaying) {
+      isPlaying = true;
+      btn.classList.add('active');
+      lbl.textContent = 'Walzer: Aktiv';
+      playBeep(392, 0.18, 'triangle', 0.05);
+      setTimeout(() => playBeep(493.88, 0.18, 'triangle', 0.05), 220);
+      setTimeout(() => playBeep(587.33, 0.26, 'triangle', 0.05), 440);
+    } else {
+      isPlaying = false;
+      btn.classList.remove('active');
+      lbl.textContent = 'Walzer: Ton an';
+    }
+  }
+
+  // --- INTERAKTIVES PARKETT-ZIFFERBLATT ---
+  const dial = document.getElementById('rinkDial');
+  const radius = 122;
+  const cx = 155;
+  const cy = 155;
+  const targetSeq = [12, 3, 6, 9];
+  let currentSeq = [];
+  let dialSolved = false;
+
+  for (let h = 1; h <= 12; h++) {
+    const angle = ((h - 3) * 30) * (Math.PI / 180);
+    const x = cx + radius * Math.cos(angle);
+    const y = cy + radius * Math.sin(angle);
+
+    const btn = document.createElement('button');
+    btn.className = 'sensor-btn';
+    btn.id = 'sensor-' + h;
+    btn.textContent = h;
+    btn.style.left = x + 'px';
+    btn.style.top = y + 'px';
+    btn.onclick = () => pressSensor(h);
+    dial.appendChild(btn);
+  }
+
+  function pressSensor(hour) {
+    if (dialSolved) return;
+    initAudio();
+
+    const expected = targetSeq[currentSeq.length];
+    const btn = document.getElementById('sensor-' + hour);
+    const status = document.getElementById('dialStatus');
+
+    if (hour === expected) {
+      currentSeq.push(hour);
+      btn.classList.add('active-ok');
+      playBeep(440 + currentSeq.length * 90, 0.14, 'triangle', 0.08);
+
+      document.getElementById('stepCounter').textContent = currentSeq.length + ' / 4 aktiv';
+      document.getElementById('seqDisplay').textContent = 'Aktivierte Sensoren: ' + currentSeq.join(' → ');
+
+      if (currentSeq.length === 4) {
+        dialSolved = true;
+        status.classList.add('locked-in');
+        status.innerHTML = '✅ Alle vier Schaltplatten sind aktiv! Das Uhrwerk läuft – gib jetzt den Bodenluken-Code ein!';
+        playSuccessChime();
+      } else {
+        status.classList.remove('locked-in');
+        status.textContent = 'Gut! Sensor ' + hour + ' Uhr ist eingerastet. Weiter zum nächsten Punkt!';
+      }
+    } else {
+      btn.classList.add('wrong');
+      playBeep(160, 0.25, 'sawtooth', 0.09);
+      status.classList.remove('locked-in');
+      status.textContent = '❌ Falscher Kontakt (' + hour + ' Uhr)! Das Gestänge blockiert kurz – starte neu bei 12 Uhr.';
+
+      setTimeout(() => {
+        for (let i = 1; i <= 12; i++) {
+          const b = document.getElementById('sensor-' + i);
+          b.classList.remove('active-ok', 'wrong');
+        }
+        currentSeq = [];
+        document.getElementById('stepCounter').textContent = '0 / 4 aktiv';
+        document.getElementById('seqDisplay').textContent = 'Aktivierte Sensoren: —';
+      }, 650);
+    }
+  }
+
+  function showHint(num) {
+    initAudio();
+    playBeep(540, 0.05, 'triangle', 0.06);
+    const el = document.getElementById('hint' + num);
+    el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+  }
+
+  function verifyCode() {
+    initAudio();
+    const code = document.getElementById('codeInput').value.trim();
+    const fb = document.getElementById('feedbackMsg');
+    if (code === '12369') {
+      fb.style.color = '#34d399';
+      fb.textContent = '✅ Bodenluke entriegelt! Das Vermächtnis von Elias Vance ist zum Greifen nah!';
+      document.getElementById('caseFile').style.display = 'block';
+      playSuccessChime();
+      document.getElementById('caseFile').scrollIntoView({ behavior: 'smooth' });
+    } else {
+      fb.style.color = '#ef4444';
+      fb.textContent = '❌ Falscher Code. Nutze den 5-stelligen Zifferblatt-Code aus Tag 19!';
+      playBeep(190, 0.2, 'sawtooth', 0.08);
+    }
+  }
+</script>
+</body>
+</html>

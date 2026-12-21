@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Die drei ??? – Fallakte #21: Die Schatulle aus dem Fundament</title>
+<style>
+  :root {
+    --bg-dark: #090d16;
+    --bg-card: #111827;
+    --bg-panel: #1a2333;
+    --accent-blue: #38bdf8;
+    --accent-red: #ef4444;
+    --accent-gold: #f59e0b;
+    --accent-green: #10b981;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #2d3748;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at top, #182238 0%, var(--bg-dark) 80%);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.75;
+    padding-bottom: 60px;
+  }
+
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(9, 13, 22, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .qm-logo {
+    font-weight: 900;
+    font-size: 1.35rem;
+    letter-spacing: 3px;
+  }
+  .qm-white { color: #ffffff; }
+  .qm-red { color: var(--accent-red); }
+  .qm-blue { color: var(--accent-blue); }
+
+  .audio-btn {
+    background: var(--bg-panel);
+    color: var(--text-main);
+    border: 1px solid var(--accent-gold);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+  .audio-btn.active {
+    background: rgba(245, 158, 11, 0.2);
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 20px 16px;
+  }
+
+  .badge-date {
+    display: inline-block;
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--accent-gold);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+    margin: 0 0 6px 0;
+    color: #fff;
+    line-height: 1.25;
+  }
+
+  .location-tag {
+    color: var(--accent-gold);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .story-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    font-size: 1.03rem;
+  }
+
+  .story-box p {
+    margin: 0 0 18px 0;
+    text-align: left;
+  }
+
+  .story-divider {
+    text-align: center;
+    color: var(--accent-gold);
+    letter-spacing: 8px;
+    margin: 24px 0;
+    font-weight: bold;
+  }
+
+  .letter-box {
+    background: #fef3c7;
+    color: #1e293b;
+    border: 2px solid #b45309;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    font-family: Georgia, serif;
+    box-shadow: inset 0 0 20px rgba(180, 83, 9, 0.15);
+  }
+  .letter-box h3 {
+    margin-top: 0;
+    color: #92400e;
+    font-size: 1.1rem;
+    border-bottom: 1px dashed #b45309;
+    padding-bottom: 6px;
+  }
+
+  .puzzle-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 14px;
+    padding: 22px 18px;
+    margin-bottom: 26px;
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.08);
+  }
+
+  .section-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--accent-blue);
+    margin: 0 0 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .step-badge {
+    background: var(--accent-blue);
+    color: #090d16;
+    font-size: 0.75rem;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+
+  .seal-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 16px 0;
+  }
+  .seal-item {
+    background: #0b1120;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .seal-label {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: #e2e8f0;
+  }
+  .seal-select {
+    background: #1e293b;
+    color: #fde68a;
+    border: 1px solid var(--accent-gold);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .status-banner {
+    text-align: center;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin-top: 12px;
+    background: rgba(148, 163, 184, 0.12);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  .status-banner.locked-in {
+    background: rgba(16, 185, 129, 0.18);
+    border-color: var(--accent-green);
+    color: #34d399;
+  }
+
+  .code-box {
+    background: #0b1120;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+    margin-top: 18px;
+  }
+  .code-input {
+    width: 210px;
+    text-align: center;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 6px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px solid var(--accent-blue);
+    background: #111827;
+    color: #fff;
+    margin: 10px auto;
+    display: block;
+  }
+  .submit-btn {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    max-width: 280px;
+    margin-top: 8px;
+  }
+  .submit-btn:active {
+    transform: scale(0.98);
+  }
+
+  .feedback-msg {
+    margin-top: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    min-height: 24px;
+  }
+
+  .hint-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 24px;
+  }
+  .hint-btn {
+    background: var(--bg-panel);
+    color: var(--accent-gold);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-right: 8px;
+    margin-bottom: 8px;
+  }
+  .hint-content {
+    display: none;
+    background: rgba(245, 158, 11, 0.08);
+    border-left: 3px solid var(--accent-gold);
+    padding: 10px 14px;
+    margin-top: 8px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.92rem;
+  }
+
+  .case-file {
+    display: none;
+    background: linear-gradient(145deg, #064e3b, #0f172a);
+    border: 2px solid var(--accent-green);
+    border-radius: 14px;
+    padding: 24px 20px;
+    margin-top: 24px;
+    box-shadow: 0 0 35px rgba(16, 185, 129, 0.25);
+    animation: fadeIn 0.6s ease;
+  }
+  .case-file h2 {
+    color: #34d399;
+    margin-top: 0;
+    font-size: 1.35rem;
+  }
+  .next-teaser {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px dashed #34d399;
+    padding: 14px;
+    border-radius: 8px;
+    margin-top: 16px;
+    font-size: 0.95rem;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="qm-logo">
+    <span class="qm-white">?</span><span class="qm-red">?</span><span class="qm-blue">?</span>
+    <span style="font-size:0.85rem; letter-spacing:1px; color:#94a3b8; margin-left:6px;">FALLAKTE #21</span>
+  </div>
+  <button id="audioToggle" class="audio-btn" onclick="toggleAudio()">
+    <span>🎄</span> <span id="audioLabel">Gala: Ton an</span>
+  </button>
+</div>
+
+<div class="container">
+  <span class="badge-date">TAG 21  •  21. DEZEMBER 2026</span>
+  <h1>Die Schatulle aus dem Fundament</h1>
+  <span class="location-tag">📍 Gewölbekeller unter der Starlight Roller Rink, Rocky Beach</span>
+
+  <!-- KAPITEL 21 – WEIHNACHTLICH, SPANNEND & OHNE BINDESTRICHE IM FLIESSTEXT -->
+  <div class="story-box">
+    <p>Der Morgen des einundzwanzigsten Dezembers brach über Rocky Beach mit klirrendem Frost und einem strahlend blauen Winterhimmel an. Yet die Ruhe in der festlich geschmückten Starlight Roller Rink war trügerisch. Nur wenige Stunden nachdem das verborgene Uhrwerk unter dem Eichenparkett in Bewegung geraten war, hatte die schmale Steintreppe hinter der großen Musikanlage die drei Fragezeichen tief hinab in das kleine, trockene Sandsteingewölbe unter der Mittelachse geführt.</p>
+
+    <p>Im warmen Licht von Bobs Taschenlampe funkelten die großen Messingzahnräder, die Elias Vance vor mehr als fünf Jahrzehnten mit unvergleichlicher Präzision zusammengefügt hatte. Auf einem niedrigen Eichentischchen genau unter dem Mittelpunkt der Bahn lag sie endlich: eine schwere, dunkelbraune Schatulle aus feinstem Leder, beschlagen mit Messingwinkeln und versiegelt mit drei roten Wachssiegeln.</p>
+
+    <p>„Vorsichtig, Kollegen“, flüsterte Justus Jonas ehrfürchtig und kniete sich neben das Tischchen. „Das hier ist das Vermächtnis von Elias Vance. Darin muss das einzig gültige Testament liegen, das die Halle für immer vor Victor Vances Abrissbirnen rettet!“</p>
+
+    <p>Bob leuchtete näher heran und entdeckte auf dem ledernen Deckel einen schmalen, eingelassenen Drehriegel aus Messing, daneben drei gravierte Symbole: eine kleine Glocke, einen funkelnden Stern und ein winziges Zifferblatt. „Typisch Meisteruhrmacher!“, staunte der Dritte Detektiv. „Selbst sein letztes Geheimnis schützt er noch mit einem Kombinationsschloss!“</p>
+
+    <p>Plötzlich ertönte von oben, aus der großen Halle, das dumpfe Knirschen schwerer Reifen auf dem gefrorenen Schnee des Parkplatzes. Peter Shaw fuhr erschrocken herum und lauschte angespannt nach oben. „Hört ihr das? Da draußen hält ein Auto! Direkt vor dem Haupteingang!“</p>
+
+    <p>Sekunden später knarrte die hölzerne Tribüne, und eilige Schritte näherten sich der Musikanlage. Es war Arthur Higgins, der außer Atem an den Rand der offenen Bodenluke trat und leise hinunterrief: „Beeilt euch, Jungs! Victor Vance und Notar Sterling stehen draußen am Eingangstor und verlangen sofort Einlass! Ich habe sie noch für ein paar Minuten hingehalten, weil ich den Schlüssel im Kiosk suchen muss, aber lange klappt das nicht mehr!“</p>
+
+    <div class="story-divider">• • •</div>
+
+    <p>In dem kleinen Gewölbe wurde es mit einem Schlag eiskalt vor Spannung. Walter Vance trat neben Justus und legte ihm eine beruhigende Hand auf die Schulter. „Kein Grund zur Panik, Freunde. Mein Großvater hat in seinem Brief an mich immer wieder betont, dass man die drei Siegel dieser Schatulle in der exakten Reihenfolge unseres Zifferblatts ausrichten muss. Zwölf, drei, sechs und neun sind nicht nur der Weg über das Parkett, sondern auch die Erinnerung an die wichtigsten Stationen unseres Geheimnisses.“</p>
+
+    <p>Justus nickte blitzschnell und studierte die drei gravierten Messingplaketten auf dem Deckel der Schatulle. „Seht euch die Hinweise hier auf dem Leder an, Bob! Jede Plakette fragt nach einer genauen Zahl aus unseren bisherigen Ermittlungen! Wenn wir alle drei richtig einstellen und den fünfstelligen Zifferblattcode bestätigen, springt die Schatulle auf, bevor Victor Vance auch nur einen Fuß in die Halle setzt!“</p>
+
+    <p>Oben an der großen Eichentür ertönte nun ein ungeduldiges, lautes Klopfen. „Higgins! Machen Sie endlich auf! Wir haben einen offiziellen Termin!“ Die schneidende Stimme von Victor Vance hallte unüberhörbar bis hinunter in das Versteck.</p>
+
+    <p>„Los, Zweiter! Hilf mir mit den drei Siegeln!“, rief Justus entschlossen. „In zwei Minuten gehört die Starlight Roller Rink wieder der ganzen Stadt!“</p>
+  </div>
+
+  <!-- SCHRITT 1: DIE 3 WACHS- & MESSINGSIEGEL -->
+  <div class="puzzle-card">
+    <div class="section-title">
+      <span class="step-badge">Schritt 1</span>
+      <span>Die 3 Siegel auf der Schatulle ausrichten</span>
+    </div>
+    <p style="font-size:0.93rem; color:var(--text-muted); margin-top:4px;">
+      Stelle die drei gravierten Plaketten auf dem Deckel der Schatulle korrekt ein, bevor Victor Vance die Halle betritt:
+    </p>
+
+    <div class="seal-row">
+      <div class="seal-item">
+        <div class="seal-label">🔔 1. Siegel: Wie viele aktive Drucksensoren liegen unter dem Parkett?</div>
+        <select id="seal1" class="seal-select" onchange="checkSeals()">
+          <option value="">— wählen —</option>
+          <option value="2">2</option>
+          <option value="4">4</option>
+          <option value="8">8</option>
+          <option value="12">12</option>
+        </select>
+      </div>
+      <div class="seal-item">
+        <div class="seal-label">⭐ 2. Siegel: Wie viele Kür-Schnipsel bilden das ganze Zifferblatt?</div>
+        <select id="seal2" class="seal-select" onchange="checkSeals()">
+          <option value="">— wählen —</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+        </select>
+      </div>
+      <div class="seal-item">
+        <div class="seal-label">🕰️ 3. Siegel: Bei welcher Uhrzeit startet Lauras Weihnachtskür?</div>
+        <select id="seal3" class="seal-select" onchange="checkSeals()">
+          <option value="">— wählen —</option>
+          <option value="3">3 Uhr</option>
+          <option value="6">6 Uhr</option>
+          <option value="9">9 Uhr</option>
+          <option value="12">12 Uhr</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="sealStatus" class="status-banner">
+      Status: Alle drei Siegel sind noch verschlossen...
+    </div>
+  </div>
+
+  <!-- SCHRITT 2: SCHATULLEN-CODE -->
+  <div class="puzzle-card">
+    <div class="section-title">
+      <span class="step-badge">Schritt 2</span>
+      <span>Die Schatulle von Elias Vance öffnen</span>
+    </div>
+    <p style="font-size:0.93rem; color:var(--text-muted); margin-top:4px;">
+      Gib den <strong>5-stelligen Zifferblatt-Code</strong> ein, um den letzten Messingriegel zu lösen.
+    </p>
+
+    <div class="code-box">
+      <div style="font-size:0.9rem; color:var(--accent-blue); font-weight:700;">
+        5-STELLIGER SCHATULLEN-CODE
+      </div>
+      <input type="text" id="codeInput" class="code-input" maxlength="5" inputmode="numeric" placeholder="•••••">
+      <button class="submit-btn" onclick="verifyCode()">Schatulle öffnen</button>
+      <div id="feedbackMsg" class="feedback-msg"></div>
+    </div>
+  </div>
+
+  <!-- 3-STUFEN-TIPPSYSTEM -->
+  <div class="hint-box">
+    <div style="font-weight:700; color:var(--accent-gold); margin-bottom:10px;">
+      💡 Detektiv-Hilfe (3-stufiges Tippsystem)
+    </div>
+    <button class="hint-btn" onclick="showHint(1)">Tipp 1 (Bob – Siegel)</button>
+    <button class="hint-btn" onclick="showHint(2)">Tipp 2 (Peter – Startpunkt)</button>
+    <button class="hint-btn" onclick="showHint(3)">Tipp 3 (Justus – Auflösung)</button>
+
+    <div id="hint1" class="hint-content">
+      <strong>Bob Andrews:</strong> „Unter dem Parkett liegen <strong>4</strong> echte Schaltplatten, und dein Zifferblatt besteht aus genau <strong>4</strong> Kür-Schnipseln!“
+    </div>
+    <div id="hint2" class="hint-content">
+      <strong>Peter Shaw:</strong> „Die Kür startet ganz oben am Zifferblatt – bei <strong>12 Uhr</strong>!“
+    </div>
+    <div id="hint3" class="hint-content">
+      <strong>Justus Jonas:</strong> „Der einheitliche fünfstellige Zifferblatt-Code aus Tag 19 und Tag 20 lautet <strong>12369</strong>!“
+    </div>
+  </div>
+
+  <!-- FALLAKTE #21 -->
+  <div id="caseFile" class="case-file">
+    <h2>✅ FALLAKTE #21 ENTSCHLÜSSELT: DAS TESTAMENT IST GERETTET!</h2>
+    <div class="letter-box">
+      <h3>📜 Auszug aus dem Original-Testament von Elias Vance (1974)</h3>
+      <p>
+        „Hiermit vermache ich das Grundstück sowie das Gebäude der <strong>Starlight Roller Rink</strong> zu gleichen Teilen meinem Enkel <strong>Walter Vance</strong> und dem treuen Betriebsleiter <strong>Arthur Higgins</strong> – unter der einzigen Bedingung, dass diese Halle für immer ein Ort der Freude, der Musik und der Weihnachtsgala für die Menschen von Rocky Beach bleibt. Ein Verkauf an Immobilienhändler ist ausdrücklich ausgeschlossen.“
+      </p>
+      <p style="text-align:right; font-weight:bold; margin-bottom:0;">– Elias Vance, Uhrmachermeister</p>
+    </div>
+    <p>
+      Mit triumphierendem Lächeln schließt Justus die Schatulle. „Wir haben es geschafft, Kollegen! Das ist der unwiderlegbare Beweis, der Victor Vances gesamten Plan in Stücke reißt!“
+    </p>
+    <div class="next-teaser">
+      <strong>🔜 Vorschau auf Tag 22 (22. Dezember):</strong><br>
+      Der große Showdown beginnt! Mit dem Original-Testament in der Hand stellen die drei Fragezeichen <strong>Victor Vance und Notar Sterling</strong> in der festlich erleuchteten Halle zur Rede!
+    </div>
+  </div>
+</div>
+
+<script>
+  let audioCtx = null;
+  let isPlaying = false;
+
+  function initAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function playBeep(freq, duration, type = 'sine', vol = 0.08) {
+    if (!audioCtx) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  }
+
+  function playSuccessChime() {
+    initAudio();
+    const notes = [523.25, 659.25, 783.99, 1046.50];
+    notes.forEach((n, i) => {
+      setTimeout(() => playBeep(n, 0.25, 'sine', 0.08), i * 110);
+    });
+  }
+
+  function toggleAudio() {
+    initAudio();
+    const btn = document.getElementById('audioToggle');
+    const lbl = document.getElementById('audioLabel');
+    if (!isPlaying) {
+      isPlaying = true;
+      btn.classList.add('active');
+      lbl.textContent = 'Gala: Aktiv';
+      playBeep(440, 0.14, 'triangle', 0.05);
+    } else {
+      isPlaying = false;
+      btn.classList.remove('active');
+      lbl.textContent = 'Gala: Ton an';
+    }
+  }
+
+  let sealsOk = false;
+  function checkSeals() {
+    initAudio();
+    const s1 = document.getElementById('seal1').value;
+    const s2 = document.getElementById('seal2').value;
+    const s3 = document.getElementById('seal3').value;
+    const st = document.getElementById('sealStatus');
+
+    if (s1 === '4' && s2 === '4' && s3 === '12') {
+      sealsOk = true;
+      st.classList.add('locked-in');
+      st.innerHTML = '✅ Alle drei Siegel sind gelöst! Gib jetzt den 5-stelligen Schatullen-Code ein.';
+      playSuccessChime();
+    } else {
+      sealsOk = false;
+      st.classList.remove('locked-in');
+      st.textContent = 'Status: Prüfe die drei Einstellungen noch einmal genau!';
+      playBeep(320, 0.08, 'triangle', 0.05);
+    }
+  }
+
+  function showHint(num) {
+    initAudio();
+    playBeep(540, 0.05, 'triangle', 0.06);
+    const el = document.getElementById('hint' + num);
+    el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+  }
+
+  function verifyCode() {
+    initAudio();
+    const code = document.getElementById('codeInput').value.trim();
+    const fb = document.getElementById('feedbackMsg');
+    if (code === '12369') {
+      fb.style.color = '#34d399';
+      fb.textContent = '✅ Schatulle geöffnet! Das Original-Testament von Elias Vance liegt vor euch!';
+      document.getElementById('caseFile').style.display = 'block';
+      playSuccessChime();
+      document.getElementById('caseFile').scrollIntoView({ behavior: 'smooth' });
+    } else {
+      fb.style.color = '#ef4444';
+      fb.textContent = '❌ Falscher Code. Nutze den 5-stelligen Zifferblatt-Code aus Tag 19 und Tag 20!';
+      playBeep(190, 0.2, 'sawtooth', 0.08);
+    }
+  }
+</script>
+</body>
+</html>

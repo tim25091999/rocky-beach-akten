@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Die drei ??? – Fallakte #22: Der Showdown unter dem Lichterbaum</title>
+<style>
+  :root {
+    --bg-dark: #090d16;
+    --bg-card: #111827;
+    --bg-panel: #1a2333;
+    --accent-blue: #38bdf8;
+    --accent-red: #ef4444;
+    --accent-gold: #f59e0b;
+    --accent-green: #10b981;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #2d3748;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at top, #182238 0%, var(--bg-dark) 80%);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.75;
+    padding-bottom: 60px;
+  }
+
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(9, 13, 22, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .qm-logo {
+    font-weight: 900;
+    font-size: 1.35rem;
+    letter-spacing: 3px;
+  }
+  .qm-white { color: #ffffff; }
+  .qm-red { color: var(--accent-red); }
+  .qm-blue { color: var(--accent-blue); }
+
+  .audio-btn {
+    background: var(--bg-panel);
+    color: var(--text-main);
+    border: 1px solid var(--accent-gold);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+  .audio-btn.active {
+    background: rgba(245, 158, 11, 0.2);
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 20px 16px;
+  }
+
+  .badge-date {
+    display: inline-block;
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--accent-gold);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+    margin: 0 0 6px 0;
+    color: #fff;
+    line-height: 1.25;
+  }
+
+  .location-tag {
+    color: var(--accent-gold);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .story-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    font-size: 1.03rem;
+  }
+
+  .story-box p {
+    margin: 0 0 18px 0;
+    text-align: left;
+  }
+
+  .story-divider {
+    text-align: center;
+    color: var(--accent-gold);
+    letter-spacing: 8px;
+    margin: 24px 0;
+    font-weight: bold;
+  }
+
+  .puzzle-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 14px;
+    padding: 22px 18px;
+    margin-bottom: 26px;
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.08);
+  }
+
+  .section-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--accent-blue);
+    margin: 0 0 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .step-badge {
+    background: var(--accent-blue);
+    color: #090d16;
+    font-size: 0.75rem;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+
+  .clues-box {
+    background: #0b1120;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin: 14px 0 18px 0;
+    font-size: 0.92rem;
+  }
+  .clues-box ol {
+    margin: 6px 0 0 0;
+    padding-left: 20px;
+  }
+  .clues-box li {
+    margin-bottom: 8px;
+  }
+
+  .matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 0.88rem;
+  }
+  .matrix-table th {
+    background: #1e293b;
+    color: #fde68a;
+    padding: 10px 8px;
+    border: 1px solid var(--border);
+    text-align: left;
+  }
+  .matrix-table td {
+    padding: 8px;
+    border: 1px solid var(--border);
+    background: #0b1120;
+  }
+  .matrix-select {
+    width: 100%;
+    background: #111827;
+    color: #f8fafc;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  .status-banner {
+    text-align: center;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin-top: 14px;
+    background: rgba(148, 163, 184, 0.12);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  .status-banner.locked-in {
+    background: rgba(16, 185, 129, 0.18);
+    border-color: var(--accent-green);
+    color: #34d399;
+  }
+
+  .code-box {
+    background: #0b1120;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+    margin-top: 18px;
+  }
+  .code-input {
+    width: 190px;
+    text-align: center;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 6px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px solid var(--accent-blue);
+    background: #111827;
+    color: #fff;
+    margin: 10px auto;
+    display: block;
+  }
+  .submit-btn {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    max-width: 280px;
+    margin-top: 8px;
+  }
+  .submit-btn:active {
+    transform: scale(0.98);
+  }
+
+  .feedback-msg {
+    margin-top: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    min-height: 24px;
+  }
+
+  .hint-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 24px;
+  }
+  .hint-btn {
+    background: var(--bg-panel);
+    color: var(--accent-gold);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-right: 8px;
+    margin-bottom: 8px;
+  }
+  .hint-content {
+    display: none;
+    background: rgba(245, 158, 11, 0.08);
+    border-left: 3px solid var(--accent-gold);
+    padding: 10px 14px;
+    margin-top: 8px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.92rem;
+  }
+
+  .case-file {
+    display: none;
+    background: linear-gradient(145deg, #064e3b, #0f172a);
+    border: 2px solid var(--accent-green);
+    border-radius: 14px;
+    padding: 24px 20px;
+    margin-top: 24px;
+    box-shadow: 0 0 35px rgba(16, 185, 129, 0.25);
+    animation: fadeIn 0.6s ease;
+  }
+  .case-file h2 {
+    color: #34d399;
+    margin-top: 0;
+    font-size: 1.35rem;
+  }
+  .next-teaser {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px dashed #34d399;
+    padding: 14px;
+    border-radius: 8px;
+    margin-top: 16px;
+    font-size: 0.95rem;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="qm-logo">
+    <span class="qm-white">?</span><span class="qm-red">?</span><span class="qm-blue">?</span>
+    <span style="font-size:0.85rem; letter-spacing:1px; color:#94a3b8; margin-left:6px;">FALLAKTE #22</span>
+  </div>
+  <button id="audioToggle" class="audio-btn" onclick="toggleAudio()">
+    <span>🎄</span> <span id="audioLabel">Showdown: Ton an</span>
+  </button>
+</div>
+
+<div class="container">
+  <span class="badge-date">TAG 22  •  22. DEZEMBER 2026</span>
+  <h1>Der Showdown unter dem Lichterbaum</h1>
+  <span class="location-tag">📍 Starlight Roller Rink, Rocky Beach</span>
+
+  <!-- KAPITEL 22 – AUSFÜHRLICH, WEIHNACHTLICH, OHNE BINDESTRICHE IM FLIESSTEXT -->
+  <div class="story-box">
+    <p>Ein eisiger Wind strich am späten Nachmittag des zweiundzwanzigsten Dezembers durch die verschneiten Straßen von Rocky Beach und trieb feine, trockene Schneeflocken vor den hohen Bogenfenstern der Starlight Roller Rink durcheinander. Die frühe Winterdämmerung hatte den Himmel bereits in ein tiefes, samtenes Dunkelblau getaucht, in dem die warmen Lichter der Küstenstadt wie ferne goldene Sterne funkelten. Über den Straßen spannten sich festliche Tannengirlanden, und in jedem Vorgarten standen beleuchtete Schneemänner, die stumm auf das bevorstehende Weihnachtsfest warteten.</p>
+
+    <p>Im Inneren der historischen Rollschuhbahn herrschte ein fast feierlicher Glanz. Die riesige Nordmanntanne am Kopfende der Bahn tauchte das makellos polierte Eichenparkett in einen warmen, goldenen Schimmer. Hunderte kleiner Glühbirnen spiegelten sich in den roten und goldenen Kugeln, und aus dem kleinen Kiosk zog noch immer der wohlige Duft nach heißem Apfelpunsch, Zimtstangen und frisch gebackenen Waffeln durch die hohe Halle. Doch die Ruhe an diesem zweiten Tag vor Heiligabend war nur von kurzer Dauer.</p>
+
+    <p>Mit einem lauten, ungeduldigen Ruck schwang die schwere, zweiflügelige Eichentür am Haupteingang auf. Ein eisiger Windstoß fegte über die Schwelle und wirbelte vereinzelte Schneeflocken weit in den Raum hinein. Zwei dunkel gekleidete Männer traten ein und klopften sich den weißen Schnee von den teuren Wollmänteln. Allen voran schritt Victor Vance, das Gesicht von einer kalten, siegessicheren Miene gezeichnet. Dicht hinter ihm folgte Notar Arthur Sterling, der eine schwere, schwarze Lederaktentasche krampfhaft an seine Brust presste.</p>
+
+    <p>„Nun, Mr. Higgins!“, rief Victor Vance und ließ seine schneidende Stimme durch die weite Halle hallen. „Die Zeit der freundlichen Ausreden und der sentimentalen Geschichten ist endgültig vorbei. Das Rathaus hat die vorgezogene Bauprüfung bestätigt. Wenn Sie mir jetzt nicht freiwillig die Schlüssel für dieses Gebäude übergeben, wird diese baufällige Holzbaracke noch vor dem Weihnachtsfest amtlich versiegelt und im Frühjahr abgerissen!“</p>
+
+    <p>Hallenbesitzer Arthur Higgins stand aufrecht neben dem kleinen Kiosk, die Arme ruhig vor der Brust verschränkt. Sein Blick war fest, obwohl seine Finger leicht an den Säumen seiner Tweedjacke zitterten. „Ich fürchte, Mr. Vance, Sie haben sich den beschwerlichen Weg durch den Schnee vollkommen umsonst gemacht“, entgegnete er mit ruhiger, würdevoller Stimme. „Die Starlight Roller Rink steht nicht zum Verkauf. Und Sie haben nicht das geringste Recht, hier irgendetwas zu versiegeln.“</p>
+
+    <p>Victor Vance lachte spöttisch auf und winkte seinem Notar mit einer wegwerfenden Handbewegung zu. „Sterling, zeigen Sie diesem starrköpfigen alten Mann endlich die Papiere, damit er begreift, dass wir am längeren Hebel sitzen!“</p>
+
+    <p>Notar Sterling trat hastig einen Schritt vor, stellte seine Aktentasche auf eine der gepolsterten Bänke und ließ die blanken Messingschlösser aufschnappen. Mit leicht zitternden Händen zog er ein säuberlich gestempeltes Dokument hervor. „Hier haben wir eine eidesstattliche Erklärung und einen rechtsgültigen Vorvertrag über die gewerbliche Nutzung des Grundstücks für das moderne Einkaufszentrum Rocky Beach Grand Plaza“, verkündete er mit öliger, gespielter Sicherheit. „Unterzeichnet bereits vor Jahren, und juristisch absolut wasserdicht!“</p>
+
+    <div class="story-divider">• • •</div>
+
+    <p>Genau in diesem Augenblick erklang aus dem warmen, goldenen Schatten hinter der großen Musikanlage eine klare, junge Stimme voller ruhiger Überlegenheit: „Wasserdicht, Mr. Sterling? Da wären wir uns an Ihrer Stelle keineswegs so sicher!“</p>
+
+    <p>Victor Vance fuhr ruckartig herum, während Notar Sterling vor Schreck fast das wertvolle Papier aus den Fingern glitt. Aus dem Lichtkegel hinter der festlich geschmückten Nordmanntanne traten Justus Jonas, Peter Shaw und Bob Andrews hervor, dicht gefolgt von Laura und Walter Vance. In den Händen trug der Erste Detektiv die geöffnete, dunkelbraune Lederschatulle aus dem Sandsteingewölbe unter der Mittelachse.</p>
+
+    <p>„Was haben diese jugendlichen Schnüffler in meiner Halle zu suchen?“, zischte Victor Vance wütend und machte einen drohenden Schritt auf die drei Fragezeichen zu, doch Peter und Walter stellten sich schützend vor Justus und die Schatulle.</p>
+
+    <p>Notar Sterling hingegen wurde schlagartig kreidebleich. Sein Blick heftete sich wie gebannt auf das unversehrte, tiefrote Wachssiegel auf dem vergilbten Pergament, das Justus nun behutsam aus der Schatulle hob.</p>
+
+    <p>„Das ist das einzige echte Originaltestament von Meisteruhrmacher Elias Vance aus dem Jahr neunzehnhundertvierundsiebzig“, erklärte Justus mit lauter, ruhiger Stimme und hielt das Dokument gut sichtbar in das Licht der Weihnachtsbaumkerzen. „Es wurde von Ihrem eigenen Großvater in einem verborgenen Gewölbe unter dem Eichenparkett gesichert, geschützt durch ein komplexes Uhrwerk und zwölf Drucksensoren. Genau damit habgierige Verwandte wie Sie es niemals in die Finger bekommen!“</p>
+
+    <p>„Das ist eine dreiste Fälschung!“, bellte Victor Vance und seine dunklen Augen funkelten zornig. „Ein billiger Trick von meinem weltfremden Bruder Walter und ein paar neugierigen Schuljungen! Niemand im Rathaus wird diesem alten Fetzen Papier auch nur ein Wort Glauben schenken!“</p>
+
+    <p>„Oh, doch, Mr. Vance“, erwiderte Justus mit einem ruhigen, überlegenen Lächeln. „Denn im Gegensatz zu Ihrem angeblichen Vorvertrag stimmt hier jedes einzige Datum, jedes Notarsiegel und jede Unterschrift. Mehr noch, Kollegen! Wenn wir die genauen Uhrzeiten, die Indizien und die Aussagen von Victor Vance und Notar Sterling mit unseren Beweisen aus den vergangenen drei Wochen vergleichen, bricht ihr gesamtes Lügengebäude in Sekundenschnelle in sich zusammen!“</p>
+
+    <p>Bob klappte sofort sein dickes, abgegriffenes Notizbuch auf und trat neben den Ersten Detektiv. „Ich habe jede einzelne Spur lückenlos dokumentiert, Erster. Von der manipulierten Elektronik im Wartungsschacht über den Peilwagen am Hafen bis hin zum Diebstahl von Lauras altem Kürplan!“</p>
+
+    <p>„Und die Schuhspuren im Schnee am Seiteneingang!“, ergänzte Laura mutig und trat an Bobs Seite. „Sie passen exakt zu denselben edlen Lederschuhen, die Sie heute Abend hier in dieser Halle tragen, Mr. Sterling!“</p>
+
+    <p>Notar Sterling schluckte hörbar schwer. Ein dicker Schweißtropfen perlte ihm trotz der Kälte von der Stirn, während er seinem Auftraggeber einen panischen Seitenblick zuwarf. „Victor, ich habe dich gewarnt! Diese Jungs wissen zu viel! Wenn das Rathaus und die Polizei diese Beweise prüfen, sind wir beide erledigt! Wir sollten sofort gehen!“</p>
+
+    <p>„Halt!“, rief Justus entschlossen und hob die Hand, während draußen vor den hohen Bogenfenstern der Schneefall wieder dichter wurde. „Niemand verlässt diese Halle, bevor wir die exakte Tatzeit und die vier entscheidenden Indizien lückenlos aufgeklärt haben! Sobald die Wahrheit auf diesem Tisch liegt, wird die Weihnachtsgala in der Starlight Roller Rink für immer sicher sein!“</p>
+  </div>
+
+  <!-- SCHRITT 1: DAS 4x4-AUSSCHLUSS-LOGIKGITTER -->
+  <div class="puzzle-card">
+    <div class="section-title">
+      <span class="step-badge">Schritt 1</span>
+      <span>Die 4×4-Detektiv-Matrix (Ausschluss-Rätsel)</span>
+    </div>
+    <p style="font-size:0.93rem; color:var(--text-muted); margin-top:4px;">
+      Ordne jeder der <strong>4 Personen</strong> das richtige <strong>Beweisstück</strong> und die exakte <strong>Uhrzeit</strong> zu. Jedes Beweisstück und jede Uhrzeit kommt genau <strong>einmal</strong> vor!
+    </p>
+
+    <div class="clues-box">
+      <strong>Die 6 verknüpften Indizien-Regeln:</strong>
+      <ol>
+        <li>Das <strong>Original-Testament (1974)</strong> wurde ganz zuletzt um <strong>23:00 Uhr</strong> geborgen – allerdings <em>nicht</em> von Arthur Higgins.</li>
+        <li><strong>Victor Vance</strong> handelte genau <strong>vor</strong> der Person mit dem <strong>Gefälschten Vorvertrag</strong>.</li>
+        <li>Die <strong>Wartungsschacht-Sperre (ERROR 404)</strong> wurde um <strong>20:30 Uhr</strong> manipuliert.</li>
+        <li><strong>Notar Arthur Sterling</strong> hat nichts mit der Peilantenne am Hafen zu tun und erschien erst nach 20:30 Uhr.</li>
+        <li><strong>Arthur Higgins</strong> sicherte das erste Indiz des Abends um <strong>19:15 Uhr</strong> – es handelt sich dabei um die <strong>Peilantenne (Hafen)</strong>.</li>
+        <li>Der <strong>Gefälschte Vorvertrag</strong> wurde genau um <strong>21:45 Uhr</strong> gestempelt.</li>
+      </ol>
+    </div>
+
+    <table class="matrix-table">
+      <thead>
+        <tr>
+          <th>Person</th>
+          <th>Beweisstück</th>
+          <th>Uhrzeit</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Victor Vance</strong></td>
+          <td>
+            <select id="ev_victor" class="matrix-select" onchange="checkMatrix()">
+              <option value="">— wählen —</option>
+              <option value="testament">Original-Testament (1974)</option>
+              <option value="vorvertrag">Gefälschter Vorvertrag</option>
+              <option value="sperre">Wartungsschacht-Sperre (ERROR 404)</option>
+              <option value="peilantenne">Peilantenne (Hafen)</option>
+            </select>
+          </td>
+          <td>
+            <select id="tm_victor" class="matrix-select" onchange="checkMatrix()">
+              <option value="">— wählen —</option>
+              <option value="1915">19:15 Uhr</option>
+              <option value="2030">20:30 Uhr</option>
+              <option value="2145">21:45 Uhr</option>
+              <option value="2300">23:00 Uhr</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Notar Arthur Sterling</strong></td>
+          <td>
+            <select id="ev_sterling" class="matrix-select" onchange="checkMatrix()">
+              <option value="">— wählen —</option>
+              <option value="testament">Original-Testament (1974)</option>
+              <option value="vorvertrag">Gefälschter Vorvertrag</option>
+              <option value="sperre">Wartungsschacht-Sperre (ERROR 404)</option>
+              <option value="peilantenne">Peilantenne (Hafen)</option>
+            </select>
+          </td>
+          <td>
+            <select id="tm_sterling" class="matrix-select" onchange="checkMatrix()">
+              <option value="">— wählen —</option>
+              <option value="1915">19:15 Uhr</option>
+              <option value="2030">20:30 Uhr</option>
+              <option value="2145">21:45 Uhr</option>
+              <option value="2300">23:00 Uhr</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Walter Vance</strong></td>
+          <td>
+            <select id="ev_walter" class="matrix-select" onchange="checkMatrix()">
+              <option value="">— wählen —</option>
+              <option value="testament">Original-Testament (1974)</option>
+              <option value="vorvertrag">Gefälschter Vorvertrag</option>
+              <option value="sperre">Wartungsschacht-Sperre (ERROR 404)</option>
+              <option value="peilantenne">Peilantenne (Hafen)</option>
+            </select>
+          </td>
+          <td>
+            <select id="tm_walter" class="matrix-select" onchange="checkMatrix()">
+              <option value="">— wählen —</option>
+              <option value="1915">19:15 Uhr</option>
+              <option value="2030">20:30 Uhr</option>
+              <option value="2145">21:45 Uhr</option>
+              <option value="2300">23:00 Uhr</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Arthur Higgins</strong></td>
+          <td>
+            <select id="ev_higgins" class="matrix-select" onchange="checkMatrix()">
+              <option value="">— wählen —</option>
+              <option value="testament">Original-Testament (1974)</option>
+              <option value="vorvertrag">Gefälschter Vorvertrag</option>
+              <option value="sperre">Wartungsschacht-Sperre (ERROR 404)</option>
+              <option value="peilantenne">Peilantenne (Hafen)</option>
+            </select>
+          </td>
+          <td>
+            <select id="tm_higgins" class="matrix-select" onchange="checkMatrix()">
+              <option value="">— wählen —</option>
+              <option value="1915">19:15 Uhr</option>
+              <option value="2030">20:30 Uhr</option>
+              <option value="2145">21:45 Uhr</option>
+              <option value="2300">23:00 Uhr</option>
+            </select>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div id="matrixStatus" class="status-banner">
+      Status: Vervollständige die 4×4-Detektiv-Matrix!
+    </div>
+  </div>
+
+  <!-- SCHRITT 2: ÜBERFÜHRUNGS-CODE -->
+  <div class="puzzle-card">
+    <div class="section-title">
+      <span class="step-badge">Schritt 2</span>
+      <span>Der 4-stellige Überführungs-Code</span>
+    </div>
+    <p style="font-size:0.93rem; color:var(--text-muted); margin-top:4px;">
+      Lies die <strong>4-stellige Uhrzeit</strong> ab, zu der der <strong>Gefälschte Vorvertrag</strong> gestempelt wurde (Format: <code>HHMM</code> ohne Doppelpunkt), um Victor Vance und Notar Sterling endgültig zu überführen!
+    </p>
+
+    <div class="code-box">
+      <div style="font-size:0.9rem; color:var(--accent-blue); font-weight:700;">
+        4-STELLIGER ÜBERFÜHRUNGS-CODE
+      </div>
+      <input type="text" id="codeInput" class="code-input" maxlength="4" inputmode="numeric" placeholder="••••">
+      <button class="submit-btn" onclick="verifyCode()">Überführung abschließen</button>
+      <div id="feedbackMsg" class="feedback-msg"></div>
+    </div>
+  </div>
+
+  <!-- 3-STUFEN-TIPPSYSTEM -->
+  <div class="hint-box">
+    <div style="font-weight:700; color:var(--accent-gold); margin-bottom:10px;">
+      💡 Detektiv-Hilfe (3-stufiges Tippsystem)
+    </div>
+    <button class="hint-btn" onclick="showHint(1)">Tipp 1 (Bob – Start)</button>
+    <button class="hint-btn" onclick="showHint(2)">Tipp 2 (Peter – Die Täter)</button>
+    <button class="hint-btn" onclick="showHint(3)">Tipp 3 (Justus – Auflösung)</button>
+
+    <div id="hint1" class="hint-content">
+      <strong>Bob Andrews:</strong> „Arthur Higgins ist direkt in Regel 5 festgelegt: <strong>Peilantenne (Hafen)</strong> um <strong>19:15 Uhr</strong>!“
+    </div>
+    <div id="hint2" class="hint-content">
+      <strong>Peter Shaw:</strong> „Walter Vance barg das <strong>Original-Testament (1974)</strong> um <strong>23:00 Uhr</strong>. Victor Vance war um <strong>20:30 Uhr</strong> an der <strong>Wartungsschacht-Sperre (ERROR 404)</strong>.“
+    </div>
+    <div id="hint3" class="hint-content">
+      <strong>Justus Jonas:</strong> „Notar Sterling stempelte den <strong>Gefälschten Vorvertrag</strong> um <strong>21:45 Uhr</strong> – der 4-stellige Überführungs-Code lautet daher <strong>2145</strong>!“
+    </div>
+  </div>
+
+  <!-- FALLAKTE #22 -->
+  <div id="caseFile" class="case-file">
+    <h2>✅ FALLAKTE #22 ENTSCHLÜSSELT: LÜGENGEBÄUDE EINGESTÜRZT!</h2>
+    <p>
+      <strong>Brillante Kombinationsgabe!</strong> Die 4×4-Detektiv-Matrix steht fest:
+    </p>
+    <ul style="font-size:0.95rem; margin-top:8px;">
+      <li><strong>Arthur Higgins:</strong> Peilantenne (Hafen) – 19:15 Uhr</li>
+      <li><strong>Victor Vance:</strong> Wartungsschacht-Sperre (ERROR 404) – 20:30 Uhr</li>
+      <li><strong>Notar Arthur Sterling:</strong> Gefälschter Vorvertrag – 21:45 Uhr</li>
+      <li><strong>Walter Vance:</strong> Original-Testament (1974) – 23:00 Uhr</li>
+    </ul>
+    <p>
+      Notar Sterling bricht unter der Beweislast zusammen und zieht den Vorvertrag zurück. Victor Vance stürmt wutschnaubend hinaus in den Schneesturm – doch Justus bleibt wachsam!
+    </p>
+    <div class="next-teaser">
+      <strong>🔜 Vorschau auf Tag 23 (23. Dezember):</strong><br>
+      Der Tag vor Heiligabend! Alle Spuren führen zum letzten großen Geständnis und den Vorbereitungen für die rettende <strong>Weihnachtsgala in der Starlight Roller Rink</strong>!
+    </div>
+  </div>
+</div>
+
+<script>
+  let audioCtx = null;
+  let isPlaying = false;
+
+  function initAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function playBeep(freq, duration, type = 'sine', vol = 0.08) {
+    if (!audioCtx) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  }
+
+  function playSuccessChime() {
+    initAudio();
+    const notes = [523.25, 659.25, 783.99, 1046.50];
+    notes.forEach((n, i) => {
+      setTimeout(() => playBeep(n, 0.25, 'sine', 0.08), i * 110);
+    });
+  }
+
+  function toggleAudio() {
+    initAudio();
+    const btn = document.getElementById('audioToggle');
+    const lbl = document.getElementById('audioLabel');
+    if (!isPlaying) {
+      isPlaying = true;
+      btn.classList.add('active');
+      lbl.textContent = 'Showdown: Aktiv';
+      playBeep(440, 0.14, 'triangle', 0.05);
+    } else {
+      isPlaying = false;
+      btn.classList.remove('active');
+      lbl.textContent = 'Showdown: Ton an';
+    }
+  }
+
+  function checkMatrix() {
+    initAudio();
+    const ok =
+      document.getElementById('ev_victor').value === 'sperre' &&
+      document.getElementById('tm_victor').value === '2030' &&
+      document.getElementById('ev_sterling').value === 'vorvertrag' &&
+      document.getElementById('tm_sterling').value === '2145' &&
+      document.getElementById('ev_walter').value === 'testament' &&
+      document.getElementById('tm_walter').value === '2300' &&
+      document.getElementById('ev_higgins').value === 'peilantenne' &&
+      document.getElementById('tm_higgins').value === '1915';
+
+    const st = document.getElementById('matrixStatus');
+    if (ok) {
+      st.classList.add('locked-in');
+      st.innerHTML = '✅ Perfekt! Die gesamte 4×4-Detektiv-Matrix ist lückenlos gelöst!';
+      playSuccessChime();
+    } else {
+      st.classList.remove('locked-in');
+      st.textContent = 'Status: Noch nicht ganz stimmig – prüfe die 6 Indizien-Regeln!';
+      playBeep(320, 0.05, 'triangle', 0.04);
+    }
+  }
+
+  function showHint(num) {
+    initAudio();
+    playBeep(540, 0.05, 'triangle', 0.06);
+    const el = document.getElementById('hint' + num);
+    el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+  }
+
+  function verifyCode() {
+    initAudio();
+    const code = document.getElementById('codeInput').value.trim();
+    const fb = document.getElementById('feedbackMsg');
+    if (code === '2145') {
+      fb.style.color = '#34d399';
+      fb.textContent = '✅ Treffer! Der gefälschte Vorvertrag von 21:45 Uhr ist entlarvt!';
+      document.getElementById('caseFile').style.display = 'block';
+      playSuccessChime();
+      document.getElementById('caseFile').scrollIntoView({ behavior: 'smooth' });
+    } else {
+      fb.style.color = '#ef4444';
+      fb.textContent = '❌ Falscher Code. Gib die 4-stellige Uhrzeit des Gefälschten Vorvertrags ein (HHMM)!';
+      playBeep(190, 0.2, 'sawtooth', 0.08);
+    }
+  }
+</script>
+</body>
+</html>
