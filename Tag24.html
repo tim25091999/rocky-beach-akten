@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Die drei ??? – Fallakte #24: Die Weihnachtsgala und das Erbe von Rocky Beach</title>
+<style>
+  :root {
+    --bg-dark: #090d16;
+    --bg-card: #111827;
+    --bg-panel: #1a2333;
+    --accent-blue: #38bdf8;
+    --accent-red: #ef4444;
+    --accent-gold: #f59e0b;
+    --accent-green: #10b981;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #2d3748;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at top, #271a14 0%, #111827 45%, var(--bg-dark) 100%);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.8;
+    padding-bottom: 70px;
+  }
+
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(9, 13, 22, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(245, 158, 11, 0.4);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .qm-logo {
+    font-weight: 900;
+    font-size: 1.35rem;
+    letter-spacing: 3px;
+  }
+  .qm-white { color: #ffffff; }
+  .qm-red { color: var(--accent-red); }
+  .qm-blue { color: var(--accent-blue); }
+
+  .audio-btn {
+    background: var(--bg-panel);
+    color: #fde68a;
+    border: 1px solid var(--accent-gold);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 20px 16px;
+  }
+
+  .badge-date {
+    display: inline-block;
+    background: rgba(245, 158, 11, 0.2);
+    color: #fde68a;
+    border: 1px solid rgba(245, 158, 11, 0.6);
+    padding: 5px 14px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-size: 1.9rem;
+    margin: 0 0 6px 0;
+    color: #fef3c7;
+    line-height: 1.25;
+  }
+
+  .location-tag {
+    color: var(--accent-gold);
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .story-box {
+    background: var(--bg-card);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 14px;
+    padding: 26px 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.5);
+    font-size: 1.04rem;
+  }
+
+  .story-box p {
+    margin: 0 0 18px 0;
+    text-align: left;
+  }
+
+  .story-divider {
+    text-align: center;
+    color: var(--accent-gold);
+    letter-spacing: 10px;
+    margin: 24px 0;
+    font-weight: bold;
+  }
+
+  .puzzle-card {
+    background: var(--bg-card);
+    border: 2px solid rgba(245, 158, 11, 0.5);
+    border-radius: 16px;
+    padding: 24px 18px;
+    margin-bottom: 26px;
+    box-shadow: 0 0 30px rgba(245, 158, 11, 0.12);
+  }
+
+  .section-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #fde68a;
+    margin: 0 0 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .step-badge {
+    background: var(--accent-gold);
+    color: #090d16;
+    font-size: 0.75rem;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+
+  .clues-box {
+    background: #0b1120;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin: 14px 0 18px 0;
+    font-size: 0.92rem;
+  }
+  .clues-box ol {
+    margin: 6px 0 0 0;
+    padding-left: 20px;
+  }
+  .clues-box li {
+    margin-bottom: 8px;
+  }
+
+  .matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 0.86rem;
+  }
+  .matrix-table th {
+    background: #1e293b;
+    color: #fde68a;
+    padding: 10px 6px;
+    border: 1px solid var(--border);
+    text-align: left;
+  }
+  .matrix-table td {
+    padding: 8px 6px;
+    border: 1px solid var(--border);
+    background: #0b1120;
+  }
+  .matrix-select {
+    width: 100%;
+    background: #111827;
+    color: #f8fafc;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    padding: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .status-banner {
+    text-align: center;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin-top: 14px;
+    background: rgba(148, 163, 184, 0.12);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  .status-banner.locked-in {
+    background: rgba(16, 185, 129, 0.18);
+    border-color: var(--accent-green);
+    color: #34d399;
+  }
+
+  .vault-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 16px 0;
+  }
+  @media (max-width: 520px) {
+    .vault-grid { grid-template-columns: 1fr; }
+  }
+  .vault-box {
+    background: #0b1120;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+  .code-input {
+    width: 100%;
+    max-width: 190px;
+    text-align: center;
+    font-size: 1.65rem;
+    font-weight: 900;
+    letter-spacing: 6px;
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid var(--accent-gold);
+    background: #111827;
+    color: #fde68a;
+    margin: 10px auto 0 auto;
+    display: block;
+  }
+
+  .submit-btn {
+    background: linear-gradient(135deg, #d97706, #b45309);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 28px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+    width: 100%;
+    max-width: 340px;
+    margin: 14px auto 0 auto;
+    display: block;
+    box-shadow: 0 6px 20px rgba(217, 119, 6, 0.35);
+  }
+  .submit-btn:active {
+    transform: scale(0.98);
+  }
+
+  .feedback-msg {
+    margin-top: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    min-height: 24px;
+    text-align: center;
+  }
+
+  .hint-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 24px;
+  }
+  .hint-btn {
+    background: var(--bg-panel);
+    color: var(--accent-gold);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-right: 8px;
+    margin-bottom: 8px;
+  }
+  .hint-content {
+    display: none;
+    background: rgba(245, 158, 11, 0.08);
+    border-left: 3px solid var(--accent-gold);
+    padding: 10px 14px;
+    margin-top: 8px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.92rem;
+  }
+
+  .finale-card {
+    display: none;
+    background: linear-gradient(145deg, #451a03, #0f172a 55%, #064e3b);
+    border: 3px solid #f59e0b;
+    border-radius: 18px;
+    padding: 30px 22px;
+    margin-top: 26px;
+    text-align: center;
+    box-shadow: 0 0 45px rgba(245, 158, 11, 0.35);
+    animation: fadeIn 0.8s ease;
+  }
+  .finale-card h2 {
+    color: #fde68a;
+    font-size: 1.6rem;
+    margin-top: 0;
+  }
+
+  .certificate {
+    background: #fef3c7;
+    color: #1e293b;
+    border: 3px double #b45309;
+    border-radius: 12px;
+    padding: 22px 18px;
+    margin: 20px 0;
+    font-family: Georgia, serif;
+  }
+  .certificate h3 {
+    color: #92400e;
+    margin-top: 0;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="qm-logo">
+    <span class="qm-white">?</span><span class="qm-red">?</span><span class="qm-blue">?</span>
+    <span style="font-size:0.85rem; letter-spacing:1px; color:#fde68a; margin-left:6px;">FINALE #24</span>
+  </div>
+  <button id="audioToggle" class="audio-btn" onclick="toggleAudio()">
+    <span>🎄</span> <span id="audioLabel">Weihnachtsglocken</span>
+  </button>
+</div>
+
+<div class="container">
+  <span class="badge-date">TAG 24  •  HEILIGABEND  •  24. DEZEMBER 2026</span>
+  <h1>Die Weihnachtsgala und das Erbe von Rocky Beach</h1>
+  <span class="location-tag">📍 Festlich erleuchtete Starlight Roller Rink, Rocky Beach</span>
+
+  <!-- KAPITEL 24 – FESTLICHES, AUSFÜHRLICHES FINALE OHNE BINDESTRICHE IM FLIESSTEXT -->
+  <div class="story-box">
+    <p>Heiligabend in Rocky Beach war in diesem Jahr schöner, als sich selbst die ältesten Bewohner der Küstenstadt erinnern konnten. Über dem weiten Pazifik breitete sich ein klarer, tiefblauer Winterhimmel voller funkelnder Sterne aus, während der frische, unberührte Schnee auf den Dächern der Strandhäuser, auf den Palmen an der Uferpromenade und entlang der schmalen Holzgeländer im goldenen Schein der Straßenlaternen glitzerte. Vom kleinen Hafen her trug die ruhige Abendbrise den fernen Klang von Kirchenglocken herüber, und in nahezu jedem Fenster brannten warme Lichter, die die gesamte Stadt in eine friedliche, feierliche Stimmung tauchten.</p>
+
+    <p>Die Starlight Roller Rink erstrahlte wie ein leuchtendes Juwel mitten in dieser weißen Winterlandschaft. Schon eine Stunde vor Beginn der großen Weihnachtsgala strömten Familien, Kinder, ältere Ehepaare und viele neugierige Nachbarn durch die weit geöffnete Eichentür in die festlich geschmückte Halle. Bis auf den allerletzten Platz füllten sich die hölzernen Galerien. Am Kopfende der Bahn erhob sich die mächtige Nordmanntanne fast bis unter die hohen Querbalken, geschmückt mit hunderten warm leuchtender Kerzen, alten roten und goldenen Glaskugeln und handgeschnitzten Holzengeln aus dem Erbe der Familie Vance. Aus dem kleinen Kiosk duftete es wunderbar nach Zimtsternen, gerösteten Mandeln, Tannengrün und heißem Apfelpunsch. Niemand hier fürchtete sich mehr vor einem unheimlichen Phantom auf Rollen, und die drohende Versiegelung war nur noch eine ferne Erinnerung aus den stürmischen Tagen des frühen Dezembers.</p>
+
+    <p>In der ersten Reihe der Ehrentribüne saßen Justus Jonas, Peter Shaw und Bob Andrews gemeinsam mit Hallenbesitzer Arthur Higgins und Walter Vance. Als Justus auf seine Armbanduhr blickte und die Zeiger genau auf sechs Uhr abends rückten, dimmten sich die Deckenlampen langsam herunter, bis nur noch das sanfte, goldene Licht des großen Weihnachtsbaums über dem blank polierten Eichenparkett tanzte.</p>
+
+    <p>Mit einem kurzen, warmen Knistern erwachte die historische Musikanlage aus dem Jahr neunzehnhundertvierundsiebzig zum Leben. Ein feierlicher, voller Ton füllte die gesamte Halle, als die ersten zarten Klänge des großen Weihnachtswalzers erklangen.</p>
+
+    <p>Atemlose Stille legte sich über das Publikum. Alle Blicke richteten sich auf den kleinen Vorhang neben dem Kiosk, der sich langsam teilte. In einem schimmernden, tiefblauen Kostüm, das bei jeder Bewegung das Licht der Tannenbaumkerzen auffing wie tausend kleine Sterne, glitt Laura hinaus auf die weite Bahn. Ihre weißen Kunstlaufstiefel surrten sanft und gleichmäßig über das glänzende Holz.</p>
+
+    <div class="story-divider">• • •</div>
+
+    <p>Bei zwölf Uhr, direkt gegenüber der großen Nordmanntanne, hielt Laura für einen Herzschlag inne, holte tief Atem und breitete mit einem strahlenden Lächeln die Arme aus. Dann begann ihre wunderbare Kür, genau so, wie es die vier über Wochen hinweg mühsam geretteten Papierschnipsel vorgezeichnet hatten.</p>
+
+    <p>Kraftvoll und zugleich federleicht zog sie ihren weiten Außenbogen hinüber bis drei Uhr, wo sie eine perfekte, mühelos wirkende Pirouette drehte, sodass der Saum ihres blauen Kleides wie eine Schneeflocke durch die Luft wirbelte. Nahtlos ging die Bewegung über in den schwierigen Dreiersprung in Richtung sechs Uhr, gefolgt von einer tiefen, anmutigen Waage, die selbst die ältesten Kenner des Rollschuhkunstlaufs auf der Tribüne zu leisen Ausrufen des Staunens hinriss. Bei neun Uhr setzte Laura zu einer weiteren, atemberaubenden Pirouette an, ehe sie den großen, geschlossenen Kreis genau bei zwölf Uhr mit einer letzten, eleganten Verbeugung vollendete.</p>
+
+    <p>Für einen kurzen Augenblick war es in der Starlight Roller Rink vollkommen still. Dann brach ein minutenlanger, tosender Applaus aus. Die gesamte Stadt erhob sich von den Bänken, Kinder klatschten begeistert in die Hände, und viele Erwachsene wischten sich heimlich eine kleine Freudenträne aus den Augenwinkeln. Arthur Higgins und Walter Vance traten stolz hinaus auf das Parkett, nahmen Laura in ihre Mitte und verbeugten sich gemeinsam vor den feiernden Menschen von Rocky Beach.</p>
+
+    <div class="story-divider">• • •</div>
+
+    <p>Als der letzte Ton des Weihnachtswalzers sanft verklungen war und die Besucher sich langsam um den Kiosk zu heißem Punsch und frischem Gebäck versammelten, traten Justus Jonas, Peter Shaw und Bob Andrews mit einem fröhlichen, feierlichen Augenzwinkern zusammen.</p>
+
+    <p>„Das war mit Abstand einer der schönsten Fälle unserer gesamten Geschichte“, sagte Peter Shaw leise und blickte gerührt über die lachenden Gesichter in der Halle. „Und ich gebe es ja zu, Erster: Ein kleines bisschen stolz bin ich schon darauf, dass wir die Halle gerettet haben.“</p>
+
+    <p>„Das darfst du auch sein, Zweiter“, entgegnete Justus mit warmer Stimme und rückte seine Krawatte zurecht. „Ohne deinen Mut im dunklen Wartungsschacht, ohne Bobs unermüdliche Recherche im Archiv und ohne deinen Spürsinn, liebe Leserin, hätten wir die Geheimnisse von Elias Vance niemals rechtzeitig entschlüsselt.“</p>
+
+    <p>Bob lächelte und zog ein letztes, sorgfältig mit rotem Wachs versiegeltes Couvert aus seiner Jackentasche, das er dem Ersten Detektiv feierlich überreichte. Justus hielt es einen Moment lang im goldenen Licht des großen Weihnachtsbaums fest und wandte sich dann direkt an dich.</p>
+
+    <p>„Alle vierundzwanzig Türchen sind geöffnet, jede einzelne Spur wurde gesichert, und jedes Rätsel ist gelöst“, sagte er mit einem freundlichen Lächeln. „Jetzt fehlt nur noch der allerletzte Schlüssel, um die vier großen Figuren der Weihnachtskür noch einmal in ihrer richtigen Reihenfolge auf dem Zifferblatt auszurichten und den kombinierten Mastertresor zu öffnen. Dann ist der Fall endgültig abgeschlossen, und dein ganz persönliches Weihnachtsgeschenk wartet auf dich!“</p>
+
+    <p>Draußen vor den hohen Bogenfenstern fielen leise und friedlich die Schneeflocken in die heilige Nacht hinab, während drinnen in der Starlight Roller Rink die Musik wieder einsetzte und ein neuer, glücklicher Abschnitt für ganz Rocky Beach begann.</p>
+  </div>
+
+  <!-- SCHRITT 1: DAS 4x4-ZIFFERBLATT- & FIGUREN-LOGIKGITTER -->
+  <div class="puzzle-card">
+    <div class="section-title">
+      <span class="step-badge">Schritt 1</span>
+      <span>Das 4×4-Zifferblatt- &amp; Figuren-Logikgitter</span>
+    </div>
+    <p style="font-size:0.92rem; color:var(--text-muted); margin-top:4px;">
+      Ordne jeder der <strong>4 Zifferblatt-Positionen</strong> die exakte <strong>Kür-Figur</strong>, den <strong>Schnipsel</strong> und den <strong>Fundort</strong> zu. Jede Option kommt genau <strong>einmal</strong> vor!
+    </p>
+
+    <div class="clues-box">
+      <strong>Die 5 verknüpften Meister-Hinweise:</strong>
+      <ol>
+        <li>Der <strong>Außenbogen</strong> (Startpunkt) liegt genau bei <strong>12 Uhr</strong> und stammt aus dem ersten <strong>Rollschuhkoffer</strong> (Schnipsel <strong>1/4</strong>).</li>
+        <li>Der <strong>Wartungsschacht</strong> lieferte Schnipsel <strong>3/4</strong> – dieser gehört <em>nicht</em> zu 3 Uhr, sondern zur <strong>Tiefen Waage</strong> genau ganz unten am Zifferblatt.</li>
+        <li>Bei <strong>3 Uhr</strong> dreht Laura ihre erste <strong>Pirouette (rechts)</strong>.</li>
+        <li>Der allerletzte Schnipsel (<strong>4/4</strong>) aus dem <strong>Bootsschuppen an Pier 7</strong> beschreibt die <strong>Pirouette (links)</strong> bei <strong>9 Uhr</strong>.</li>
+        <li>Der Schnipsel <strong>2/4</strong> aus dem <strong>Archiv / Zeitung</strong> gehört genau zu <strong>3 Uhr</strong>.</li>
+      </ol>
+    </div>
+
+    <table class="matrix-table">
+      <thead>
+        <tr>
+          <th>Position</th>
+          <th>Kür-Figur</th>
+          <th>Schnipsel</th>
+          <th>Fundort</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>12 Uhr</strong></td>
+          <td>
+            <select id="fig_12" class="matrix-select" onchange="checkFinalMatrix()">
+              <option value="">— Figur —</option>
+              <option value="bogen">Außenbogen</option>
+              <option value="pirouette_r">Pirouette (rechts)</option>
+              <option value="waage">Tiefe Waage</option>
+              <option value="pirouette_l">Pirouette (links)</option>
+            </select>
+          </td>
+          <td>
+            <select id="sn_12" class="matrix-select" onchange="checkFinalMatrix()">
+              <option value="">— Nr. —</option>
+              <option value="1">1/4</option>
+              <option value="2">2/4</option>
+              <option value="3">3/4</option>
+              <option value="4">4/4</option>
+            </select>
+          </td>
+          <td>
+            <select id="loc_12" class="matrix-select" onchange="checkFinalMatrix()">
+              <option value="">— Ort —</option>
+              <option value="koffer">Rollschuhkoffer</option>
+              <option value="archiv">Archiv / Zeitung</option>
+              <option value="schacht">Wartungsschacht</option>
+              <option value="pier7">Bootsschuppen Pier 7</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>3 Uhr</strong></td>
+          <td>
+            <select id="fig_3" class="matrix-select" onchange="checkFinalMatrix()">
+              <option value="">— Figur —</option>
+              <option value="bogen">Außenbogen</option>
+              <option value="pirouette_r">Pirouette (rechts)</option>
+              <option value="waage">Tiefe Waage</option>
+              <option value="pirouette_l">Pirouette (links)</option>
+            </select>
+          </td>
+          <td>
+            <select id="sn_3" class="matrix-select" onchange="checkFinalMatrix()">
+              <option value="">— Nr. —</option>
+              <option value="1">1/4</option>
+              <option value="2">2/4</option>
+              <option value="3">3/4</option>
+              <option value="4">4/4</option>
+            </select>
+          </td>
+          <td>
+            <select id="loc_3" class="matrix-select" onchange="checkFinalMatrix()">
+              <option value="">— Ort —</option>
+              <option value="koffer">Rollschuhkoffer</option>
+              <option value="archiv">Archiv / Zeitung</option>
+              <option value="schacht">Wartungsschacht</option>
+              <option value="pier7">Bootsschuppen Pier 7</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>6 Uhr</strong></td>
+          <td>
+            <select id="fig_6" class="matrix-select" onchange="checkFinalMatrix()">
+              <option value="">— Figur —</option>
+              <option value="bogen">Außenbogen</option>
+              <option value="pirouette_r">Pirouette (rechts)</option>
+              <option value="waage">Tiefe Waage</option>
+              <option value="pirouette_l">Pirouette (links)</option>
+            </select>
+          </td>
+          <td>
+            <select id="sn_6" class="matrix-select" onchange="checkFinalMatrix()">
+              <option value="">— Nr. —</option>
+              <option value="1">1/4</option>
+              <option value="2">2/4</option>
+              <option value="3">3/4</option>
+              <option value="4">4/4</option>
+            </select>
+          </td>
+          <td>
+            <select id="loc_6" class="matrix-select" onchange="checkFinalMatrix()">
+              <option value="">— Ort —</option>
+              <option value="koffer">Rollschuhkoffer</option>
+              <option value="archiv">Archiv / Zeitung</option>
+              <option value="schacht">Wartungsschacht</option>
+              <option value="pier7">Bootsschuppen Pier 7</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>9 Uhr</strong></td>
+          <td>
+            <select id="fig_9" class="matrix-select" onchange="checkFinalMatrix()">
+              <option value="">— Figur —</option>
+              <option value="bogen">Außenbogen</option>
+              <option value="pirouette_r">Pirouette (rechts)</option>
+              <option value="waage">Tiefe Waage</option>
+              <option value="pirouette_l">Pirouette (links)</option>
+            </select>
+          </td>
+          <td>
+            <select id="sn_9" class="matrix-select" onchange="checkFinalMatrix()">
+              <option value="">— Nr. —</option>
+              <option value="1">1/4</option>
+              <option value="2">2/4</option>
+              <option value="3">3/4</option>
+              <option value="4">4/4</option>
+            </select>
+          </td>
+          <td>
+            <select id="loc_9" class="matrix-select" onchange="checkFinalMatrix()">
+              <option value="">— Ort —</option>
+              <option value="koffer">Rollschuhkoffer</option>
+              <option value="archiv">Archiv / Zeitung</option>
+              <option value="schacht">Wartungsschacht</option>
+              <option value="pier7">Bootsschuppen Pier 7</option>
+            </select>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div id="matrixStatus" class="status-banner">
+      Status: Vervollständige das 4×4-Zifferblatt-Logikgitter!
+    </div>
+  </div>
+
+  <!-- SCHRITT 2: KOMBINIERTER MASTER-TRESOR -->
+  <div class="puzzle-card">
+    <div class="section-title">
+      <span class="step-badge">Schritt 2</span>
+      <span>Der kombinierte Master-Tresor</span>
+    </div>
+    <p style="font-size:0.93rem; color:var(--text-muted); margin-top:4px;">
+      Gib <strong>beide</strong> finalen Schlüssel ein, um den Fall für immer abzuschließen und dein Weihnachtsgeschenk freizuschalten!
+    </p>
+
+    <div class="vault-grid">
+      <div class="vault-box">
+        <div style="font-size:0.85rem; color:#fde68a; font-weight:700;">
+          TEIL A: JAHR DES TESTAMENTS
+        </div>
+        <input type="text" id="yearInput" class="code-input" maxlength="4" inputmode="numeric" placeholder="••••">
+      </div>
+      <div class="vault-box">
+        <div style="font-size:0.85rem; color:#fde68a; font-weight:700;">
+          TEIL B: ZIFFERBLATT-CODE
+        </div>
+        <input type="text" id="dialInput" class="code-input" maxlength="5" inputmode="numeric" placeholder="•••••">
+      </div>
+    </div>
+
+    <button class="submit-btn" onclick="verifyMasterVault()">🎄 Master-Tresor öffnen &amp; Geschenk enthüllen</button>
+    <div id="feedbackMsg" class="feedback-msg"></div>
+  </div>
+
+  <!-- 3-STUFEN-TIPPSYSTEM -->
+  <div class="hint-box">
+    <div style="font-weight:700; color:var(--accent-gold); margin-bottom:10px;">
+      💡 Detektiv-Hilfe (3-stufiges Tippsystem)
+    </div>
+    <button class="hint-btn" onclick="showHint(1)">Tipp 1 (Bob – Oben &amp; Rechts)</button>
+    <button class="hint-btn" onclick="showHint(2)">Tipp 2 (Peter – Unten &amp; Links)</button>
+    <button class="hint-btn" onclick="showHint(3)">Tipp 3 (Justus – Tresor-Codes)</button>
+
+    <div id="hint1" class="hint-content">
+      <strong>Bob Andrews:</strong> „<strong>12 Uhr:</strong> Außenbogen | 1/4 | Rollschuhkoffer. <strong>3 Uhr:</strong> Pirouette (rechts) | 2/4 | Archiv / Zeitung.“
+    </div>
+    <div id="hint2" class="hint-content">
+      <strong>Peter Shaw:</strong> „<strong>6 Uhr:</strong> Tiefe Waage | 3/4 | Wartungsschacht. <strong>9 Uhr:</strong> Pirouette (links) | 4/4 | Bootsschuppen Pier 7.“
+    </div>
+    <div id="hint3" class="hint-content">
+      <strong>Justus Jonas:</strong> „Teil A (Jahr des Testaments) lautet <strong>1974</strong>. Teil B (Zifferblatt-Code) lautet <strong>12369</strong>!“
+    </div>
+  </div>
+
+  <!-- SCHRITT 3: FINALE-KARTE & WEIHNACHTSWIDMUNG -->
+  <div id="finaleCard" class="finale-card">
+    <h2>✨ FROHE WEIHNACHTEN! FALL GELÖST! ✨</h2>
+
+    <div class="certificate">
+      <h3>🏆 OFFIZIELLES DETEKTIV-ZERTIFIKAT</h3>
+      <p style="margin-bottom:10px;">
+        Die Detektei <strong>Die drei ???</strong> (Justus Jonas, Peter Shaw &amp; Bob Andrews) bestätigt hiermit feierlich, dass der Fall
+      </p>
+      <p style="font-size:1.15rem; font-weight:bold; color:#1e3a8a; margin:10px 0;">
+        „Das Phantom auf Rollen“
+      </p>
+      <p style="margin-bottom:12px;">
+        nach <strong>24 spannenden Tagen</strong> mit höchster Kombinationsgabe, Mut und echtem Spürsinn erfolgreich aufgeklärt wurde. Die <strong>Starlight Roller Rink</strong> ist für immer gerettet!
+      </p>
+      <p style="font-size:0.9rem; color:#475569; margin-bottom:0;">
+        <em>Rocky Beach, Heiligabend 2026 • Erster Detektiv: Justus Jonas</em>
+      </p>
+    </div>
+
+    <p style="font-size:1.12rem; color:#fef3c7; margin-top:20px;">
+      🎁 <strong>Herzlichen Glückwunsch!</strong><br>
+      Du hast alle 24 Tage gemeistert – jetzt wartet dein echtes Weihnachtsgeschenk auf dich!
+    </p>
+    <p style="font-size:0.95rem; color:#cbd5e1;">
+      Frohe Weihnachten und ein wundervolles, gemütliches Fest! 🎄✨
+    </p>
+  </div>
+</div>
+
+<script>
+  let audioCtx = null;
+  let matrixOk = false;
+
+  function initAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function playBeep(freq, duration, type = 'sine', vol = 0.08) {
+    if (!audioCtx) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  }
+
+  function playSuccessChime() {
+    initAudio();
+    const notes = [523.25, 659.25, 783.99, 1046.50];
+    notes.forEach((n, i) => {
+      setTimeout(() => playBeep(n, 0.25, 'sine', 0.08), i * 110);
+    });
+  }
+
+  function toggleAudio() {
+    initAudio();
+    const notes = [523.25, 659.25, 783.99, 659.25, 1046.50];
+    notes.forEach((n, i) => {
+      setTimeout(() => playBeep(n, 0.3, 'triangle', 0.07), i * 160);
+    });
+  }
+
+  function checkFinalMatrix() {
+    initAudio();
+    matrixOk =
+      document.getElementById('fig_12').value === 'bogen' &&
+      document.getElementById('sn_12').value === '1' &&
+      document.getElementById('loc_12').value === 'koffer' &&
+      document.getElementById('fig_3').value === 'pirouette_r' &&
+      document.getElementById('sn_3').value === '2' &&
+      document.getElementById('loc_3').value === 'archiv' &&
+      document.getElementById('fig_6').value === 'waage' &&
+      document.getElementById('sn_6').value === '3' &&
+      document.getElementById('loc_6').value === 'schacht' &&
+      document.getElementById('fig_9').value === 'pirouette_l' &&
+      document.getElementById('sn_9').value === '4' &&
+      document.getElementById('loc_9').value === 'pier7';
+
+    const st = document.getElementById('matrixStatus');
+    if (matrixOk) {
+      st.classList.add('locked-in');
+      st.innerHTML = '✅ Meisterhaft! Das gesamte 4×4-Zifferblatt-Logikgitter ist korrekt gelöst!';
+      playSuccessChime();
+    } else {
+      st.classList.remove('locked-in');
+      st.textContent = 'Status: Prüfe die 5 Meister-Hinweise noch einmal genau!';
+      playBeep(320, 0.05, 'triangle', 0.04);
+    }
+  }
+
+  function showHint(num) {
+    initAudio();
+    playBeep(540, 0.05, 'triangle', 0.06);
+    const el = document.getElementById('hint' + num);
+    el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+  }
+
+  function verifyMasterVault() {
+    initAudio();
+    const yr = document.getElementById('yearInput').value.trim();
+    const dl = document.getElementById('dialInput').value.trim();
+    const fb = document.getElementById('feedbackMsg');
+
+    if (!matrixOk) {
+      fb.style.color = '#f59e0b';
+      fb.textContent = '⚠️ Löse zuerst in Schritt 1 das 4×4-Zifferblatt-Logikgitter vollständig!';
+      playBeep(240, 0.15, 'triangle', 0.07);
+      return;
+    }
+
+    if (yr === '1974' && dl === '12369') {
+      fb.style.color = '#34d399';
+      fb.textContent = '🎉 Master-Tresor geöffnet! Frohe Weihnachten!';
+      document.getElementById('finaleCard').style.display = 'block';
+      const fanfare = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+      fanfare.forEach((n, i) => {
+        setTimeout(() => playBeep(n, 0.35, 'sine', 0.09), i * 140);
+      });
+      document.getElementById('finaleCard').scrollIntoView({ behavior: 'smooth' });
+    } else {
+      fb.style.color = '#ef4444';
+      fb.textContent = '❌ Ein Code oder beide stimmen noch nicht. Prüfe Teil A (Testamentsjahr) und Teil B (Zifferblatt-Code)!';
+      playBeep(190, 0.25, 'sawtooth', 0.08);
+    }
+  }
+</script>
+</body>
+</html>

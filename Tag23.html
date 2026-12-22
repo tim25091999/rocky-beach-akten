@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Die drei ??? – Fallakte #23: Das letzte Geständnis vor Heiligabend</title>
+<style>
+  :root {
+    --bg-dark: #090d16;
+    --bg-card: #111827;
+    --bg-panel: #1a2333;
+    --accent-blue: #38bdf8;
+    --accent-red: #ef4444;
+    --accent-gold: #f59e0b;
+    --accent-green: #10b981;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #2d3748;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at top, #182238 0%, var(--bg-dark) 80%);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.75;
+    padding-bottom: 60px;
+  }
+
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(9, 13, 22, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .qm-logo {
+    font-weight: 900;
+    font-size: 1.35rem;
+    letter-spacing: 3px;
+  }
+  .qm-white { color: #ffffff; }
+  .qm-red { color: var(--accent-red); }
+  .qm-blue { color: var(--accent-blue); }
+
+  .audio-btn {
+    background: var(--bg-panel);
+    color: var(--text-main);
+    border: 1px solid var(--accent-gold);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+  .audio-btn.active {
+    background: rgba(245, 158, 11, 0.2);
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 20px 16px;
+  }
+
+  .badge-date {
+    display: inline-block;
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--accent-gold);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+    margin: 0 0 6px 0;
+    color: #fff;
+    line-height: 1.25;
+  }
+
+  .location-tag {
+    color: var(--accent-gold);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .story-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    font-size: 1.03rem;
+  }
+
+  .story-box p {
+    margin: 0 0 18px 0;
+    text-align: left;
+  }
+
+  .story-divider {
+    text-align: center;
+    color: var(--accent-gold);
+    letter-spacing: 8px;
+    margin: 24px 0;
+    font-weight: bold;
+  }
+
+  .puzzle-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 14px;
+    padding: 22px 18px;
+    margin-bottom: 26px;
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.08);
+  }
+
+  .section-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--accent-blue);
+    margin: 0 0 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .step-badge {
+    background: var(--accent-blue);
+    color: #090d16;
+    font-size: 0.75rem;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+
+  .timeline-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 16px 0;
+  }
+  .timeline-item {
+    background: #0b1120;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .timeline-text {
+    font-size: 0.92rem;
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+  .timeline-select {
+    background: #1e293b;
+    color: #fde68a;
+    border: 1px solid var(--accent-gold);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    min-width: 110px;
+  }
+
+  .status-banner {
+    text-align: center;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin-top: 12px;
+    background: rgba(148, 163, 184, 0.12);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  .status-banner.locked-in {
+    background: rgba(16, 185, 129, 0.18);
+    border-color: var(--accent-green);
+    color: #34d399;
+  }
+
+  .code-box {
+    background: #0b1120;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+    margin-top: 18px;
+  }
+  .code-input {
+    width: 190px;
+    text-align: center;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 6px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px solid var(--accent-blue);
+    background: #111827;
+    color: #fff;
+    margin: 10px auto;
+    display: block;
+  }
+  .submit-btn {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    max-width: 280px;
+    margin-top: 8px;
+  }
+  .submit-btn:active {
+    transform: scale(0.98);
+  }
+
+  .feedback-msg {
+    margin-top: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    min-height: 24px;
+  }
+
+  .hint-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 24px;
+  }
+  .hint-btn {
+    background: var(--bg-panel);
+    color: var(--accent-gold);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-right: 8px;
+    margin-bottom: 8px;
+  }
+  .hint-content {
+    display: none;
+    background: rgba(245, 158, 11, 0.08);
+    border-left: 3px solid var(--accent-gold);
+    padding: 10px 14px;
+    margin-top: 8px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.92rem;
+  }
+
+  .case-file {
+    display: none;
+    background: linear-gradient(145deg, #064e3b, #0f172a);
+    border: 2px solid var(--accent-green);
+    border-radius: 14px;
+    padding: 24px 20px;
+    margin-top: 24px;
+    box-shadow: 0 0 35px rgba(16, 185, 129, 0.25);
+    animation: fadeIn 0.6s ease;
+  }
+  .case-file h2 {
+    color: #34d399;
+    margin-top: 0;
+    font-size: 1.35rem;
+  }
+  .next-teaser {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px dashed #34d399;
+    padding: 14px;
+    border-radius: 8px;
+    margin-top: 16px;
+    font-size: 0.95rem;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="qm-logo">
+    <span class="qm-white">?</span><span class="qm-red">?</span><span class="qm-blue">?</span>
+    <span style="font-size:0.85rem; letter-spacing:1px; color:#94a3b8; margin-left:6px;">FALLAKTE #23</span>
+  </div>
+  <button id="audioToggle" class="audio-btn" onclick="toggleAudio()">
+    <span>🎄</span> <span id="audioLabel">Vorabend: Ton an</span>
+  </button>
+</div>
+
+<div class="container">
+  <span class="badge-date">TAG 23  •  23. DEZEMBER 2026</span>
+  <h1>Das letzte Geständnis vor Heiligabend</h1>
+  <span class="location-tag">📍 Starlight Roller Rink &amp; Hauptstraße, Rocky Beach</span>
+
+  <!-- KAPITEL 23 – AUSFÜHRLICH, WEIHNACHTLICH, OHNE BINDESTRICHE IM FLIESSTEXT -->
+  <div class="story-box">
+    <p>Am späten Vormittag des dreiundzwanzigsten Dezembers lag eine feierliche, friedvolle Stille über dem verschneiten Rocky Beach. Der heftige Schneesturm der vergangenen Nacht hatte sich endlich verzogen und einem klaren, strahlend blauen Wintertag Platz gemacht. Die tiefstehende Sonne warf lange, silberne Schatten über die weißen Vorgärten und ließ die dicken Schneekappen auf den Dächern der Küstenstadt, auf den Palmen an der Promenade und auf den schmalen Holzgeländern der Strandhäuser wie tausend winzige Diamanten glitzern. In den kleinen, liebevoll geschmückten Läden an der Hauptstraße wurden die allerletzten Weihnachtsgeschenke in rotes und goldenes Papier gewickelt, und aus den offenen Türen der Bäckereien zog der herrliche Duft von frischem Zimtgebäck, gerösteten Mandeln und heißer Schokolade hinaus in die kalte Winterluft. Überall erklangen fröhliche Glockenspiele, die jedes Herz ein kleines Stück wärmer machten und unüberhörbar an den bevorstehenden Heiligabend erinnerten.</p>
+
+    <p>Vor der Starlight Roller Rink parkten zwei Streifenwagen der örtlichen Polizei, doch ihre blauen Dachlichter waren bereits abgeschaltet, und nur eine feine Dampfwolke stieg noch aus den Auspuffrohren in die klare Morgenluft. Im Inneren der weiten, nach Kiefernnadeln, Bienenwachs und Apfelpunsch duftenden Halle saß Inspektor Cotta auf einer der gepolsterten Bänke am Rand des glänzenden Eichenparketts und klappte mit einem zufriedenen Nicken sein kleines, ledergebundenes Notizbuch zu. Neben ihm standen Justus Jonas, Peter Shaw und Bob Andrews, begleitet von Laura, Walter Vance und einem sichtlich erleichterten Hallenbesitzer Arthur Higgins.</p>
+
+    <p>„Ausgezeichnete Arbeit, meine Herren Detektive“, sagte Inspektor Cotta mit einem anerkennenden Lächeln und deutete hinüber auf den gefälschten Vorvertrag, der nun ordentlich versiegelt in einer durchsichtigen Beweistüte auf dem Tischchen neben dem Kiosk lag. „Es ist wirklich beruhigend zu wissen, dass es in Rocky Beach drei junge Männer gibt, denen kein noch so geschickt eingefädeltes Täuschungsmanöver entgeht. Victor Vance wurde vor einer halben Stunde von unseren Kollegen am alten Verladebahnhof aufgehalten, noch bevor er sein Gepäck in den letzten Zug nach Norden laden konnte. Und Notar Arthur Sterling hat soeben auf dem Revier ein vollständiges, schriftliches Geständnis abgelegt.“</p>
+
+    <p>„Hat er wirklich alles zugegeben?“, fragte Laura mit großen Augen und hielt vor Aufregung kurz den Atem an. „Auch die Sabotage an der Elektrik im Wartungsschacht und den Diebstahl meines alten Kürplans?“</p>
+
+    <p>„Jedes einzelne Detail“, bestätigte der Inspektor ruhig. „Die vorgezogene Bauprüfung für morgen früh ist vom Rathaus offiziell abgesagt worden. Und das Originaltestament Ihres Großvaters, Mr. Vance, wurde vom Nachlassgericht bereits als uneingeschränkt rechtsgültig anerkannt. Die Starlight Roller Rink gehört für alle Zeiten Ihnen beiden, Mr. Vance und Mr. Higgins. Kein Immobilienhändler auf dieser Welt wird hier jemals wieder eine Abrissbirne anrollen lassen.“</p>
+
+    <p>In der hohen, festlich geschmückten Halle brach ein ehrlicher, glücklicher Jubel aus, der bis hinauf in die alten Holzbalken des Daches hallte. Laura fiel dem alten Hallenbesitzer spontan und herzlich um den Hals, und Peter Shaw warf vor lauter Begeisterung seine blaue Wollmütze hoch in die Luft, fing sie geschickt wieder auf und lachte laut. Walter Vance schüttelte Justus, Peter und Bob der Reihe nach fest die Hände, während seine Augen vor tiefer Dankbarkeit glänzten. Selbst der sonst so beherrschte Erste Detektiv konnte ein stolzes, breites Lächeln nicht verbergen, als Inspektor Cotta seinen Mantel zuknöpfte, allen ein gesegnetes Weihnachtsfest wünschte und die Halle durch die schwere Eichentür verließ.</p>
+
+    <div class="story-divider">• • •</div>
+
+    <p>Nachdem der letzte Streifenwagen leise knirschend über den verschneiten Parkplatz davongerollt war, kehrte für einen kurzen Moment eine fast andächtige Ruhe ein. Dann aber ergriff eine wunderbare, aufgeregte Betriebsamkeit die gesamte Halle. Es war, als hätten alle gemeinsam monatelang den Atem angehalten und dürften nun endlich wieder frei durchatmen und sich aus vollem Herzen auf das Fest freuen.</p>
+
+    <p>„Also, Kollegen!“, rief Arthur Higgins fröhlich und rieb sich die kühlen Hände. „Wenn wir morgen Abend ganz Rocky Beach zur größten Weihnachtsgala unserer Geschichte empfangen wollen, dann haben wir heute noch alle Hände voll zu tun! Im Kiosk steht bereits ein riesiger Kessel mit heißem Apfelpunsch und ein ganzer Berg selbstgebackener Zimtsterne bereit. Wer zuerst eine Lichterkette aufhängt, darf sich die erste Tasse nehmen!“</p>
+
+    <p>Peter ließ sich das nicht zweimal sagen. Gemeinsam mit Laura und Walter zog er die großen Holzkisten aus dem Lagerraum hinter der Kasse, in denen über Jahrzehnte hinweg der prächtige Weihnachtsschmuck der Familie Vance aufbewahrt worden war. Gläserne Schneeflocken, handgeschnitzte Holzengel, rote Samtschleifen und unzählige kleine Messingglöckchen kamen zum Vorschein. Binnen einer Stunde verwandelte sich die gesamte Starlight Roller Rink in ein einziges, funkelndes Winterwunderland. Frische Tannengirlanden wanden sich entlang der hölzernen Galerien, goldene Sterne schwebten von den hohen Querbalken herab, und die gewaltige Nordmanntanne am Kopfende der Bahn erstrahlte in einem so warmen, goldenen Licht, dass man sich fühlte wie in einer verzauberten Schneekugel.</p>
+
+    <p>Zwischendurch legten die Freunde immer wieder kurze Pausen ein, versammelten sich um den kleinen Kiosk und tranken heißen Punsch aus dicken Keramiktassen, während draußen vor den hohen Bogenfenstern einzelne, dicke Schneeflocken langsam vom dämmernden Himmel tanzten. Es wurde viel gelacht, und die Geschichten über die gruseligsten Momente der vergangenen Wochen klangen nun, im sicheren Schein der Lichterketten, plötzlich gar nicht mehr so unheimlich.</p>
+
+    <p>„Wisst ihr noch, wie mir das Herz bis zum Hals schlug, als plötzlich die gesamte Beleuchtung ausfiel und wir im stockfinsteren Wartungsschacht nach dem Notstromaggregat suchen mussten?“, fragte Peter und grinste verlegen, als er sich einen zweiten Zimtstern nahm.</p>
+
+    <p>„Und ob wir das wissen, Zweiter!“, lachte Bob und zwinkerte Laura zu. „Du hast sogar eine kurze Sekunde lang geglaubt, das Phantom auf Rollen würde gleich hinter der nächsten Säule hervorspringen!“</p>
+
+    <p>„Gar nicht wahr!“, wehrte Peter lachend ab. „Ich habe nur die Lage taktisch überprüft! Schließlich wussten wir damals noch nicht, dass hinter all dem kein echter Geist steckte, sondern ein eiskalter Plan von Victor Vance!“</p>
+
+    <p>Justus Jonas blickte versonnen in das flackernde Licht der Tannenbaumkerzen und rührte ruhig in seiner Tasse. „Elias Vance war ein wahrer Meister seines Fachs“, sagte er leise und voller Achtung. „Er hat nicht nur eine wundervolle Rollschuhbahn für die Menschen von Rocky Beach gebaut, sondern auch dafür gesorgt, dass ihr Herzstück über mehr als fünf Jahrzehnte hinweg geschützt blieb. Erst durch den Mut von Laura, die Treue von Mr. Higgins und unsere gemeinsame Ermittlungsarbeit konnte dieses Erbe endlich wieder ans Licht kommen.“</p>
+
+    <div class="story-divider">• • •</div>
+
+    <p>Es war schon später Nachmittag geworden, und die frühe Winterdämmerung tauchte den Himmel über dem Pazifik in ein tiefes, ruhiges Mitternachtsblau, als Bob Andrews plötzlich vor der großen, historischen Musikanlage am Rande der Bahn stehen blieb und nachdenklich die Stirn runzelte.</p>
+
+    <p>„Erster, Peter, kommt bitte einmal kurz hierher!“, rief der Dritte Detektiv und leuchtete mit seiner kleinen Taschenlampe auf das edle, dunkle Holzpult der Anlage. „Ich wollte gerade die Technik für morgen Abend testen, aber seht euch das einmal an!“</p>
+
+    <p>Justus und Peter traten sofort hinzu und beugten sich über das Schaltpult. Direkt unter den schweren Messingschaltern für den Verstärker und den großen Plattenteller befand sich eine unscheinbare, glänzende Klappe aus gebürstetem Messing. Sie war fest verschlossen, und daneben leuchtete eine winzige, bernsteinfarbene Kontrolllampe. Auf einer schmalen Plakette stand in feiner, geschwungener Schrift eingraviert: <em>Galaanlage von neunzehnhundertvierundsiebzig. Nur für den Meister und seine rechtmäßigen Erben.</em></p>
+
+    <p>„Oh nein!“, seufzte Walter Vance und lächelte gleichzeitig liebevoll. „Mein Großvater konnte es einfach nicht lassen, selbst die Musik für die Weihnachtsgala noch mit einem kleinen Rätsel zu sichern! Das alte Messingschloss blockiert die Hauptlautsprecher und den großen Weihnachtswalzer!“</p>
+
+    <p>„Kein Grund zur Sorge“, beruhigte ihn Justus und betrachtete die kleine Mechanik mit funkelnden Augen. „Das hier ist keine Falle mehr, sondern der letzte, festliche Gruß von Elias Vance an uns alle. Damit die große Galaanlage morgen zu Heiligabend erwacht, müssen wir zunächst die fünf wichtigsten Stationen unseres gesamten Falls in die exakte zeitliche Reihenfolge bringen und anschließend die vierstellige Jahreszahl des Originaltestaments eingeben.“</p>
+
+    <p>Laura strahlte über das ganze Gesicht und schlang ihren Schal etwas fester um den Hals. „Dann los, Detektive! Lasst uns diese allerletzte Prüfung vor Heiligabend gemeinsam lösen, damit morgen die ganze Stadt Rocky Beach auf dieser Bahn tanzen kann!“</p>
+  </div>
+
+  <!-- SCHRITT 1: DIE 5 STATIONEN IN CHRONOLOGISCHER REIHENFOLGE -->
+  <div class="puzzle-card">
+    <div class="section-title">
+      <span class="step-badge">Schritt 1</span>
+      <span>Chronologischer Fall-Rückblick (1 bis 5)</span>
+    </div>
+    <p style="font-size:0.93rem; color:var(--text-muted); margin-top:4px;">
+      Bringe die <strong>5 großen Meilensteine</strong> der Ermittlungen in die richtige zeitliche Reihenfolge (<strong>1 = Zuerst</strong> bis <strong>5 = Zuletzt</strong>):
+    </p>
+
+    <div class="timeline-list">
+      <div class="timeline-item">
+        <div class="timeline-text">⚓ Letzter Kür-Schnipsel (4/4) im Bootsschuppen an Pier 7 geborgen</div>
+        <select id="t_pier" class="timeline-select" onchange="checkTimeline()">
+          <option value="">— Platz —</option>
+          <option value="1">1. Station</option>
+          <option value="2">2. Station</option>
+          <option value="3">3. Station</option>
+          <option value="4">4. Station</option>
+          <option value="5">5. Station</option>
+        </select>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-text">📰 Erster Hinweis im Zeitungsartikel (UHRWERKER) &amp; alter Rollschuhkoffer</div>
+        <select id="t_start" class="timeline-select" onchange="checkTimeline()">
+          <option value="">— Platz —</option>
+          <option value="1">1. Station</option>
+          <option value="2">2. Station</option>
+          <option value="3">3. Station</option>
+          <option value="4">4. Station</option>
+          <option value="5">5. Station</option>
+        </select>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-text">⚖️ Showdown unter dem Lichterbaum &amp; Überführung durch die 4×4-Matrix</div>
+        <select id="t_showdown" class="timeline-select" onchange="checkTimeline()">
+          <option value="">— Platz —</option>
+          <option value="1">1. Station</option>
+          <option value="2">2. Station</option>
+          <option value="3">3. Station</option>
+          <option value="4">4. Station</option>
+          <option value="5">5. Station</option>
+        </select>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-text">⚡ Stromausfall in der Halle &amp; Rettung des Notstromaggregats (Kür-Schnipsel 3/4)</div>
+        <select id="t_strom" class="timeline-select" onchange="checkTimeline()">
+          <option value="">— Platz —</option>
+          <option value="1">1. Station</option>
+          <option value="2">2. Station</option>
+          <option value="3">3. Station</option>
+          <option value="4">4. Station</option>
+          <option value="5">5. Station</option>
+        </select>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-text">📜 Bergung der Lederschatulle mit dem Original-Testament aus dem Fundament</div>
+        <select id="t_schatulle" class="timeline-select" onchange="checkTimeline()">
+          <option value="">— Platz —</option>
+          <option value="1">1. Station</option>
+          <option value="2">2. Station</option>
+          <option value="3">3. Station</option>
+          <option value="4">4. Station</option>
+          <option value="5">5. Station</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="timelineStatus" class="status-banner">
+      Status: Ordne alle 5 Stationen in der richtigen Reihenfolge an!
+    </div>
+  </div>
+
+  <!-- SCHRITT 2: GALA-ANLAGE FREIGEBEN -->
+  <div class="puzzle-card">
+    <div class="section-title">
+      <span class="step-badge">Schritt 2</span>
+      <span>Die Gala-Musikanlage freigeben</span>
+    </div>
+    <p style="font-size:0.93rem; color:var(--text-muted); margin-top:4px;">
+      Gib die <strong>4-stellige Jahreszahl</strong> ein, aus der das Original-Testament und die Gala-Anlage von Elias Vance stammen.
+    </p>
+
+    <div class="code-box">
+      <div style="font-size:0.9rem; color:var(--accent-blue); font-weight:700;">
+        4-STELLIGE JAHRESZAHL
+      </div>
+      <input type="text" id="codeInput" class="code-input" maxlength="4" inputmode="numeric" placeholder="••••">
+      <button class="submit-btn" onclick="verifyCode()">Gala-Anlage freischalten</button>
+      <div id="feedbackMsg" class="feedback-msg"></div>
+    </div>
+  </div>
+
+  <!-- 3-STUFEN-TIPPSYSTEM -->
+  <div class="hint-box">
+    <div style="font-weight:700; color:var(--accent-gold); margin-bottom:10px;">
+      💡 Detektiv-Hilfe (3-stufiges Tippsystem)
+    </div>
+    <button class="hint-btn" onclick="showHint(1)">Tipp 1 (Bob – Anfang &amp; Mitte)</button>
+    <button class="hint-btn" onclick="showHint(2)">Tipp 2 (Peter – Finale)</button>
+    <button class="hint-btn" onclick="showHint(3)">Tipp 3 (Justus – Jahreszahl)</button>
+
+    <div id="hint1" class="hint-content">
+      <strong>Bob Andrews:</strong> „1. Zeitungsartikel → 2. Stromausfall → 3. Bootsschuppen an Pier 7!“
+    </div>
+    <div id="hint2" class="hint-content">
+      <strong>Peter Shaw:</strong> „4. Lederschatulle im Fundament (Tag 21) → 5. Showdown unter dem Lichterbaum (Tag 22)!“
+    </div>
+    <div id="hint3" class="hint-content">
+      <strong>Justus Jonas:</strong> „Das Original-Testament und die Gala-Anlage stammen aus dem Jahr <strong>1974</strong>!“
+    </div>
+  </div>
+
+  <!-- FALLAKTE #23 -->
+  <div id="caseFile" class="case-file">
+    <h2>✅ FALLAKTE #23 ENTSCHLÜSSELT: BEREIT FÜR HEILIGABEND!</h2>
+    <p>
+      <strong>Wunderbar gelöst!</strong> Die historische Gala-Musikanlage erwacht mit einem warmen, klaren Klang zum Leben. Die <strong>Starlight Roller Rink</strong> ist gerettet, der Fall ist restlos aufgeklärt!
+    </p>
+    <div class="next-teaser">
+      <strong>🎄 Morgen ist es soweit – Tag 24 (Heiligabend):</strong><br>
+      Die große <strong>Weihnachtsgala in der Starlight Roller Rink</strong> mit Lauras Kür, dem letzten Master-Code und deinem ganz persönlichen Weihnachts-Abschluss!
+    </div>
+  </div>
+</div>
+
+<script>
+  let audioCtx = null;
+  let isPlaying = false;
+  let timelineOk = false;
+
+  function initAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function playBeep(freq, duration, type = 'sine', vol = 0.08) {
+    if (!audioCtx) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  }
+
+  function playSuccessChime() {
+    initAudio();
+    const notes = [523.25, 659.25, 783.99, 1046.50];
+    notes.forEach((n, i) => {
+      setTimeout(() => playBeep(n, 0.25, 'sine', 0.08), i * 110);
+    });
+  }
+
+  function toggleAudio() {
+    initAudio();
+    const btn = document.getElementById('audioToggle');
+    const lbl = document.getElementById('audioLabel');
+    if (!isPlaying) {
+      isPlaying = true;
+      btn.classList.add('active');
+      lbl.textContent = 'Vorabend: Aktiv';
+      playBeep(440, 0.14, 'triangle', 0.05);
+    } else {
+      isPlaying = false;
+      btn.classList.remove('active');
+      lbl.textContent = 'Vorabend: Ton an';
+    }
+  }
+
+  function checkTimeline() {
+    initAudio();
+    timelineOk =
+      document.getElementById('t_start').value === '1' &&
+      document.getElementById('t_strom').value === '2' &&
+      document.getElementById('t_pier').value === '3' &&
+      document.getElementById('t_schatulle').value === '4' &&
+      document.getElementById('t_showdown').value === '5';
+
+    const st = document.getElementById('timelineStatus');
+    if (timelineOk) {
+      st.classList.add('locked-in');
+      st.innerHTML = '✅ Exakte Reihenfolge! Alle fünf Stationen sind lückenlos eingeordnet!';
+      playSuccessChime();
+    } else {
+      st.classList.remove('locked-in');
+      st.textContent = 'Status: Prüfe die zeitliche Reihenfolge der fünf Stationen noch einmal!';
+      playBeep(320, 0.05, 'triangle', 0.04);
+    }
+  }
+
+  function showHint(num) {
+    initAudio();
+    playBeep(540, 0.05, 'triangle', 0.06);
+    const el = document.getElementById('hint' + num);
+    el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+  }
+
+  function verifyCode() {
+    initAudio();
+    const code = document.getElementById('codeInput').value.trim();
+    const fb = document.getElementById('feedbackMsg');
+    if (!timelineOk) {
+      fb.style.color = '#f59e0b';
+      fb.textContent = '⚠️ Sortiere zuerst in Schritt 1 alle fünf Stationen in die richtige Reihenfolge!';
+      playBeep(240, 0.15, 'triangle', 0.07);
+      return;
+    }
+    if (code === '1974') {
+      fb.style.color = '#34d399';
+      fb.textContent = '✅ Perfekt! Die Gala-Anlage von 1974 ist freigeschaltet!';
+      document.getElementById('caseFile').style.display = 'block';
+      playSuccessChime();
+      document.getElementById('caseFile').scrollIntoView({ behavior: 'smooth' });
+    } else {
+      fb.style.color = '#ef4444';
+      fb.textContent = '❌ Nicht ganz richtig. Welches Jahr steht auf dem Original-Testament?';
+      playBeep(190, 0.2, 'sawtooth', 0.08);
+    }
+  }
+</script>
+</body>
+</html>
